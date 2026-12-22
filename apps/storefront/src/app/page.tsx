@@ -1,10 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
-
-const collections = [
-  { number: "01", name: "The fragrance edit", detail: "Find a signature that stays with you." },
-  { number: "02", name: "Objects of desire", detail: "Finishing touches, thoughtfully chosen." },
-  { number: "03", name: "The art of gifting", detail: "A little something, beautifully considered." },
-];
+import { storefrontCollections as collections } from "@/lib/catalog";
 
 export default function HomePage() {
   return (
@@ -65,7 +60,7 @@ export default function HomePage() {
         </div>
         <div className="collection-grid">
           {collections.map((item) => (
-            <a className="collection-card" href="#story" key={item.number}>
+            <a className="collection-card" href="#story" id={item.anchor} key={item.number}>
               <span className="collection-number">{item.number} / COLLECTION</span>
               <span className="collection-mark" aria-hidden="true">{item.number === "01" ? "✳" : item.number === "02" ? "◌" : "◇"}</span>
               <span className="collection-card-bottom">

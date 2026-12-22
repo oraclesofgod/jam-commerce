@@ -1,3 +1,5 @@
+import { SiteHeader } from "@/components/site-header";
+
 const collections = [
   { number: "01", name: "The fragrance edit", detail: "Find a signature that stays with you." },
   { number: "02", name: "Objects of desire", detail: "Finishing touches, thoughtfully chosen." },
@@ -13,22 +15,7 @@ export default function HomePage() {
         <span>MADE TO BE DISCOVERED</span>
       </div>
 
-      <header className="site-header">
-        <a className="wordmark" href="/" aria-label="JAM home">
-          <span className="wordmark-main">JAM<span className="wordmark-period">.</span></span>
-          <span className="wordmark-sub">JOMI'S AURA & MART</span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#fragrance">Fragrance</a>
-          <a href="#accessories">Accessories</a>
-          <a href="#gifting">Gifting</a>
-          <a href="#story">Our world</a>
-        </nav>
-        <div className="header-actions">
-          <button type="button" aria-label="Search">Search</button>
-          <button type="button" aria-label="Shopping bag">Bag <span className="bag-count">0</span></button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">

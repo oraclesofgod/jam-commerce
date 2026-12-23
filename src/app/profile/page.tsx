@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronRight, Heart, ShoppingBag, MapPin, Headphones, Log
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
+import PwaInstallCard from "@/components/pwa-install-card";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/bag/", Icon: ShoppingBag },
@@ -78,6 +79,7 @@ export default function ProfilePage() {
           <p>{user ? user.email : "Keep your details and favourites together."}</p>
         </div>
       </section>
+      <PwaInstallCard />
 
       {!loading && !user && (
         <div className="profile-auth-actions">

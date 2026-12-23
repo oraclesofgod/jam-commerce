@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {ShoppingBag,Heart,ArrowUpRight,Sparkles} from "lucide-react";
+import {ShoppingBag,Heart,ArrowUpRight,Sparkles,UserRound} from "lucide-react";
 import {useEffect,useState} from "react";
 import AppNavigation from "@/components/app-navigation";
 import {products,money} from "@/lib/products";
@@ -16,15 +16,15 @@ const categories=[
 ];
 
 export default function HomePage(){
-  const [saved,setSaved]=useState<string[]>([]);
-  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));}catch{setSaved([]);}},[]);
+  const [saved,setSaved]=useState<string[]>([]);\n  const [avatar,setAvatar]=useState("");\n  const [signedIn,setSignedIn]=useState(false);
+  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));setAvatar(localStorage.getItem("jam-profile-avatar")||"");}catch{setSaved([]);} import("@/lib/supabase/client").then(({getSupabaseBrowserClient})=>getSupabaseBrowserClient().auth.getSession()).then(({data})=>setSignedIn(Boolean(data.session))).catch(()=>setSignedIn(false));},[]);
   function toggle(slug:string){
     const next=saved.includes(slug)?saved.filter(x=>x!==slug):[...saved,slug];
     setSaved(next);localStorage.setItem("jam-favorites",JSON.stringify(next));
   }
   return <main className="app-shell">
     <header className="profile-header">
-      <div className="profile-left"><div className="avatar">J</div><div><p className="eyebrow">WELCOME TO JAM</p><p className="profile-name">Jomi’s Aura & Mart</p><p className="profile-location">Your everyday signature.</p></div></div>
+      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:signedIn?<UserRound size={20}/>: "J"}</div><div><p className="eyebrow">WELCOME TO JAM</p><p className="profile-name">Jomi’s Aura & Mart</p><p className="profile-location">Your everyday signature.</p></div></div>
       <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
     <section className="campaign">
@@ -32,7 +32,7 @@ export default function HomePage(){
       <div className="campaign-art"><div className="campaign-glow"/><Image src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90" alt="Luxury fragrance campaign" fill priority sizes="(max-width:600px) 55vw,300px" className="campaign-image"/></div>
       <span className="campaign-index">THE JAM EDIT / 01</span>
     </section>
-    <section className="section-block category-section">
+    <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections"><span>THE JAM COLLECTIONS</span><div className="collection-ribbon-track"><b>PERFUMES</b><i>✦</i><b>BODY MISTS</b><i>✦</i><b>WATCHES</b><i>✦</i><b>BAGS</b><i>✦</i><b>BEAUTY</b><i>✦</i><b>GIFTING</b><i>✦</i></div><ArrowUpRight size={15}/></Link>\n    <section className="section-block category-section">
       <div className="section-heading"><div><p className="eyebrow">EXPLORE THE COLLECTION</p><h2>Find your kind of detail.</h2></div><Link href="/catalog/">All pieces <ArrowUpRight size={14}/></Link></div>
       <div className="category-grid">{categories.map(c=><Link key={c.name} href={`/catalog/?category=${encodeURIComponent(c.name)}`} className="category-tile"><span className="category-tile-index">{c.index}</span><span className="category-tile-copy"><strong>{c.name}</strong><small>{c.note}</small></span><ArrowUpRight size={16} className="category-tile-arrow"/></Link>)}</div>
     </section>

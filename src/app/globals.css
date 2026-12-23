@@ -122,3 +122,36 @@ html,body{background:#EEF0EF;color:var(--ink)}
 .delivery-form input:focus,.delivery-form textarea:focus{border-color:#5D9FBD;box-shadow:0 0 0 3px #5D9FBD1A}
 .checkout-button:focus-visible,.checkout-back:focus-visible,.delivery-form input:focus-visible,.delivery-form textarea:focus-visible,.category-pill:focus-visible,.campaign-cta:focus-visible{outline-color:#5D9FBD}
 @media(min-width:900px){body{background:#E9EEED}.app-shell,.product-screen{box-shadow:0 24px 80px #17232C12}}
+
+
+/* JAM UI refinement — pass 02: editorial discovery and product rhythm */
+.category-section .section-heading{align-items:flex-end}
+.category-section .section-heading h2{max-width:250px;line-height:1.12;letter-spacing:-.7px}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.category-tile{position:relative;display:flex;align-items:center;gap:10px;min-height:82px;padding:13px 12px;border:1px solid #E5EAE9;border-radius:16px;background:#FFFEFA;color:var(--ink);text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.category-tile:active{transform:scale(.985)}
+.category-tile-index{align-self:flex-start;font-size:8px;letter-spacing:1px;color:#7D9BA7}
+.category-tile-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+.category-tile-copy strong{font-size:12px;letter-spacing:-.2px}
+.category-tile-copy small{font-size:9px;line-height:1.35;color:#899196}
+.category-tile-arrow{flex:0 0 auto;color:#6A9CB0}
+.arrivals .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arrivals .product-photo{aspect-ratio: .82; height:auto}
+.arrivals .product-meta{gap:6px}
+.arrivals .product-name{line-height:1.35}
+@media(hover:hover){
+ .category-tile:hover{background:#F1F6F7;border-color:#C8DDE4;transform:translateY(-2px)}
+}
+@media(min-width:600px){
+ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .category-tile{min-height:94px;padding:16px;border-radius:18px}
+ .category-tile-copy strong{font-size:13px}
+ .category-tile-copy small{font-size:10px}
+ .arrivals .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:900px){
+ .category-section .section-heading h2{max-width:none}
+ .category-grid{gap:14px}
+ .category-tile{min-height:108px;padding:19px;border-radius:20px}
+ .arrivals .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
-const links = [
+const homeHref = process.env.NEXT_PUBLIC_BASE_PATH\n  ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`\n  : "/";\n\nconst links = [
   { href: "#fragrance", label: "Fragrance" },
   { href: "#accessories", label: "Accessories" },
   { href: "#gifting", label: "Gifting" },
@@ -21,7 +21,7 @@ export function SiteHeader() {
         <span>MADE TO BE DISCOVERED</span>
       </div>
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="JAM home">
+        <a className="wordmark" href={homeHref} aria-label="JAM home">
           <span className="wordmark-main">JAM<span className="wordmark-period">.</span></span>
           <span className="wordmark-sub">JOMI'S AURA & MART</span>
         </a>

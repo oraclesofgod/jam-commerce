@@ -24,6 +24,22 @@ const supabaseConfigured =
   !!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 const defaultCategories = ["Perfumes", "Body mists", "Watches", "Bags", "Beauty", "Gifting"];
+const persistedCatalogKey = "jam-catalog-snapshot-v1";
+
+function readPersistedCatalog(): CatalogSnapshot | null {
+  try {
+    const raw = localStorage.getItem(persistedCatalogKey);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as Partial<CatalogSnapshot>;
+    if (!Array.isArray(value.products) || !Array.isArray(value.categories)) return null;
+    return { products: value.products as StoreProduct[], categories: value.categories as string[], error: "" };
+  } catch { return null; }
+}
+
+function persistCatalog(snapshot: CatalogSnapshot) {
+  try { localStorage.setItem(persistedCatalogKey, JSON.stringify({ products: snapshot.products, categories: snapshot.categories, error: "" })); } catch {}
+}
+
 let cachedSnapshot: CatalogSnapshot | null = null;
 let catalogRequest: Promise<CatalogSnapshot> | null = null;
 
@@ -110,16 +126,21 @@ export function useCatalogProducts() {
   useEffect(() => {
     let active = true;
 
+    // Restore the last real database response first; refresh it silently.
+    if (!cachedSnapshot) {
+      const persisted = readPersistedCatalog();
+      if (persisted) cachedSnapshot = persisted;
+    }
     if (cachedSnapshot) {
       setSnapshot(cachedSnapshot);
       setLoading(false);
-      return () => { active = false; };
     }
 
     if (!catalogRequest) {
       catalogRequest = fetchCatalog()
         .then((result) => {
           cachedSnapshot = result;
+          persistCatalog(result);
           return result;
         })
         .catch((cause: unknown) => {
@@ -134,7 +155,7 @@ export function useCatalogProducts() {
       })
       .catch((cause: unknown) => {
         if (active) {
-          setSnapshot({
+          setSnapshot(current => current.products.length ? current : {
             products: [],
             categories: defaultCategories,
             error: cause instanceof Error ? cause.message : "The JAM catalogue could not be loaded.",
@@ -163,4 +184,5 @@ export function useCatalogProducts() {
 export function invalidateCatalogCache() {
   cachedSnapshot = null;
   catalogRequest = null;
+  try { localStorage.removeItem(persistedCatalogKey); } catch {}
 }

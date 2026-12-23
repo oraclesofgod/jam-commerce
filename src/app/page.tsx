@@ -27,7 +27,7 @@ export default function HomePage(){
     </header>
     {announcement&&<div className="jam-announcement">{announcement}</div>}
     <section className="campaign">
-      <div className="campaign-copy"><span className="campaign-kicker"><Sparkles size={12}/> THE ART OF PRESENCE</span><h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1><p>{campaign.copy}</p><Link href={campaign.ctaUrl} className="campaign-cta">{campaign.ctaLabel} <ArrowUpRight size={16}/></Link></div>
+      <div className="campaign-copy"><span className="campaign-kicker">THE ART OF PRESENCE</span><span className="campaign-star" aria-hidden="true"><Sparkles size={17}/></span><h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1><p>{campaign.copy}</p><Link href={campaign.ctaUrl} className="campaign-cta">{campaign.ctaLabel} <ArrowUpRight size={16}/></Link></div>
       <div className="campaign-art"><div className="campaign-glow"/><Image src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90" alt="Luxury fragrance campaign" fill priority sizes="(max-width:600px) 55vw,300px" className="campaign-image"/></div>
       <span className="campaign-index">THE JAM EDIT / 01</span>
     </section>

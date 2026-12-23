@@ -6,14 +6,6 @@ import {useEffect,useState} from "react";
 import AppNavigation from "@/components/app-navigation";
 import {products,money} from "@/lib/products";
 
-const categories=[
-  {name:"Perfumes",note:"Find your signature scent",index:"01"},
-  {name:"Body mists",note:"Light, effortless layers",index:"02"},
-  {name:"Watches",note:"Details that keep time",index:"03"},
-  {name:"Bags",note:"Carry it with confidence",index:"04"},
-  {name:"Beauty",note:"Everyday finishing touches",index:"05"},
-  {name:"Gifting",note:"Thoughtful little gestures",index:"06"}
-];
 
 export default function HomePage(){
   const [saved,setSaved]=useState<string[]>([]);

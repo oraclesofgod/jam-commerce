@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -54,13 +54,13 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  async function requestInstall() {
+  const requestInstall = useCallback(async () => {
     if (!installEvent) return;
     await installEvent.prompt();
     const choice = await installEvent.userChoice;
     if (choice.outcome === "accepted") setInstalled(true);
     setInstallEvent(null);
-  }
+  }, [installEvent]);
 
   const value = useMemo(() => ({
     canPrompt: Boolean(installEvent),

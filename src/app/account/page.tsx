@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Camera, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound, Sparkles } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import PwaInstallCard from "@/components/pwa-install-card";
 
 type Mode = "choice" | "signin" | "signup" | "forgot" | "reset";
 const AVATAR_KEY = "jam-profile-avatar";
@@ -32,6 +33,7 @@ export default function AccountPage() {
     {mode==="choice"? <section className="account-choice">
       <div className="account-choice-mark"><Sparkles size={22}/></div><p className="eyebrow">A MORE PERSONAL JAM</p><h2>How would you like to shop?</h2><p>Come in, explore, and enjoy the collection. Choose the experience that feels right.</p>
       <button className="account-choice-card account-choice-primary" onClick={()=>setMode("signup")}><span><strong>I'm here to stay</strong><small>Create an account, save your details and keep your favourites close.</small></span><b>Join JAM <span>↗</span></b></button>
+      <PwaInstallCard />
       <button className="account-choice-card" onClick={()=>setMode("signin")}><span><strong>I already have an account</strong><small>Pick up right where you left off.</small></span><b>Sign in <span>↗</span></b></button>
       <Link href="/catalog/" className="guest-entry">I’m just browsing — continue as a guest <span>→</span></Link>
       <p className="account-privacy">No account is needed to explore the JAM collection.</p>

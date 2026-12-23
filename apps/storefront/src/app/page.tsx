@@ -33,7 +33,7 @@ export default function HomePage() {
             <div className="campaign-artwork">
               <div className="campaign-orbit campaign-orbit-one" />
               <div className="campaign-orbit campaign-orbit-two" />
-              <div className="campaign-object"><span className="campaign-object-cap" /><span className="campaign-object-body"><i>J</i></span></div>
+              <div className="campaign-monogram" aria-hidden="true"><span>J</span><i>O</i><b>M</b></div>
               <div className="campaign-shadow" />
               <span className="campaign-edition">THE AURA EDIT<br />NO. 001</span>
             </div>

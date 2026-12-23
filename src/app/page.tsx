@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {Bell,Heart,ArrowUpRight,Sparkles} from "lucide-react";
+import {ShoppingBag,Heart,ArrowUpRight,Sparkles} from "lucide-react";
 import {useEffect,useState} from "react";
 import AppNavigation from "@/components/app-navigation";
 import {products,money} from "@/lib/products";
@@ -25,7 +25,7 @@ export default function HomePage(){
   return <main className="app-shell">
     <header className="profile-header">
       <div className="profile-left"><div className="avatar">J</div><div><p className="eyebrow">WELCOME TO JAM</p><p className="profile-name">Jomi’s Aura & Mart</p><p className="profile-location">Your everyday signature.</p></div></div>
-      <Link href="/profile/" className="icon-button notification" aria-label="Your profile"><Bell size={20}/></Link>
+      <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
     <section className="campaign">
       <div className="campaign-copy"><span className="campaign-kicker"><Sparkles size={12}/> THE ART OF PRESENCE</span><h1>Find your<br/><em>signature.</em></h1><p>Scents that stay with you.<br/>Details that speak for you.</p><Link href="/catalog/" className="campaign-cta">Explore collection <ArrowUpRight size={16}/></Link></div>

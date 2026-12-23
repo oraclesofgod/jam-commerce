@@ -207,7 +207,8 @@ create or replace function public.admin_update_order_tracking(
   p_tracking_carrier text default null,
   p_tracking_number text default null,
   p_tracking_url text default null,
-  p_visible_to_customer boolean default true
+  p_visible_to_customer boolean default true,
+  p_payment_status text default null
 )
 returns uuid
 language plpgsql
@@ -223,8 +224,13 @@ begin
   if p_status not in ('pending','confirmed','processing','ready_for_dispatch','shipped','out_for_delivery','delivered','cancelled','refunded') then
     raise exception 'Unsupported order status';
   end if;
+  if p_payment_status is not null and p_payment_status not in ('unpaid','pending','paid','failed','refunded') then
+    raise exception 'Unsupported payment status';
+  end if;
   update public.orders
     set status=p_status,
+        payment_status=coalesce(p_payment_status,payment_status),
+        fulfillment_location=nullif(trim(p_location),''),
         estimated_delivery_at=p_estimated_delivery_at,
         tracking_carrier=nullif(trim(p_tracking_carrier),''),
         tracking_number=nullif(trim(p_tracking_number),''),
@@ -239,7 +245,7 @@ begin
   return v_event_id;
 end;
 $$;
-revoke all on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean) from public, anon;
+revoke all on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean,text) from public, anon;
 grant execute on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean) to authenticated;
 
 commit;

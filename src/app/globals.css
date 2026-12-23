@@ -378,3 +378,80 @@ html,body{background:#EEF0EF;color:var(--ink)}
 .profile-signout{width:100%;border:0;background:transparent;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .profile-signout:disabled{opacity:.6}
 @media(min-width:700px){.account-screen{max-width:560px;margin:0 auto}.account-intro{padding-top:34px}.account-form{gap:18px}}
+
+
+/* JAM accessibility & legibility pass — larger, clearer everyday typography */
+:root{font-size:16px}
+body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.eyebrow{font-size:11px;letter-spacing:1.25px;line-height:1.4;font-weight:700}
+.screen-header h1{font-size:20px;letter-spacing:-.45px;font-weight:700}
+.profile-card{gap:17px;padding:22px;margin-bottom:25px}
+.profile-avatar-large{width:68px;height:68px;flex-basis:68px;font-size:34px}
+.profile-card h2{font-size:21px;line-height:1.2;letter-spacing:-.45px;font-weight:700;margin:3px 0 7px}
+.profile-card p:last-child{font-size:14px;line-height:1.45;color:#69747A}
+.profile-menu-row{gap:14px;padding:19px 3px}
+.profile-menu-icon{width:44px;height:44px;border-radius:14px}
+.profile-menu-copy{gap:5px}
+.profile-menu-copy strong{font-size:15px;line-height:1.3;font-weight:700;letter-spacing:-.2px}
+.profile-menu-copy small{font-size:12px;line-height:1.4;color:#737D82}
+.profile-auth-actions{gap:15px;margin:0 0 23px}
+.account-submit{height:56px;font-size:15px;font-weight:700;letter-spacing:.05px}
+.profile-auth-actions p{font-size:13px}
+.account-feedback{font-size:13px;line-height:1.55;padding:14px 16px}
+.profile-brand{padding:22px;margin-top:28px}
+.profile-brand>span{font-size:10px;letter-spacing:1.25px}
+.profile-brand p{font-size:25px;line-height:1.25}
+.profile-brand a{font-size:13px}
+.campaign{min-height:238px;height:238px;padding:25px 22px;border-radius:21px}
+.campaign-kicker{font-size:10px;letter-spacing:1.2px}
+.campaign h1{font-size:35px;line-height:1.06;letter-spacing:-1.2px;font-weight:700}
+.campaign p{font-size:14px;line-height:1.55;max-width:245px}
+.campaign-cta{height:42px;padding:0 17px;font-size:13px;font-weight:700}
+.section-heading h2{font-size:21px;line-height:1.2;font-weight:700}
+.section-heading>a{font-size:12px}
+.category-pill{font-size:13px;font-weight:650;padding:11px 16px}
+.category-tile{min-height:94px}
+.category-tile-copy strong{font-size:14px;font-weight:700}
+.category-tile-copy small{font-size:11px;line-height:1.45}
+.product-name{font-size:14px;font-weight:700;line-height:1.35}
+.product-meta p{font-size:12px;line-height:1.4}
+.product-meta strong{font-size:13px;font-weight:700}
+.product-tag{font-size:10px;font-weight:700}
+.nav-item{font-size:11px;font-weight:600;gap:6px}
+.catalog-intro h2{font-size:32px;line-height:1.1;font-weight:700}
+.catalog-intro>p:last-child{font-size:14px;line-height:1.5}
+.search-field input{font-size:14px}
+.detail-title-row h1{font-size:30px;font-weight:700}
+.detail-title-row>strong{font-size:22px;font-weight:700}
+.detail-description{font-size:14px;line-height:1.7}
+.detail-option strong{font-size:14px}
+.detail-option>button{font-size:13px}
+.bag-line-info strong{font-size:15px}
+.bag-line-info small{font-size:12px}
+.bag-line-info b{font-size:14px}
+.bag-total>div{font-size:15px;font-weight:650}
+.bag-total p{font-size:12px;line-height:1.5}
+.checkout-top h1{font-size:28px;font-weight:700}
+.checkout-section-title h2,.checkout-summary-heading h2{font-size:17px;font-weight:700}
+.checkout-section-title p,.delivery-form label{font-size:12px}
+.delivery-form input,.delivery-form textarea{font-size:14px;min-height:46px}
+.checkout-item strong{font-size:13px}
+.checkout-item small{font-size:11px}
+.checkout-item>b,.checkout-subtotal{font-size:13px}
+.checkout-disclaimer{font-size:11px;line-height:1.6}
+@media(min-width:600px){
+ .campaign{height:280px;min-height:280px;padding:31px}
+ .campaign h1{font-size:42px}
+ .campaign p{font-size:15px;max-width:330px}
+ .profile-card h2{font-size:23px}
+ .profile-menu-copy strong{font-size:16px}
+}
+@media(min-width:900px){
+ .campaign{height:350px;min-height:350px;padding:42px}
+ .campaign h1{font-size:52px}
+ .campaign p{font-size:16px;max-width:390px}
+ .profile-card h2{font-size:25px}
+ .profile-menu-row{padding:21px 5px}
+ .profile-menu-copy strong{font-size:17px}
+ .profile-menu-copy small{font-size:13px}
+}

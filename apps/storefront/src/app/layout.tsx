@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MobileDock } from "@/components/mobile-dock";
+import { BagProvider } from "@/components/bag-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,8 +21,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {children}
-        <MobileDock />
+        <BagProvider>
+          {children}
+          <MobileDock />
+        </BagProvider>
       </body>
     </html>
   );

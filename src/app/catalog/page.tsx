@@ -1,4 +1,46 @@
 "use client";
-import Image from "next/image";import Link from "next/link";import {useEffect,useMemo,useState} from "react";import {Heart,Search,SlidersHorizontal} from "lucide-react";import AppNavigation from "@/components/app-navigation";import ScreenHeader from "@/components/screen-header";import {products,money} from "@/lib/products";
+import Image from "next/image";
+import Link from "next/link";
+import {useEffect,useMemo,useState} from "react";
+import {Heart,Search,X,ArrowUpRight} from "lucide-react";
+import AppNavigation from "@/components/app-navigation";
+import ScreenHeader from "@/components/screen-header";
+import {products,money} from "@/lib/products";
+
 const categories=["All","Perfumes","Body mists","Watches","Bags","Beauty","Gifting"];
-export default function CatalogPage(){const [category,setCategory]=useState("All");const [query,setQuery]=useState("");const [saved,setSaved]=useState<string[]>([]);useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("category");if(requested&&categories.includes(requested))setCategory(requested);try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));}catch{setSaved([]);}},[]);const visible=useMemo(()=>products.filter(p=>(category==="All"||p.category===category)&&(`${p.name} ${p.type}`.toLowerCase().includes(query.toLowerCase()))),[category,query]);function toggle(slug:string){setSaved(old=>{const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];localStorage.setItem("jam-favorites",JSON.stringify(next));return next;});}return <main className="app-shell inner-screen"><ScreenHeader title="Discover"/><div className="catalog-intro"><p className="eyebrow">THE JAM COLLECTION</p><h2>Find your next<br/><em>favourite thing.</em></h2><p>Considered pieces for your everyday rituals.</p></div><label className="search-field"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search fragrances, accessories…"/><SlidersHorizontal size={17}/></label><div className="category-rail catalog-categories">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?"category-pill active":"category-pill"}>{c}</button>)}</div><div className="catalog-count"><span>{visible.length} pieces</span><span>CURATED SELECTION</span></div><div className="product-grid">{visible.map(p=><article className="product-card" key={p.slug}><Link href={`/product/${p.slug}/`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw, 260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/product/${p.slug}/`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>{visible.length===0&&<div className="empty-state"><span>Nothing in this edit yet.</span><p>Try another search or category.</p></div>}<AppNavigation/></main>}
+type SortMode="featured"|"price-low"|"price-high"|"name";
+
+export default function CatalogPage(){
+ const [category,setCategory]=useState("All");
+ const [query,setQuery]=useState("");
+ const [sort,setSort]=useState<SortMode>("featured");
+ const [saved,setSaved]=useState<string[]>([]);
+ useEffect(()=>{
+  const requested=new URLSearchParams(window.location.search).get("category");
+  if(requested&&categories.includes(requested))setCategory(requested);
+  try{const parsed=JSON.parse(localStorage.getItem("jam-favorites")||"[]");setSaved(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==="string"):[]);}catch{setSaved([]);}
+ },[]);
+ const visible=useMemo(()=>{
+  const filtered=products.filter(p=>(category==="All"||p.category===category)&&(`${p.name} ${p.type} ${p.category} ${p.tag}`.toLowerCase().includes(query.trim().toLowerCase())));
+  if(sort==="price-low")return [...filtered].sort((a,b)=>a.price-b.price);
+  if(sort==="price-high")return [...filtered].sort((a,b)=>b.price-a.price);
+  if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));
+  return filtered;
+ },[category,query,sort]);
+ function toggle(slug:string){
+  setSaved(old=>{const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];localStorage.setItem("jam-favorites",JSON.stringify(next));return next;});
+ }
+ function clearFilters(){setCategory("All");setQuery("");setSort("featured");}
+ return <main className="app-shell inner-screen catalog-screen">
+  <ScreenHeader title="Discover"/>
+  <div className="catalog-intro"><p className="eyebrow">THE JAM COLLECTION</p><h2>Find your next<br/><em>favourite thing.</em></h2><p>Considered pieces for your everyday rituals.</p></div>
+  <div className="catalog-search-wrap">
+   <label className="search-field"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search fragrances, accessories…" aria-label="Search the JAM collection"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear search" className="search-clear"><X size={16}/></button>}</label>
+  </div>
+  <div className="catalog-filter-heading"><span className="eyebrow">BROWSE BY CATEGORY</span><span>{categories.length-1} edits</span></div>
+  <div className="category-rail catalog-categories" role="group" aria-label="Filter by category">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} aria-pressed={category===c} className={category===c?"category-pill active":"category-pill"}>{c}</button>)}</div>
+  <div className="catalog-toolbar"><div className="catalog-count"><strong>{visible.length}</strong><span>{visible.length===1?"piece":"pieces"} <i>·</i> {category==="All"?"All collections":category}</span></div><label className="catalog-sort"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value as SortMode)} aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
+  {visible.length>0?<div className="product-grid catalog-product-grid">{visible.map(p=><article className="product-card" key={p.slug}><Link href={`/product/${p.slug}/`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw, 260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/product/${p.slug}/`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>:<div className="catalog-empty"><span className="catalog-empty-mark"><Search size={19}/></span><p className="eyebrow">NO MATCHES JUST YET</p><h3>Nothing in this edit.</h3><p>Try another search or explore a different collection.</p><button onClick={clearFilters}>Clear filters <ArrowUpRight size={15}/></button></div>}
+  <AppNavigation/>
+ </main>;
+}

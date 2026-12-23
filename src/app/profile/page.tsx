@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { UserRound } from "lucide-react";
 import Link from "next/link";
 import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight } from "lucide-react";
-import ScreenHeader from "@/components/screen-header";
-import AppNavigation from "@/components/app-navigation";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
@@ -78,7 +76,6 @@ export default function ProfilePage() {
 
   return (
     <main className="app-shell inner-screen profile-screen">
-      <ScreenHeader title="Your space"/>
       <section className="profile-card">
         <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
         <div>
@@ -86,6 +83,7 @@ export default function ProfilePage() {
           <h2>{loading ? "Loading your space…" : user ? displayName : "Your personal space."}</h2>
           <p>{user ? user.email : "Keep your details and favourites together."}</p>
         </div>
+        <Link href="/bag/" className="profile-card-bag" aria-label="Open shopping bag" title="Shopping bag"><ShoppingBag size={19}/><span>Bag</span></Link>
       </section>
 
       {!loading && !user && (
@@ -114,7 +112,6 @@ export default function ProfilePage() {
         )}
       </div>
       <section className="profile-brand"><span>JAM / YOUR SPACE</span><p>A little more personal.<br/><em>Every detail, just for you.</em></p><Link href="/catalog/">Continue exploring <ArrowUpRight size={14}/></Link></section>
-      <AppNavigation/>
     </main>
   );
 }

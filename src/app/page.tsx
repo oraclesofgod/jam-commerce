@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {ShoppingBag,Heart,ArrowUpRight,Sparkles,UserRound} from "lucide-react";
+import {ShoppingBag,Heart,ArrowUpRight,UserRound} from "lucide-react";
 import {useEffect,useState} from "react";
 import AppNavigation from "@/components/app-navigation";
 import {money} from "@/lib/products";
@@ -27,9 +27,8 @@ export default function HomePage(){
     </header>
     {announcement&&<div className="jam-announcement">{announcement}</div>}
     <section className="campaign">
-      <div className="campaign-copy"><span className="campaign-kicker">THE ART OF PRESENCE</span><span className="campaign-star" aria-hidden="true"><Sparkles size={17}/></span><h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1><p>{campaign.copy}</p><Link href={campaign.ctaUrl} className="campaign-cta">{campaign.ctaLabel} <ArrowUpRight size={16}/></Link></div>
+      <div className="campaign-copy"><span className="campaign-kicker">THE ART OF PRESENCE</span><h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1><p>{campaign.copy}</p><Link href={campaign.ctaUrl} className="campaign-cta">{campaign.ctaLabel} <ArrowUpRight size={16}/></Link></div>
       <div className="campaign-art"><div className="campaign-glow"/><Image src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90" alt="Luxury fragrance campaign" fill priority sizes="(max-width:600px) 55vw,300px" className="campaign-image"/></div>
-      <span className="campaign-index">THE JAM EDIT / 01</span>
     </section>
     <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections"><span>THE JAM COLLECTIONS</span><div className="collection-ribbon-window"><div className="collection-ribbon-track"><span>PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span><span aria-hidden="true">PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span></div></div><ArrowUpRight size={15}/></Link>
     <section className="section-block arrivals">

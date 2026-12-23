@@ -15,7 +15,7 @@ Apply `supabase/migrations/202612230001_initial_jam_schema.sql` in the Supabase 
 4. Paste the complete migration file and run it once.
 5. Confirm the tables appear under **Table Editor**.\n\nThen apply `supabase/migrations/202612230002_catalogue_seed_and_media.sql` in a second SQL Editor query. It seeds the four current illustrative storefront listings into `products` and `categories`, attaches their existing demo image URLs, and creates the public-read / admin-write `jam-product-media` Storage bucket. It does not create stock quantities or real inventory claims.
 
-The migration creates customer profiles and addresses, categories, products and product images, admin membership, orders and order items, wishlists, marketing consent records, communication logs, and admin audit logs. It does not insert invented JAM products or customer data.
+The initial migration creates the commerce and customer schema. The second migration imports the four existing illustrative storefront listings so they can be managed in the Control Room. They remain demo catalogue content, not verified real-world inventory. No customer records are seeded.
 
 ## First admin
 Do not expose an admin-registration button. After the owner account has been created through Supabase Auth, provision the first admin membership from the SQL Editor using the account's exact Auth user UUID:

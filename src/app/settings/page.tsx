@@ -1,6 +1,5 @@
 "use client";
-import Link from "next/link";
-import { ArrowLeft, Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
+import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
 import ScreenHeader from "@/components/screen-header";
 import AppNavigation from "@/components/app-navigation";
 

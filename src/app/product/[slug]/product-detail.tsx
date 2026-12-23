@@ -1,3 +1,76 @@
 "use client";
-import Image from "next/image";import Link from "next/link";import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronUp} from "lucide-react";import {useEffect,useState} from "react";import {money} from "@/lib/products";import {useCatalogProducts} from "@/lib/catalog";import AppNavigation from "@/components/app-navigation";
-export default function ProductDetail({slug}:{slug:string}){const {products}=useCatalogProducts();const product=products.find(p=>p.slug===slug)||products[0];const [liked,setLiked]=useState(false);const [qty,setQty]=useState(1);const [added,setAdded]=useState(false);const [detailsOpen,setDetailsOpen]=useState(false);const [remaining,setRemaining]=useState(10);useEffect(()=>{try{setLiked(JSON.parse(localStorage.getItem("jam-favorites")||"[]").includes(product.slug));const bag=JSON.parse(localStorage.getItem("jam-bag")||"[]") as {slug:string;qty:number}[];const current=bag.find(x=>x.slug===product.slug);setRemaining(Math.max(0,10-(Number(current?.qty)||0)));}catch{setRemaining(10);}},[product.slug]);function toggleLike(){const current=JSON.parse(localStorage.getItem("jam-favorites")||"[]") as string[];const next=current.includes(product.slug)?current.filter(x=>x!==product.slug):[...current,product.slug];localStorage.setItem("jam-favorites",JSON.stringify(next));setLiked(next.includes(product.slug));}function addToBag(){try{const parsed=JSON.parse(localStorage.getItem("jam-bag")||"[]");const current=Array.isArray(parsed)?parsed as {slug:string;qty:number}[]:[];const found=current.find(x=>x.slug===product.slug);const existing=Math.max(0,Math.floor(Number(found?.qty)||0));const allowed=Math.min(qty,Math.max(0,10-existing));if(!allowed)return;const next=found?current.map(x=>x.slug===product.slug?{...x,qty:existing+allowed}:x):[...current,{slug:product.slug,qty:allowed}];localStorage.setItem("jam-bag",JSON.stringify(next));setRemaining(10-existing-allowed);setAdded(true);}catch{localStorage.setItem("jam-bag",JSON.stringify([{slug:product.slug,qty} ]));setRemaining(10-qty);setAdded(true);}}return <main className="product-screen"><section className="detail-visual"><Image src={product.image} alt={product.name} fill priority sizes="100vw" className="detail-image"/><Link href="/catalog/" className="detail-back" aria-label="Back to collection"><ArrowLeft/></Link><button className="detail-heart" onClick={toggleLike} aria-label={liked?"Remove from favourites":"Add to favourites"}><Heart fill={liked?"#252525":"none"}/></button><div className="image-dots"><i className="on"/></div></section><section className="detail-content"><div className="detail-tags"><span>{product.tag.toUpperCase()}</span><span>JAM COLLECTION</span></div><div className="detail-title-row"><div><p className="eyebrow">{product.type.toUpperCase()}</p><h1>{product.name}</h1></div><strong>{money(product.price)}</strong></div><p className="detail-description">{product.description}</p><div className="detail-divider"/><div className="detail-option"><div><span className="eyebrow">COLLECTION</span><strong>{product.category}</strong></div><button onClick={()=>setDetailsOpen(v=>!v)} aria-expanded={detailsOpen}>Product details {detailsOpen?<ChevronUp size={17}/>:<ChevronDown size={17}/>}</button></div>{detailsOpen&&<div className="product-details-panel"><p>{product.description}</p><span>{product.type}</span><small>Product information is based on the current JAM catalogue listing.</small></div>}<div className="detail-option"><div><span className="eyebrow">QUANTITY</span><strong>{qty} item{qty>1?"s":""}</strong></div><div className="quantity"><button onClick={()=>setQty(Math.max(1,qty-1))} aria-label="Decrease quantity" disabled={qty===1}><Minus size={15}/></button><span>{qty}</span><button onClick={()=>setQty(Math.min(10,remaining,qty+1))} aria-label="Increase quantity" disabled={qty>=10||qty>=remaining}><Plus size={15}/></button></div></div>{remaining===0&&<p className="detail-description">You have reached the 10-item limit for this product in your bag.</p>}<div className="product-assurance"><Check size={15}/> Thoughtfully selected by JAM</div></section><div className="purchase-bar"><button className="bag-add" onClick={addToBag} disabled={remaining===0}><ShoppingBag size={18}/>{added?"Added to your bag":"Add to bag"} · {money(product.price*qty)}</button>{added&&<Link className="added-view-bag" href="/bag/">View your bag <ChevronDown size={14}/></Link>}</div><AppNavigation/></main>}
+import Image from "next/image";
+import Link from "next/link";
+import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronUp,ChevronLeft,ChevronRight} from "lucide-react";
+import {useEffect,useState} from "react";
+import {money} from "@/lib/products";
+import {useCatalogProducts} from "@/lib/catalog";
+import AppNavigation from "@/components/app-navigation";
+
+export default function ProductDetail({slug}:{slug:string}){
+ const {products,loading}=useCatalogProducts();
+ const product=products.find(p=>p.slug===slug);
+ const [liked,setLiked]=useState(false);
+ const [qty,setQty]=useState(1);
+ const [added,setAdded]=useState(false);
+ const [detailsOpen,setDetailsOpen]=useState(false);
+ const [remaining,setRemaining]=useState(0);
+ const [activeImage,setActiveImage]=useState(0);
+ const gallery=product?.images?.length?product.images:[product?.image].filter((image):image is string=>!!image);
+ const stockLimit=Math.min(10,Math.max(0,Number(product?.stockQuantity??10)));
+ useEffect(()=>{
+  setActiveImage(0);setQty(1);setAdded(false);
+  if(!product)return;
+  try{
+   setLiked((JSON.parse(localStorage.getItem("jam-favorites")||"[]") as string[]).includes(product.slug));
+   const bag=JSON.parse(localStorage.getItem("jam-bag")||"[]") as {slug:string;qty:number}[];
+   const current=bag.find(x=>x.slug===product.slug);
+   setRemaining(Math.max(0,stockLimit-(Number(current?.qty)||0)));
+  }catch{setRemaining(stockLimit);}
+ },[product?.slug,stockLimit]);
+ function toggleLike(){
+  if(!product)return;
+  const current=JSON.parse(localStorage.getItem("jam-favorites")||"[]") as string[];
+  const next=current.includes(product.slug)?current.filter(x=>x!==product.slug):[...current,product.slug];
+  localStorage.setItem("jam-favorites",JSON.stringify(next));setLiked(next.includes(product.slug));
+ }
+ function addToBag(){
+  if(!product)return;
+  try{
+   const parsed=JSON.parse(localStorage.getItem("jam-bag")||"[]");
+   const current=Array.isArray(parsed)?parsed as {slug:string;qty:number}[]:[];
+   const found=current.find(x=>x.slug===product.slug);
+   const existing=Math.max(0,Math.floor(Number(found?.qty)||0));
+   const allowed=Math.min(qty,Math.max(0,stockLimit-existing));
+   if(!allowed)return;
+   const next=found?current.map(x=>x.slug===product.slug?{...x,qty:existing+allowed}:x):[...current,{slug:product.slug,qty:allowed}];
+   localStorage.setItem("jam-bag",JSON.stringify(next));setRemaining(stockLimit-existing-allowed);setAdded(true);
+  }catch{localStorage.setItem("jam-bag",JSON.stringify([{slug:product.slug,qty}]));setRemaining(Math.max(0,stockLimit-qty));setAdded(true);}
+ }
+ if(!product){
+  return <main className="app-shell inner-screen"><div className="product-not-found"><p className="eyebrow">JAM COLLECTION</p><h1>{loading?"Finding your piece…":"This piece isn’t available."}</h1><p>{loading?"Please wait while the collection loads.":"It may have moved or is no longer listed."}</p><Link href="/catalog/">Return to the collection <ChevronRight size={16}/></Link></div><AppNavigation/></main>;
+ }
+ const selectedImage=gallery[Math.min(activeImage,gallery.length-1)]||product.image;
+ return <main className="product-screen">
+  <section className="detail-visual">
+   <Image src={selectedImage} alt={product.name} fill priority sizes="(max-width:899px) 100vw, 52vw" className="detail-image"/>
+   <Link href="/catalog/" className="detail-back" aria-label="Back to collection"><ArrowLeft/></Link>
+   <button className="detail-heart" onClick={toggleLike} aria-label={liked?"Remove from favourites":"Add to favourites"}><Heart fill={liked?"#252525":"none"}/></button>
+   {gallery.length>1&&<><button type="button" className="gallery-arrow gallery-prev" onClick={()=>setActiveImage(index=>(index-1+gallery.length)%gallery.length)} aria-label="Previous product image"><ChevronLeft size={19}/></button><button type="button" className="gallery-arrow gallery-next" onClick={()=>setActiveImage(index=>(index+1)%gallery.length)} aria-label="Next product image"><ChevronRight size={19}/></button></>}
+   {gallery.length>1&&<div className="product-gallery-thumbnails" aria-label="Choose product image">{gallery.map((image,index)=><button type="button" key={image+index} className={activeImage===index?"active":""} onClick={()=>setActiveImage(index)} aria-label={`View product image ${index+1}`} aria-pressed={activeImage===index}><Image src={image} alt="" fill sizes="64px"/></button>)}</div>}
+  </section>
+  <section className="detail-content">
+   <div className="detail-tags"><span>{product.tag.toUpperCase()}</span><span>JAM COLLECTION</span></div>
+   <div className="detail-title-row"><div><p className="eyebrow">{product.type.toUpperCase()}</p><h1>{product.name}</h1></div><strong>{money(product.price)}</strong></div>
+   <p className="detail-description">{product.description}</p>
+   <div className="detail-divider"/>
+   <div className="detail-option"><div><span className="eyebrow">COLLECTION</span><strong>{product.category}</strong></div><button onClick={()=>setDetailsOpen(v=>!v)} aria-expanded={detailsOpen}>Product details {detailsOpen?<ChevronUp size={17}/>:<ChevronDown size={17}/>}</button></div>
+   {detailsOpen&&<div className="product-details-panel"><p>{product.description}</p><span>{product.type}</span><small>Product information is based on the current JAM catalogue listing.</small></div>}
+   <div className="detail-option"><div><span className="eyebrow">QUANTITY</span><strong>{qty} item{qty>1?"s":""}</strong></div><div className="quantity"><button onClick={()=>setQty(Math.max(1,qty-1))} aria-label="Decrease quantity" disabled={qty===1}><Minus size={15}/></button><span>{qty}</span><button onClick={()=>setQty(Math.min(remaining,qty+1))} aria-label="Increase quantity" disabled={qty>=remaining}><Plus size={15}/></button></div></div>
+   {remaining===0&&<p className="detail-description">{stockLimit===0?"Currently out of stock.":"You have reached the available quantity for this product in your bag."}</p>}
+   <div className="product-assurance"><Check size={15}/> Thoughtfully selected by JAM</div>
+  </section>
+  <div className="purchase-bar"><button className="bag-add" onClick={addToBag} disabled={remaining===0}><ShoppingBag size={18}/>{added?"Added to your bag":"Add to bag"} · {money(product.price*qty)}</button>{added&&<Link className="added-view-bag" href="/bag/">View your bag <ChevronDown size={14}/></Link>}</div>
+  <AppNavigation/>
+ </main>;
+}

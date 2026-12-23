@@ -1445,3 +1445,204 @@ body:has(.product-experience) .mobile-dock { display: none !important; }
  .jam-footer-v2{min-height:160px;padding:24px 4.5vw;grid-template-columns:1fr auto}.jam-footer-v2>span{grid-column:1/-1;grid-row:2;text-align:left;font-size:7px}.jam-footer-v2>a:not(.jam-footer-mark-v2){grid-column:2;grid-row:1}.jam-footer-v2>small{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.jam-home-v2 *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Full visual-system reset: mobile commerce reference direction */
+body{background:#f6f6f4;color:#25282a;font-family:var(--font-interface);padding-bottom:0}
+.jam-app-header{height:74px;padding:0 clamp(18px,5vw,72px);display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:20px;background:#fff;border-bottom:1px solid #efefed;position:relative;z-index:35}
+.jam-app-brand{width:max-content;display:flex;flex-direction:column;line-height:1}
+.jam-app-brand strong{font:600 30px/.9 var(--font-editorial);letter-spacing:-.1em;color:#24282a}
+.jam-app-brand strong span,.jam-store-footer>a span{color:#dca4ae}
+.jam-app-brand small{margin-top:6px;font-size:6px;letter-spacing:.18em;color:#9a9d9d}
+.jam-app-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,40px)}
+.jam-app-nav a{font-size:11px;color:#666d70;transition:color .2s}
+.jam-app-nav a:hover{color:#5d9fbd}
+.jam-app-actions{display:flex;justify-content:flex-end;gap:9px}
+.jam-app-icon{width:39px;height:39px;display:grid;place-items:center;position:relative;border:1px solid #ededeb;border-radius:50%;background:#fff;transition:background .2s,border-color .2s}
+.jam-app-icon:hover{background:#f2f7f7;border-color:#d9e6e5}
+.jam-app-icon span{font-size:22px;line-height:1}
+.jam-app-icon i{position:absolute;top:-3px;right:-3px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#25282a;color:#fff;font-size:8px;font-style:normal}
+.jam-store-home,.jam-catalog-page,.search-page-experience,.bag-experience,.product-experience{min-height:100svh;background:#f6f6f4}
+.jam-home-content,.jam-page-wrap{width:min(1440px,100%);margin:0 auto;padding:24px clamp(16px,4.2vw,60px) 50px}
+.jam-campaign-card{min-height:360px;position:relative;overflow:hidden;display:flex;align-items:center;border-radius:19px;background:#3a2c2a;color:#fff}
+.jam-campaign-photo{position:absolute;inset:0 0 0 37%;background-image:linear-gradient(90deg,#3a2c2a 0%,rgba(58,44,42,.93) 5%,rgba(58,44,42,.08) 54%,rgba(58,44,42,.08) 100%),url("https://elite-echo.de/uploads/images/von-chanel-bis-dior-die-bedeutendsten-haute-couture-logos-1738820558.webp");background-position:center,center 54%;background-size:cover;z-index:0}
+.jam-campaign-copy{position:relative;z-index:2;width:min(470px,52%);padding:45px clamp(25px,4vw,58px)}
+.jam-mini-label{font-size:8px;font-weight:650;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.jam-campaign-copy h1{margin:18px 0 12px;font:600 clamp(42px,5vw,67px)/.98 var(--font-interface);letter-spacing:-.065em}
+.jam-campaign-copy h1 em{font-style:normal;color:#efc4ca}
+.jam-campaign-copy p{max-width:310px;margin:0;color:rgba(255,255,255,.78);font-size:12px;line-height:1.7}
+.jam-pill-button{min-height:43px;margin-top:23px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:23px;border:0;border-radius:99px;background:#fff;color:#272a2b;font-size:10px;font-weight:600;transition:transform .2s,background .2s}
+.jam-pill-button:hover{transform:translateY(-2px);background:#f3e9e8}
+.jam-pill-button span{font-size:15px;color:#6e9caf}
+.jam-campaign-index{position:absolute;right:20px;bottom:17px;z-index:2;color:rgba(255,255,255,.76);font-size:7px;letter-spacing:.16em}
+.jam-home-section{margin-top:30px}
+.jam-section-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.jam-section-title-row h2{margin:0;font:650 clamp(19px,2.1vw,25px)/1.1 var(--font-interface);letter-spacing:-.045em;color:#25282a}
+.jam-section-title-row>a,.jam-section-title-row>span{color:#929798;font-size:10px}
+.jam-section-title-row>a span{margin-left:5px;color:#6d9eb0}
+.jam-category-chips,.jam-subcategory-chips{display:flex;gap:9px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:none}
+.jam-category-chips::-webkit-scrollbar,.jam-subcategory-chips::-webkit-scrollbar,.jam-product-rail::-webkit-scrollbar{display:none}
+.jam-category-chip{min-height:40px;padding:0 15px;display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;border:1px solid #ededeb;border-radius:99px;background:#fff;color:#353a3c;font-size:10px;white-space:nowrap}
+.jam-category-chip i{color:#9aabb0;font-style:normal;font-size:13px}
+.jam-chip-dot{width:7px;height:7px;border-radius:50%;background:#d6b5a7}.jam-chip-accessories{background:#9fb6c0}.jam-chip-beauty{background:#d9aeb9}.jam-chip-gifting{background:#c8bba4}
+.jam-arrivals-empty,.jam-catalog-empty{min-height:112px;padding:17px 20px;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:15px;border:1px solid #eeeeec;border-radius:15px;background:#fff}
+.jam-empty-orbit,.jam-catalog-empty>span{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#f3eeee;color:#2b3032;font:500 25px var(--font-editorial)}
+.jam-arrivals-empty strong,.jam-catalog-empty strong{font-size:12px;font-weight:650}
+.jam-arrivals-empty p,.jam-catalog-empty p{max-width:570px;margin:5px 0 0;color:#969b9c;font-size:10px;line-height:1.6}
+.jam-arrivals-empty>a,.jam-catalog-empty>a{color:#7b9da9;font-size:19px}
+.jam-product-rail{display:grid;grid-auto-columns:minmax(190px,1fr);grid-auto-flow:column;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory}
+.jam-product-tile{min-width:0;scroll-snap-align:start}
+.jam-product-tile-image{height:220px;position:relative;border-radius:15px;background:#ecebe7 center/cover no-repeat}
+.jam-product-tile-image>span,.jam-product-card-image>span{position:absolute;top:12px;left:12px;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.9);font-size:7px;letter-spacing:.1em}
+.jam-product-tile-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.jam-product-tile-meta strong{font-size:11px}.jam-product-tile-meta span{font-size:10px}
+.jam-product-tile>small{display:block;margin-top:5px;color:#9b9f9e;font-size:9px}
+.jam-discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jam-discover-card{min-height:205px;padding:17px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:15px;background:#e8e4df;color:#272a2b}
+.jam-discover-card>span{font-size:7px;letter-spacing:.15em;color:#747a7b}
+.jam-discover-card strong{font:600 22px/1.04 var(--font-editorial);letter-spacing:-.04em}
+.jam-discover-card i{position:absolute;right:15px;bottom:15px;font-size:18px;font-style:normal}
+.jam-discover-fragrance{background:linear-gradient(140deg,rgba(239,228,215,.25),rgba(239,228,215,.8)),url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85") center/cover}
+.jam-discover-accessories{background:linear-gradient(140deg,rgba(232,226,222,.25),rgba(232,226,222,.85)),url("https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85") center/cover}
+.jam-discover-gifting{background:linear-gradient(140deg,rgba(231,228,218,.2),rgba(231,228,218,.85)),url("https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85") center/cover}
+.jam-store-footer{margin-top:45px;padding:22px 0 5px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #e9e9e6}
+.jam-store-footer>a:first-child{font:500 27px var(--font-editorial);letter-spacing:-.1em}.jam-store-footer>p,.jam-store-footer>a:last-child{font-size:8px;letter-spacing:.12em;color:#858d8f}
+.jam-page-breadcrumb{padding:8px 0 18px;display:flex;gap:9px;color:#9a9f9f;font-size:9px}.jam-page-breadcrumb a{color:#596165}
+.jam-category-banner{min-height:260px;padding:32px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr .8fr;align-items:center;border-radius:18px;background:#e9e5e0}
+.jam-category-banner>div:first-child{position:relative;z-index:2;max-width:480px}
+.jam-category-banner .jam-mini-label{color:#777e7f}
+.jam-category-banner h1{margin:15px 0 10px;font:600 clamp(37px,5vw,60px)/.98 var(--font-interface);letter-spacing:-.065em}
+.jam-category-banner h1 span:last-child{color:#6e9caf}
+.jam-category-banner p{max-width:440px;margin:0;color:#737b7d;font-size:11px;line-height:1.7}
+.jam-category-banner .jam-pill-button{background:#292e30;color:#fff}
+.jam-category-banner-art{height:100%;min-height:210px;display:grid;place-items:center;position:relative}
+.jam-category-banner-art:before{content:"";position:absolute;width:min(260px,75%);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.5)}
+.jam-category-banner-art span{position:relative;color:rgba(48,57,59,.18);font:500 clamp(55px,10vw,130px)/1 var(--font-editorial);letter-spacing:-.1em}
+.jam-category-banner-fragrance{background:#e9dfd5}.jam-category-banner-accessories{background:#e3e9e7}.jam-category-banner-beauty{background:#efe2e5}.jam-category-banner-gifting{background:#e9e5da}.jam-category-banner-our-story{background:#e8e7e1}
+.jam-category-products,.jam-story-panel{margin-top:28px}
+.jam-subcategory-chips{margin-bottom:18px}
+.jam-subcategory-chips .jam-category-chip{background:#fff}
+.jam-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.jam-product-card{min-width:0;padding:9px 9px 12px;border:1px solid #ededeb;border-radius:15px;background:#fff}
+.jam-product-card-image{height:210px;position:relative;border-radius:10px;background:#f0efeb center/cover no-repeat}
+.jam-product-card-info{padding:10px 3px 5px;display:flex;flex-direction:column;gap:5px}
+.jam-product-card-info small{color:#999f9f;font-size:8px}
+.jam-product-card-info strong{font-size:11px}
+.jam-product-card-info b{font-size:10px;font-weight:650}
+.jam-product-card .add-to-bag-button{width:100%;margin-top:7px}
+.jam-story-panel{padding:25px;border-radius:17px;background:#fff}
+.jam-story-panel .jam-section-title-row>span{font-size:8px;letter-spacing:.13em;color:#9a9f9f}
+.jam-story-statement{margin:25px 0 32px;font:500 clamp(35px,6vw,68px)/1.05 var(--font-editorial);letter-spacing:-.05em}
+.jam-story-statement em{color:#719daf}
+.jam-story-values{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:24px}
+.jam-story-values article{padding:18px;border-radius:12px;background:#f6f6f4}
+.jam-story-values article>span{font-size:8px;color:#a0a5a4}
+.jam-story-values h3{margin:13px 0 7px;font-size:13px}
+.jam-story-values p{margin:0;color:#8b9293;font-size:10px;line-height:1.7}
+.jam-catalog-page .jam-store-footer{margin-top:40px}
+.search-page-experience,.bag-experience,.product-experience{background:#f6f6f4}
+.search-page-experience .jam-app-header,.bag-experience .jam-app-header,.product-experience .jam-app-header{background:#fff}
+.search-page-breadcrumb,.bag-breadcrumb,.product-breadcrumb{max-width:1200px;margin:0 auto;padding:17px 5vw;display:flex;gap:9px;color:#999f9f;font-size:9px}
+.search-page-breadcrumb a,.bag-breadcrumb a,.product-breadcrumb a{color:#4b5559}
+.search-page-intro,.bag-page-reference{max-width:1200px;margin:0 auto;padding:10px 5vw 25px}
+.search-page-intro h1,.bag-page-reference>h1{margin:10px 0;font:600 clamp(34px,5vw,55px)/1 var(--font-interface);letter-spacing:-.07em}
+.search-page-intro h1 em,.bag-page-reference>h1 em{font-style:normal;color:#709cad}
+.search-page-intro>p:last-child,.bag-page-intro{font-size:11px;color:#92999a}
+.search-experience-reference{max-width:1200px;margin:0 auto;padding:15px 5vw 55px}
+.search-reference-label{font-size:8px;letter-spacing:.12em;color:#858d8f}
+.search-reference-field{min-height:54px;margin-top:8px;padding:0 16px;border:1px solid #e9eae8;border-radius:13px;background:#fff}
+.search-reference-field>span{font-size:22px;color:#719daf}
+.search-reference-field input{font-size:12px}
+.search-reference-suggestions a{border-radius:99px;background:#fff}
+.search-reference-empty,.bag-empty-reference{border:1px solid #ededeb;border-radius:15px;background:#fff}
+.search-reference-empty h2{font-size:15px}
+.bag-page-reference{min-height:430px}
+.bag-empty-reference{margin-top:25px}
+.bag-experience .bag-layout{grid-template-columns:minmax(0,1fr) 310px;gap:24px}
+.bag-experience .bag-line{padding:14px;grid-template-columns:115px 1fr;gap:16px;border:1px solid #ededeb;border-radius:14px;background:#fff;margin-bottom:10px}
+.bag-experience .bag-line-image{border-radius:10px}
+.bag-experience .bag-summary{border:1px solid #ededeb;border-radius:14px;background:#fff}
+.product-experience .product-breadcrumb{max-width:1300px}
+.product-detail-reference{max-width:1300px;margin:0 auto;padding:0 5vw 50px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:28px;align-items:start}
+.product-gallery-reference{min-width:0}
+.product-gallery-main{height:min(690px,72vw);min-height:420px;position:relative;overflow:hidden;border-radius:18px;background:#e7e4df}
+.product-gallery-main>img{width:100%;height:100%;object-fit:cover}
+.product-image-count{position:absolute;right:15px;bottom:14px;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.85);font-size:8px}
+.product-thumbnails-reference{display:flex;gap:9px;margin-top:10px}
+.product-thumbnails-reference button{width:64px;height:64px;padding:0;overflow:hidden;border:2px solid transparent;border-radius:10px;background:#e9e8e4}
+.product-thumbnails-reference button.is-active{border-color:#7da8b5}
+.product-thumbnails-reference img{width:100%;height:100%;object-fit:cover}
+.product-information{padding:15px 12px 20px}
+.product-information h1{margin:13px 0 7px;font:650 clamp(27px,3.2vw,40px)/1.06 var(--font-interface);letter-spacing:-.06em}
+.product-reference-price{margin:0;font-size:20px;font-weight:700}
+.product-reference-description{color:#70797c;font-size:12px;line-height:1.75}
+.product-options button{padding:10px 15px;border:1px solid #e8e9e7;border-radius:99px;background:#fff;font-size:10px}
+.product-options button.is-selected{border-color:#6c9cac;background:#edf4f4}
+.product-information-note{padding:13px;border-radius:11px;background:#fff}
+.product-information-note p{font-size:9px}
+.product-purchase-desktop .add-to-bag-button{width:100%;min-height:51px;border-radius:99px}
+.product-mobile-purchase{display:none}
+.product-unavailable-reference{max-width:800px;margin:20px auto;padding:50px 5vw}
+.product-unavailable-reference h1{font-size:38px}
+@media(max-width:800px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .jam-app-header{height:65px;padding:0 17px;grid-template-columns:1fr auto;gap:10px}
+ .jam-app-brand strong{font-size:27px}.jam-app-brand small{font-size:5px}
+ .jam-app-nav{display:none}.jam-app-actions{gap:7px}.jam-app-icon{width:36px;height:36px}
+ .jam-home-content,.jam-page-wrap{padding:13px 14px 32px}
+ .jam-campaign-card{min-height:300px;border-radius:16px;align-items:flex-end}
+ .jam-campaign-photo{inset:0;background-image:linear-gradient(90deg,rgba(45,34,33,.93),rgba(45,34,33,.5) 55%,rgba(45,34,33,.04)),url("https://elite-echo.de/uploads/images/von-chanel-bis-dior-die-bedeutendsten-haute-couture-logos-1738820558.webp");background-position:center,center;background-size:cover}
+ .jam-campaign-copy{width:83%;padding:25px 20px 28px}.jam-campaign-copy h1{font-size:42px;margin:14px 0 9px}
+ .jam-campaign-copy p{max-width:250px;font-size:10px}.jam-pill-button{min-height:40px;margin-top:17px;padding:0 16px;font-size:9px}
+ .jam-home-section{margin-top:24px}.jam-section-title-row{margin-bottom:12px}.jam-section-title-row h2{font-size:19px}
+ .jam-category-chips{gap:7px}.jam-category-chip{min-height:37px;padding:0 12px;font-size:9px}
+ .jam-arrivals-empty,.jam-catalog-empty{min-height:94px;padding:12px;grid-template-columns:43px 1fr auto;gap:10px;border-radius:13px}
+ .jam-empty-orbit,.jam-catalog-empty>span{width:40px;height:40px;font-size:21px}
+ .jam-arrivals-empty strong,.jam-catalog-empty strong{font-size:10px}.jam-arrivals-empty p,.jam-catalog-empty p{font-size:8px}
+ .jam-discover-grid{grid-template-columns:1fr 1fr;gap:8px}.jam-discover-card{min-height:155px;padding:13px;border-radius:12px}
+ .jam-discover-card:last-child{grid-column:1/-1;min-height:130px}.jam-discover-card strong{font-size:19px}
+ .jam-store-footer{margin-top:30px;flex-wrap:wrap}.jam-store-footer>a:first-child{font-size:24px}.jam-store-footer>p{order:3;flex-basis:100%;font-size:7px}.jam-store-footer>a:last-child{font-size:7px}
+ .jam-page-breadcrumb{padding:4px 0 13px;font-size:8px}
+ .jam-category-banner{min-height:240px;padding:22px;grid-template-columns:1fr;border-radius:15px}
+ .jam-category-banner>div:first-child{max-width:78%}.jam-category-banner h1{font-size:38px}.jam-category-banner p{font-size:9px}
+ .jam-category-banner-art{position:absolute;right:-25px;bottom:0;width:54%;height:75%;min-height:0;opacity:.7}
+ .jam-category-banner-art span{font-size:65px;transform:rotate(-90deg)}
+ .jam-category-products,.jam-story-panel{margin-top:22px}
+ .jam-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .jam-product-card{padding:6px 6px 9px;border-radius:12px}
+ .jam-product-card-image{height:clamp(145px,48vw,220px);border-radius:8px}
+ .jam-product-card-info{padding:8px 2px 3px}.jam-product-card-info strong{font-size:10px}
+ .jam-product-card .add-to-bag-button{min-height:36px;font-size:9px}
+ .jam-story-panel{padding:17px;border-radius:14px}.jam-story-statement{font-size:39px;margin:20px 0}
+ .jam-story-values{grid-template-columns:1fr;gap:8px}.jam-story-values article{padding:13px}.jam-story-values h3{margin:7px 0 4px;font-size:11px}
+ .search-page-breadcrumb,.bag-breadcrumb,.product-breadcrumb{padding:13px 16px;font-size:8px}
+ .search-page-intro,.bag-page-reference{padding:8px 16px 18px}
+ .search-page-intro h1,.bag-page-reference>h1{font-size:36px}
+ .search-experience-reference{padding:12px 16px 40px}
+ .search-reference-field{min-height:49px;border-radius:12px}
+ .bag-page-reference{min-height:370px}.bag-empty-reference{padding:14px;grid-template-columns:42px 1fr;gap:10px}
+ .bag-empty-reference .catalogue-empty-mark{width:40px;height:40px}
+ .bag-experience .bag-layout{grid-template-columns:1fr;gap:15px}
+ .bag-experience .bag-line{padding:10px;grid-template-columns:82px 1fr;gap:11px}
+ .bag-experience .bag-line-image{min-height:100px}
+ .bag-experience .bag-summary{position:static;padding:16px}
+ .product-detail-reference{padding:0 0 90px;grid-template-columns:1fr;gap:0}
+ .product-gallery-main{height:calc(100svh - 165px);min-height:390px;max-height:620px;border-radius:0 0 17px 17px}
+ .product-thumbnails-reference{padding:0 15px}
+ .product-information{padding:18px 17px 25px}
+ .product-information h1{font-size:29px}
+ .product-reference-price{font-size:18px}
+ .product-reference-description{font-size:11px}
+ .product-mobile-purchase{position:fixed;z-index:55;left:0;right:0;bottom:calc(0px + env(safe-area-inset-bottom));padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ededeb;background:rgba(255,255,255,.96);backdrop-filter:blur(16px)}
+ .product-mobile-purchase>div{display:flex;flex-direction:column;gap:4px}
+ .product-mobile-purchase small{font-size:7px;letter-spacing:.1em;color:#929999}
+ .product-mobile-purchase strong{font-size:13px}
+ .product-mobile-purchase .add-to-bag-button{min-width:48%;min-height:43px;border-radius:99px}
+ .product-experience .shop-footer{display:none}
+ .mobile-dock{bottom:calc(8px + env(safe-area-inset-bottom));left:14px;right:14px;min-height:64px;padding:6px 7px;border:1px solid rgba(32,38,40,.07);border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(31,37,39,.12);backdrop-filter:blur(18px)}
+ .mobile-dock-link{min-height:49px;gap:2px;border-radius:14px;color:#9a9fa0}
+ .mobile-dock-link.is-active{background:#f1f3f2;color:#292e30}
+ .mobile-dock-symbol{height:19px;font-size:20px}.mobile-dock-label{font-size:8px;font-weight:550}
+}
+@media(min-width:801px){.jam-campaign-card{min-height:390px}.jam-campaign-copy{padding-left:55px}.jam-category-banner{min-height:290px}}
+@media(prefers-reduced-motion:reduce){.jam-store-home *,.jam-catalog-page *{transition:none!important;scroll-behavior:auto!important}}

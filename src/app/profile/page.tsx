@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, UserRound } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";

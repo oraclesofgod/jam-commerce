@@ -20,7 +20,7 @@ export function SiteHeader() {
     <nav className="jam-app-nav" aria-label="Shop categories">{links.map(link=><a href={href(link.href)} key={link.href}>{link.label}</a>)}</nav>
     <div className="jam-app-actions">
       <a className="jam-app-icon" href={href("/search/")} aria-label="Search catalogue"><span>⌕</span></a>
-      <a className="jam-app-icon jam-app-bag" href={href("/bag/")} aria-label={"Shopping bag"+(hydrated&&count>0?", "+count+" items":"")}><span>♡</span>{hydrated&&count>0&&<i>{count}</i>}</a>
+      <a className="jam-app-icon jam-app-bag" href={href("/bag/")} aria-label={"Shopping bag"+(hydrated&&count>0?", "+count+" items":"")}><span>▱</span>{hydrated&&count>0&&<i>{count}</i>}</a>
     </div>
   </header>;
 }

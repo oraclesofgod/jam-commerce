@@ -32,7 +32,7 @@ export default function ProfilePage() {
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try {
       supabase = getSupabaseBrowserClient();
-      supabase.auth.getSession().then(({ data, error }) => {
+      supabase.auth.getSession().then(async ({ data, error }) => {
         if (!alive) return;
         if (error) setAccountError(error.message);
         setUser(data.session?.user ?? null);

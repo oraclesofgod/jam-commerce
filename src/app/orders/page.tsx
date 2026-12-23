@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
-import {ArrowUpRight,Package,ShoppingBag,MapPin,Truck,Clock,ChevronDown,ChevronUp} from "lucide-react";
+import {ArrowUpRight,Package,ShoppingBag,Truck,Clock,ChevronDown,ChevronUp} from "lucide-react";
 import type {User} from "@supabase/supabase-js";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 import {money} from "@/lib/products";

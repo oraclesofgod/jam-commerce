@@ -4,6 +4,29 @@
 
 begin;
 
+alter table public.customer_profiles add column if not exists email text;
+update public.customer_profiles cp set email=u.email
+from auth.users u where u.id=cp.id and cp.email is null;
+
+create or replace function public.handle_new_customer()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into public.customer_profiles (id, display_name, phone, email)
+  values (
+    new.id,
+    nullif(trim(coalesce(new.raw_user_meta_data ->> 'full_name', '')), ''),
+    nullif(trim(coalesce(new.phone, '')), ''),
+    new.email
+  )
+  on conflict (id) do update set email=excluded.email;
+  return new;
+end;
+$;
+
 alter table public.products
   add column if not exists brand_name text,
   add column if not exists barcode text,

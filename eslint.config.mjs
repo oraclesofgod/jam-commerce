@@ -1,4 +1,5 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals.js";
-import nextTs from "eslint-config-next/typescript.js";
-export default defineConfig([...nextVitals,...nextTs,globalIgnores([".next/**","out/**","node_modules/**"])]);
+import nextPlugin from "@next/eslint-plugin-next";
+export default [
+ {ignores:[".next/**","out/**","node_modules/**"]},
+ {plugins:{"@next/next":nextPlugin},rules:{...nextPlugin.configs.recommended.rules,...nextPlugin.configs["core-web-vitals"].rules}}
+];

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { useBag } from "@/components/bag-provider";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const siteHref = (path: string) => `${basePath}${path}`;
@@ -16,6 +17,8 @@ const links = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lines, hydrated } = useBag();
+  const bagCount = lines.reduce((total, line) => total + line.quantity, 0);
 
   return (
     <>
@@ -34,7 +37,7 @@ export function SiteHeader() {
         </nav>
         <div className="header-actions">
           <a className="utility-link" href={siteHref("/search/")}>Search <span aria-hidden="true">⌕</span></a>
-          <a className="utility-link" href={siteHref("/bag/")}>Bag <span aria-hidden="true">↗</span></a>
+          <a className="utility-link" href={siteHref("/bag/")}>Bag{hydrated && bagCount > 0 ? ` (${bagCount})` : ""} <span aria-hidden="true">↗</span></a>
           <button
             className="menu-toggle"
             type="button"
@@ -67,7 +70,7 @@ export function SiteHeader() {
             ))}
             <div className="mobile-utilities">
               <a href={siteHref("/search/")} onClick={() => setMenuOpen(false)}>Search <span>⌕</span></a>
-              <a href={siteHref("/bag/")} onClick={() => setMenuOpen(false)}>Shopping bag <span>↗</span></a>
+              <a href={siteHref("/bag/")} onClick={() => setMenuOpen(false)}>Shopping bag{hydrated && bagCount > 0 ? ` (${bagCount})` : ""} <span>↗</span></a>
             </div>
           </motion.nav>
         )}

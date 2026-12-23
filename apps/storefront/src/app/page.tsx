@@ -26,11 +26,18 @@ export default function HomePage() {
             <a className="text-link" href={siteHref("/our-story/")}>Discover our world</a>
           </div>
         </div>
-        <div className="hero-stage" role="img" aria-label="JAM campaign art direction: layered soft-blue and blush forms with editorial typography">
-          <div className="stage-topline"><span>THE PERSONAL EDIT</span><span>01 — 03</span></div>
-          <div className="stage-composition">
-            <span className="stage-orb stage-orb-blue" /><span className="stage-orb stage-orb-pink" /><span className="stage-ring" />
-            <span className="stage-type">AURA<span>.</span></span><span className="stage-subtype">A STUDY IN EVERYDAY LUXURY</span>
+        <div className="hero-stage hero-editorial-stage" aria-label="JAM editorial campaign panel">
+          <div className="stage-topline"><span>THE PERSONAL EDIT</span><span>VOL. 01 / LAGOS</span></div>
+          <div className="campaign-layout">
+            <div className="campaign-vertical">A MORE PERSONAL KIND OF LUXURY</div>
+            <div className="campaign-artwork">
+              <div className="campaign-orbit campaign-orbit-one" />
+              <div className="campaign-orbit campaign-orbit-two" />
+              <div className="campaign-object"><span className="campaign-object-cap" /><span className="campaign-object-body"><i>J</i></span></div>
+              <div className="campaign-shadow" />
+              <span className="campaign-edition">THE AURA EDIT<br />NO. 001</span>
+            </div>
+            <div className="campaign-side-note"><span>SCENT</span><span>FORM</span><span>FEELING</span></div>
           </div>
           <div className="stage-bottomline"><span>JAM / EST. LAGOS</span><span>CURATED WITH INTENTION</span></div>
         </div>

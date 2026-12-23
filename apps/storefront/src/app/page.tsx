@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="jam-reference-arrivals-empty">
               <div className="jam-reference-category-photo jam-reference-fragrance-photo" role="img" aria-label="Editorial fragrance still life"/>
               <div className="jam-reference-category-photo jam-reference-beauty-photo" role="img" aria-label="Editorial beauty still life"/>
-              <div className="jam-reference-arrivals-message"><span>JAM / CURATED</span><strong>The first arrivals<br/>are being prepared.</strong><p>Verified products and their photography will appear here soon.</p><a href={href("/our-story/")}>Discover JAM <span>↗</span></a></div>
+              <a className="jam-reference-arrival-tile" href={href("/fragrance/")}><strong>Fragrance edit</strong><span>Discover the collection ↗</span></a><a className="jam-reference-arrival-tile jam-reference-arrival-tile-beauty" href={href("/beauty/")}><strong>Beauty essentials</strong><span>Explore the edit ↗</span></a>
             </div>
           )}
         </section>

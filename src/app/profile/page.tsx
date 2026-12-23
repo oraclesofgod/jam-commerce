@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { UserRound } from "lucide-react";
+import AppNavigation from "@/components/app-navigation";
 import Link from "next/link";
 import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight } from "lucide-react";
 
@@ -112,6 +113,7 @@ export default function ProfilePage() {
         )}
       </div>
       <section className="profile-brand"><span>JAM / YOUR SPACE</span><p>A little more personal.<br/><em>Every detail, just for you.</em></p><Link href="/catalog/">Continue exploring <ArrowUpRight size={14}/></Link></section>
+      <AppNavigation />
     </main>
   );
 }

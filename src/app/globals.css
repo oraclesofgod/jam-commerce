@@ -455,3 +455,53 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
  .profile-menu-copy strong{font-size:17px}
  .profile-menu-copy small{font-size:13px}
 }
+
+/* JAM experience refinement — campaign fit, collection ticker and account entry */
+.campaign{isolation:isolate}
+.campaign-copy{width:min(68%,340px);max-width:68%;z-index:3}
+.campaign h1{max-width:100%;font-size:clamp(36px,8vw,43px);line-height:1.04;letter-spacing:-1.35px}
+.campaign p{font-size:14px;line-height:1.55;max-width:100%;margin:0 0 16px}
+.campaign-cta{position:relative;z-index:4;min-height:44px;height:auto;max-width:100%;padding:0 16px;gap:8px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 5px 18px #1112}
+.campaign-art{z-index:1}
+.campaign-index{z-index:2}
+.collection-ribbon{display:flex;align-items:center;gap:13px;min-height:48px;padding:10px 13px;margin:-8px 0 25px;border:1px solid #E5EAE9;border-radius:14px;background:#F1F5F4;color:#17232C;text-decoration:none;overflow:hidden}
+.collection-ribbon>span{flex:0 0 auto;font-size:9px;letter-spacing:1.1px;font-weight:700;color:#66808A}
+.collection-ribbon>svg{flex:0 0 auto;margin-left:auto}
+.collection-ribbon-track{display:flex;align-items:center;justify-content:space-around;gap:12px;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.collection-ribbon-track b{font-size:10px;letter-spacing:.55px;font-weight:700}
+.collection-ribbon-track i{font-size:9px;font-style:normal;color:#5D9FBD}
+.avatar{position:relative;overflow:hidden}
+.avatar-image{object-fit:cover;border-radius:50%}
+.account-choice{padding:24px 2px 18px}
+.account-choice-mark{width:58px;height:58px;border-radius:19px;background:#EAF0F1;color:#47788D;display:grid;place-items:center;margin-bottom:25px}
+.account-choice h2{font-family:'Playfair Display',serif;font-size:34px;line-height:1.08;letter-spacing:-.8px;font-weight:500;color:#17232C;margin:9px 0}
+.account-choice>p:not(.eyebrow){font-size:14px;line-height:1.7;color:#758187;margin:10px 0 24px;max-width:390px}
+.account-choice-card{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 17px;margin:0 0 12px;border:1px solid #E2E9E8;border-radius:18px;background:#FFFEFA;text-align:left;color:#17232C;cursor:pointer}
+.account-choice-card>span{display:flex;flex-direction:column;gap:6px}
+.account-choice-card strong{font-size:15px;font-weight:700}
+.account-choice-card small{font-size:12px;line-height:1.5;color:#7A878C}
+.account-choice-card>b{flex:0 0 auto;font-size:12px;color:#47788D}
+.account-choice-primary{background:#17232C;border-color:#17232C;color:#FFFEFA}
+.account-choice-primary small{color:#C3CFD2}
+.account-choice-primary>b{color:#A9D8ED}
+.guest-entry{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;color:#405F6B;text-decoration:none;font-size:13px;font-weight:700}
+.account-screen .account-privacy{font-size:11px;line-height:1.6}
+.account-screen .account-intro{padding-top:12px}
+.account-screen .account-intro h2{font-size:35px;font-weight:700}
+.avatar-upload{position:relative;width:112px;height:112px;border:0;border-radius:50%;padding:0;margin:0 auto 22px;display:block;background:#EAF0F1;box-shadow:0 0 0 7px #F1F5F4;cursor:pointer;overflow:visible}
+.avatar-upload>img,.avatar-upload-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#63818D}
+.avatar-camera{position:absolute;right:0;bottom:0;width:36px;height:36px;border:3px solid #FFFEFA;border-radius:50%;display:grid;place-items:center;background:#17232C;color:white}
+.avatar-file-input{display:none}
+.account-screen .account-intro:has(.avatar-upload){text-align:center;padding-top:12px}
+.account-screen .account-intro:has(.avatar-upload)>p:last-child{margin-left:auto;margin-right:auto}
+.account-screen .account-form{gap:17px}
+.account-screen .account-field{font-size:13px}
+.account-screen .account-input input{font-size:15px}
+.account-screen .account-links{font-size:13px}
+.profile-screen{padding-top:34px}
+.profile-screen>.profile-card{margin-top:10px}
+.profile-screen .profile-avatar-large{position:relative;overflow:hidden}
+.profile-screen .profile-avatar-large img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media(max-width:390px){.campaign{padding:21px 17px}.campaign-copy{width:70%;max-width:70%}.campaign h1{font-size:33px}.campaign-cta{font-size:12px;padding:0 12px}.collection-ribbon{gap:8px;padding:9px}.collection-ribbon>span{font-size:8px}.collection-ribbon-track{gap:8px}.collection-ribbon-track b{font-size:9px}}
+@media(min-width:600px){.campaign-copy{width:62%;max-width:62%}.collection-ribbon{min-height:52px;padding:12px 17px}.collection-ribbon-track{gap:18px}.collection-ribbon-track b{font-size:11px}}
+@media(hover:hover){.account-choice-card{transition:transform .2s ease,border-color .2s ease,background .2s ease}.account-choice-card:hover{transform:translateY(-2px);border-color:#A9D8ED}}

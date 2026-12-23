@@ -7,10 +7,12 @@ const principles = [
   { number: "03", title: "Gifting, reimagined", detail: "Thoughtful finds for the people and moments worth celebrating." },
 ];
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const siteHref = (path: string) => `${basePath}${path}`;
+
+const collectionRoutes = ["/fragrance/", "/accessories/", "/gifting/"];
+
 export default function HomePage() {
-  const homeHref = process.env.NEXT_PUBLIC_BASE_PATH
-    ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`
-    : "/";
   return (
     <main>
       <SiteHeader />
@@ -20,8 +22,8 @@ export default function HomePage() {
           <h1 id="hero-title">The art of<br /><em>being</em> you.</h1>
           <p className="hero-description">A considered world of fragrance, accessories and personal luxuries. Find the details that feel unmistakably yours.</p>
           <div className="hero-actions">
-            <a className="button-primary" href="#collections">Explore the collection <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#story">Discover our world</a>
+            <a className="button-primary" href={siteHref("/fragrance/")}>Explore the collection <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={siteHref("/our-story/")}>Discover our world</a>
           </div>
         </div>
         <div className="hero-stage" role="img" aria-label="JAM campaign art direction: layered soft-blue and blush forms with editorial typography">
@@ -32,28 +34,34 @@ export default function HomePage() {
           </div>
           <div className="stage-bottomline"><span>JAM / EST. LAGOS</span><span>CURATED WITH INTENTION</span></div>
         </div>
-        <div className="hero-meta"><span>FRAGRANCE · ACCESSORIES · BEAUTY · GIFTS</span><a href="#collections">SCROLL TO DISCOVER ↓</a></div>
+        <div className="hero-meta"><span>FRAGRANCE · ACCESSORIES · BEAUTY · GIFTS</span><a href={siteHref("/fragrance/")}>START DISCOVERING ↗</a></div>
       </section>
 
-      <section className="intro-band" id="story">
+      <section className="intro-band">
         <p className="eyebrow">MORE THAN THE THINGS YOU OWN</p>
         <h2>Luxury is personal.<br /><em>Make it yours.</em></h2>
         <p>From the scent you become known for to the finishing touch that completes a look, discover pieces chosen to express who you are.</p>
       </section>
 
-      <section className="collections-section" id="collections">
+      <section className="collections-section" aria-labelledby="collections-title">
         <div className="section-heading">
-          <div><p className="eyebrow">THE JAM EDITS</p><h2>Find your <em>something.</em></h2></div>
+          <div><p className="eyebrow">THE JAM EDITS</p><h2 id="collections-title">Find your <em>something.</em></h2></div>
           <p className="section-aside">A WORLD OF DETAILS.<br />A POINT OF VIEW.</p>
         </div>
         <div className="collection-grid">
           {collections.map((item, index) => (
-            <article className={`collection-card collection-card-${index + 1}`} id={item.anchor} key={item.number}>
+            <a className={`collection-card collection-card-${index + 1}`} href={siteHref(collectionRoutes[index])} key={item.number} aria-label={`Explore ${item.name}`}>
               <span className="collection-index">{item.number} / THE EDIT</span>
               <span className="collection-art" aria-hidden="true"><span>{index === 0 ? "SCENT" : index === 1 ? "FORM" : "GIVE"}</span></span>
               <span className="collection-card-bottom"><span><strong>{item.name}</strong><small>{item.detail}</small></span><span className="collection-arrow" aria-hidden="true">↗</span></span>
-            </article>
+            </a>
           ))}
+        </div>
+        <div className="category-quicklinks" aria-label="Shop all categories">
+          <a href={siteHref("/fragrance/")}>Fragrance <span>↗</span></a>
+          <a href={siteHref("/accessories/")}>Accessories <span>↗</span></a>
+          <a href={siteHref("/beauty/")}>Beauty <span>↗</span></a>
+          <a href={siteHref("/gifting/")}>Gifting <span>↗</span></a>
         </div>
       </section>
 
@@ -70,12 +78,14 @@ export default function HomePage() {
 
       <section className="closing-panel">
         <p className="eyebrow">YOUR NEXT FAVOURITE IS WAITING</p><h2>Discover the<br /><em>details.</em></h2>
-        <a className="button-light" href="#collections">Explore JAM <span aria-hidden="true">↗</span></a>
+        <a className="button-light" href={siteHref("/fragrance/")}>Explore JAM <span aria-hidden="true">↗</span></a>
       </section>
 
       <footer className="site-footer">
-        <a className="footer-brand" href={homeHref}>JAM<span>.</span></a>
-        <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p><p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
+        <a className="footer-brand" href={siteHref("/")}>JAM<span>.</span></a>
+        <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p>
+        <a href={siteHref("/our-story/")}>OUR STORY ↗</a>
+        <p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>
   );

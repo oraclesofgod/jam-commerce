@@ -71,3 +71,54 @@
 .checkout-button{text-decoration:none;cursor:pointer}.checkout-button:focus-visible,.checkout-back:focus-visible,.delivery-form input:focus-visible,.delivery-form textarea:focus-visible{outline:2px solid #9a7669;outline-offset:3px}
 
 .product-details-panel{padding:0 0 15px;border-bottom:1px solid var(--line)}.product-details-panel p{font-size:11px;line-height:1.65;color:#5f5a55;margin:0 0 7px}.product-details-panel span,.product-details-panel small{display:block;font-size:9px;color:#928c86;margin-top:5px}.quantity button:disabled{opacity:.35;cursor:not-allowed}.added-view-bag{display:flex;justify-content:center;align-items:center;gap:5px;margin:8px auto 0;color:#4f4944;text-decoration:none;font-size:10px;font-weight:650}
+
+
+/* JAM visual refinement — pass 01: restrained colour grading */
+:root{
+  --paper:#F8F7F4;
+  --ink:#17232C;
+  --muted:#858D91;
+  --line:#E7E9E7;
+  --espresso:#202D35;
+  --blue:#A9D8ED;
+  --pink:#E9A9B9;
+  --jam-surface:#F1F3F2;
+  --jam-blue-deep:#5D9FBD;
+}
+html,body{background:#EEF0EF;color:var(--ink)}
+.app-shell,.product-screen{background:var(--paper)}
+.avatar,.screen-mark{background:#E7F0F2;color:#365767}
+.icon-button,.screen-action,.screen-back,.checkout-back{background:#EEF1F0;color:var(--ink)}
+.eyebrow{color:#77858B}
+.campaign{background:#202D35}
+.campaign h1 em{color:#A9D8ED}
+.campaign-kicker{color:#C7DCE4}
+.campaign-glow{background:linear-gradient(90deg,#202D35 0%,#202D35B8 36%,transparent 100%)}
+.campaign-image{mix-blend-mode:normal;filter:saturate(.82) contrast(1.04)}
+.campaign-cta{background:#F8F7F4;color:#17232C}
+.category-pill{background:#EEF1F0;color:#33434B}
+.category-pill.active{background:#17232C;color:#FFFEFA}
+.product-photo{background:#E9EDEC}
+.product-tag{background:#FFFEFAE8;color:#263943}
+.favorite.saved{color:#C06F83}
+.brand-note{background:#EAF0F1;color:#17232C}
+.brand-note>span{color:#5D8798}
+.brand-note p em,.catalog-intro h2 em{color:#5D9FBD}
+.brand-note a{color:#17232C}
+.bottom-nav{background:#FFFEFAF2;border-color:#E7E9E7}
+.nav-item.selected{color:#17232C}
+.nav-item.selected svg{fill:#17232C;stroke:#17232C}
+.nav-item.selected svg path:not(:first-child){stroke:#FFFEFA}
+.detail-visual{background:#263943}
+.detail-back,.detail-heart{background:#FFFEFA;color:#17232C}
+.bag-add,.checkout-button,.floating-bag{background:#17232C;color:#FFFEFA}
+.search-field,.detail-tags span,.detail-option>button,.quantity button,.empty-icon,.profile-menu-icon{background:#EEF1F0;color:#33434B}
+.profile-card,.bag-total,.checkout-summary{background:#EEF1F0}
+.profile-avatar-large{background:#E6DDE0;color:#694B58}
+.profile-brand{background:#202D35}
+.checkout-section{border-color:#E7E9E7;background:#FFFEFA}
+.checkout-icon{background:#EAF0F1;color:#365767}
+.checkout-progress i{background:#5D9FBD}
+.delivery-form input:focus,.delivery-form textarea:focus{border-color:#5D9FBD;box-shadow:0 0 0 3px #5D9FBD1A}
+.checkout-button:focus-visible,.checkout-back:focus-visible,.delivery-form input:focus-visible,.delivery-form textarea:focus-visible,.category-pill:focus-visible,.campaign-cta:focus-visible{outline-color:#5D9FBD}
+@media(min-width:900px){body{background:#E9EEED}.app-shell,.product-screen{box-shadow:0 24px 80px #17232C12}}

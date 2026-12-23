@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {Save,Settings2,Truck,Mail,ShieldCheck} from "lucide-react";
+import {Save,Truck,Mail,ShieldCheck} from "lucide-react";
 import ControlRoomFrame from "@/components/control-room-frame";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type OpsSettings={deliveryFee:string;freeDeliveryThreshold:string;processingDays:string;supportEmail:string;supportPhone:string;returnsPolicy:string};

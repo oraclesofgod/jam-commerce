@@ -93,7 +93,7 @@ async function fetchCatalog(): Promise<CatalogSnapshot> {
     categories: categoryResult.error
       ? defaultCategories
       : (categoryResult.data ?? []).map((row: any) => row.name),
-    error: categoryResult.error?.message ?? "",
+    error: "",
   };
 }
 

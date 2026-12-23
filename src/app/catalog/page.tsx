@@ -32,7 +32,7 @@ export default function CatalogPage(){
   if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==="name-desc")return [...filtered].sort((a,b)=>b.name.localeCompare(a.name));
   return filtered;
- },[category,query,sort]);
+ },[products,category,query,sort]);
  function toggle(slug:string){
   setSaved(old=>{const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];localStorage.setItem("jam-favorites",JSON.stringify(next));return next;});
  }

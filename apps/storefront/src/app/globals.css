@@ -1921,3 +1921,14 @@ body:has(.jam-app-home){background:#fff;padding-bottom:0}
  .jam-app-screen{min-height:calc(100svh - 76px)}
  .mobile-dock{position:fixed}
 }
+
+.jam-reference-product-photo.jam-reference-fragrance-photo{background-image:url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=750&q=88")}
+.jam-reference-product-photo.jam-reference-beauty-photo{background-image:url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=750&q=88")}
+.product-mobile-purchase{display:flex;align-items:center;gap:9px}
+.product-mobile-option{min-width:0;flex:0 1 48%;height:50px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:99px;background:#f5f5f4;color:#303638}
+.product-mobile-option select{width:100%;height:100%;padding:0 14px;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:11px;text-align:center;text-align-last:center;appearance:none}
+.product-mobile-option>span{padding:0 14px;font-size:11px}
+.product-mobile-purchase .add-to-bag{min-width:0;min-height:50px;flex:1;padding:0 12px;border-radius:99px;background:#292e30;font-size:11px}
+.product-mobile-purchase .add-to-bag span{display:none}
+.product-mobile-purchase .add-to-bag:before{content:"Add to bag"}
+.product-mobile-purchase>div:not(.product-mobile-option){display:none}

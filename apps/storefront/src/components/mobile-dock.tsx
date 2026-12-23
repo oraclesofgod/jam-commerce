@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useBag } from "@/components/bag-provider";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -14,6 +15,8 @@ const destinations = [
 
 export function MobileDock() {
   const pathname = usePathname() || "/";
+  const { lines, hydrated } = useBag();
+  const bagCount = lines.reduce((total, line) => total + line.quantity, 0);
   const routePath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || "/" : pathname;
   const currentPath = routePath.endsWith("/") ? routePath.slice(0, -1) || "/" : routePath;
 
@@ -30,7 +33,7 @@ export function MobileDock() {
             aria-current={active ? "page" : undefined}
           >
             <span className="mobile-dock-symbol" aria-hidden="true">{item.symbol}</span>
-            <span className="mobile-dock-label">{item.label}</span>
+            <span className="mobile-dock-label">{item.label}{item.href === "/bag/" && hydrated && bagCount > 0 ? ` · ${bagCount}` : ""}</span>
           </Link>
         );
       })}

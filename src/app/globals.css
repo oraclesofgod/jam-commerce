@@ -924,3 +924,8 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .customer-order-event small{margin-top:4px;color:#899397;font-size:9px}
 .customer-order-event p{margin:6px 0 0;color:#6d7d82;font-size:11px;line-height:1.6}
 .control-module-heading h2 svg,.control-customer-section h3 svg{vertical-align:middle}
+
+.control-module-shortcuts{display:flex;gap:7px;overflow-x:auto;padding:0 0 13px;margin:-4px 0 22px;border-bottom:1px solid #e5e5df;scrollbar-width:none}
+.control-module-shortcuts::-webkit-scrollbar{display:none}
+.control-module-shortcuts a{flex:0 0 auto;padding:8px 11px;border:1px solid #e0e5e2;border-radius:99px;color:#63777e;text-decoration:none;font-size:10px;font-weight:650}
+.control-module-shortcuts a:hover{background:#eaf1f1;color:#17232c}

@@ -11,16 +11,16 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 
 const rows = [
-  { label: "My orders", sub: "Track and manage your purchases", href: "/bag/", Icon: ShoppingBag },
+  { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
   { label: "Saved favourites", sub: "Your personal edit", href: "/favorites/", Icon: Heart },
-  { label: "Delivery details", sub: "Addresses and preferences", href: "/profile/", Icon: MapPin },
-  { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
+  { label: "Delivery details", sub: "Addresses and preferences", href: "/addresses/", Icon: MapPin },
   { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
   { label: "Help & support", sub: "We’re here to help", href: "mailto:hello@jomisAura.com", Icon: Headphones },
 ];
 
 export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
@@ -36,6 +36,10 @@ export default function ProfilePage() {
         if (!alive) return;
         if (error) setAccountError(error.message);
         setUser(data.session?.user ?? null);
+        if (data.session?.user) {
+          const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", data.session.user.id).maybeSingle();
+          if (alive) setIsAdmin(!!membership);
+        }
         setLoading(false);
       }).catch((cause: unknown) => {
         if (!alive) return;
@@ -43,7 +47,7 @@ export default function ProfilePage() {
         setLoading(false);
       });
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) setUser(session?.user ?? null);
+        if (alive) { setUser(session?.user ?? null); if (!session?.user) setIsAdmin(false); }
       });
       return () => {
         alive = false;
@@ -100,6 +104,7 @@ export default function ProfilePage() {
             <ChevronRight size={18} />
           </Link>
         ))}
+        {isAdmin && <Link href="/control-room/" className="profile-menu-row"><span className="profile-menu-icon"><Settings size={19}/></span><span className="profile-menu-copy"><strong>JAM Control Room</strong><small>Manage products and storefront listings</small></span><ChevronRight size={18}/></Link>}
         {user && (
           <button type="button" className="profile-menu-row profile-signout" onClick={signOut} disabled={signingOut}>
             <span className="profile-menu-icon"><LogOut size={19} /></span>

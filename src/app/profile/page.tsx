@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut } from "lucide-react";
-import AppNavigation from "@/components/app-navigation";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
@@ -20,8 +19,10 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
+  const [localAvatar, setLocalAvatar] = useState("");
 
   useEffect(() => {
+    try { setLocalAvatar(localStorage.getItem("jam-profile-avatar") || ""); } catch {}
     let alive = true;
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try {
@@ -70,7 +71,7 @@ export default function ProfilePage() {
     <main className="app-shell inner-screen">
       <ScreenHeader title="Your space" />
       <section className="profile-card">
-        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url ? <img src={String(user.user_metadata.avatar_url)} alt="" /> : user ? String(displayName).charAt(0).toUpperCase() : "J"}</div>
+        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" /> : user ? String(displayName).charAt(0).toUpperCase() : "J"}</div>
         <div>
           <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : "WELCOME TO JAM"}</p>
           <h2>{loading ? "Loading your space…" : user ? displayName : "Your personal space."}</h2>

@@ -12,7 +12,8 @@ export default function BagPage() {
     const product = catalogProducts.find(item => item.id === line.productId && item.status === "active");
     const variant = product?.variants.find(item => item.id === line.variantId);
     if (!product || !variant || getAvailableStock(variant) < 1) return [];
-    return [{ line, product, variant, available: getAvailableStock(variant) }];
+    const available = getAvailableStock(variant);
+    return [{ line: { ...line, quantity: Math.min(line.quantity, available) }, product, variant, available }];
   });
   const subtotal = items.reduce((sum, item) => sum + item.variant.priceKobo * item.line.quantity, 0);
 

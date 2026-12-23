@@ -2,18 +2,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
-import {Heart,Search,X,ArrowUpRight} from "lucide-react";
+import {Heart,Search,X,ArrowUpRight,SlidersHorizontal,Check,ChevronDown} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 import {products,money} from "@/lib/products";
 
 const categories=["All","Perfumes","Body mists","Watches","Bags","Beauty","Gifting"];
-type SortMode="featured"|"price-low"|"price-high"|"name";
+type SortMode="featured"|"price-low"|"price-high"|"name"|"name-desc";\nconst sortOptions:{value:SortMode;label:string;hint:string}[]=[{value:"featured",label:"Featured",hint:"Our considered edit"},{value:"price-low",label:"Price: low to high",hint:"Find a piece within reach"},{value:"price-high",label:"Price: high to low",hint:"Explore premium picks"},{value:"name",label:"Name: A–Z",hint:"Alphabetical order"},{value:"name-desc",label:"Name: Z–A",hint:"Reverse alphabetical order"}];
 
 export default function CatalogPage(){
  const [category,setCategory]=useState("All");
  const [query,setQuery]=useState("");
- const [sort,setSort]=useState<SortMode>("featured");
+ const [sort,setSort]=useState<SortMode>("featured");\n const [sortOpen,setSortOpen]=useState(false);
  const [saved,setSaved]=useState<string[]>([]);
  useEffect(()=>{
   const requested=new URLSearchParams(window.location.search).get("category");
@@ -24,7 +24,7 @@ export default function CatalogPage(){
   const filtered=products.filter(p=>(category==="All"||p.category===category)&&(`${p.name} ${p.type} ${p.category} ${p.tag}`.toLowerCase().includes(query.trim().toLowerCase())));
   if(sort==="price-low")return [...filtered].sort((a,b)=>a.price-b.price);
   if(sort==="price-high")return [...filtered].sort((a,b)=>b.price-a.price);
-  if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));\n  if(sort==="name-desc")return [...filtered].sort((a,b)=>b.name.localeCompare(a.name));
   return filtered;
  },[category,query,sort]);
  function toggle(slug:string){
@@ -39,7 +39,7 @@ export default function CatalogPage(){
   </div>
   <div className="catalog-filter-heading"><span className="eyebrow">BROWSE BY CATEGORY</span><span>{categories.length-1} edits</span></div>
   <div className="category-rail catalog-categories" role="group" aria-label="Filter by category">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} aria-pressed={category===c} className={category===c?"category-pill active":"category-pill"}>{c}</button>)}</div>
-  <div className="catalog-toolbar"><div className="catalog-count"><strong>{visible.length}</strong><span>{visible.length===1?"piece":"pieces"} <i>·</i> {category==="All"?"All collections":category}</span></div><label className="catalog-sort"><span>Sort</span><select value={sort} onChange={e=>setSort(e.target.value as SortMode)} aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
+  <div className="catalog-toolbar"><div className="catalog-count"><strong>{visible.length}</strong><span>{visible.length===1?"piece":"pieces"} <i>·</i> {category==="All"?"All collections":category}</span></div><button type="button" className="catalog-sort-trigger" onClick={()=>setSortOpen(true)} aria-haspopup="dialog" aria-expanded={sortOpen}><span className="catalog-sort-icon"><SlidersHorizontal size={16}/></span><span><small>SORT BY</small><strong>{sortOptions.find(o=>o.value===sort)?.label}</strong></span><ChevronDown size={16}/></button></div>
   {visible.length>0?<div className="product-grid catalog-product-grid">{visible.map(p=><article className="product-card" key={p.slug}><Link href={`/product/${p.slug}/`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw, 260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/product/${p.slug}/`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>:<div className="catalog-empty"><span className="catalog-empty-mark"><Search size={19}/></span><p className="eyebrow">NO MATCHES JUST YET</p><h3>Nothing in this edit.</h3><p>Try another search or explore a different collection.</p><button onClick={clearFilters}>Clear filters <ArrowUpRight size={15}/></button></div>}
   <AppNavigation/>
  </main>;

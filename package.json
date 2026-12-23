@@ -10,7 +10,8 @@
     "dev": "npm run dev --workspace @jam/storefront",
     "build": "npm run build --workspace @jam/storefront",
     "lint": "npm run lint --workspace @jam/storefront",
-    "typecheck": "npm run typecheck --workspace @jam/storefront"
+    "typecheck": "npm run typecheck --workspace @jam/storefront",
+    "verify:export": "node scripts/verify-static-export.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

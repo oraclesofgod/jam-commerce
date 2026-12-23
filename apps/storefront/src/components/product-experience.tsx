@@ -14,64 +14,86 @@ export function ProductExperience() {
   const product = useMemo(() => catalogProducts.find(item => item.slug === slug && item.status === "active"), [slug]);
   const availableVariants = product?.variants.filter(variant => getAvailableStock(variant) > 0) ?? [];
   const [variantId, setVariantId] = useState("");
-  const selectedVariant = availableVariants.find(variant => variant.id === variantId) ?? availableVariants[0];
   const [imageIndex, setImageIndex] = useState(0);
+  const selectedVariant = availableVariants.find(variant => variant.id === variantId) ?? availableVariants[0];
+  const selectedImage = product?.images[imageIndex];
 
   return (
-    <main>
+    <main className="product-experience">
       <SiteHeader />
-      <section className="product-detail">
-        <a className="section-back" href={`${base}/`}>← BACK TO JAM</a>
-        {!product || !selectedVariant ? (
-          <div className="product-unavailable">
-            <p className="eyebrow">THE JAM CATALOGUE</p>
-            <h1>This piece is <em>not available yet.</em></h1>
-            <p>We only display verified products with confirmed details and availability. Explore the collections while we prepare the catalogue.</p>
-            <a className="button-primary" href={`${base}/fragrance/`}>Explore collections <span>↗</span></a>
-          </div>
-        ) : (
-          <div className="product-detail-grid">
-            <div className="product-gallery">
-              <div className="product-detail-image" style={product.images[imageIndex] ? { backgroundImage: `url("${product.images[imageIndex].src}")` } : undefined}>
-                {!product.images[imageIndex] && <span>PRODUCT IMAGE TO BE ADDED</span>}
+      <div className="product-breadcrumb">
+        <a href={`${base}/`}>Home</a><span>/</span>
+        <a href={`${base}/${product?.category.includes("fragrance") || product?.category === "body-mist" ? "fragrance" : product?.category === "beauty" ? "beauty" : "accessories"}/`}>Shop</a><span>/</span>
+        <span>{product?.name || "Product details"}</span>
+      </div>
+
+      {!product || !selectedVariant ? (
+        <section className="product-unavailable product-unavailable-reference">
+          <p className="shop-overline">THE JAM CATALOGUE · PRODUCT DETAILS</p>
+          <h1>This piece is <em>not available just yet.</em></h1>
+          <p>We publish products only when their details, pricing and availability have been verified. Browse the collections while we prepare the catalogue.</p>
+          <a className="product-back-link" href={`${base}/fragrance/`}>Explore the collections <span>↗</span></a>
+        </section>
+      ) : (
+        <>
+          <section className="product-detail-reference">
+            <div className="product-gallery-reference">
+              <div className="product-gallery-main">
+                {selectedImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={selectedImage.src} alt={selectedImage.alt || product.name} />
+                ) : (
+                  <div className="product-image-pending"><span>JAM</span><small>PRODUCT PHOTOGRAPHY</small></div>
+                )}
+                <span className="product-image-count">{String(imageIndex + 1).padStart(2, "0")} / {String(Math.max(product.images.length, 1)).padStart(2, "0")}</span>
               </div>
               {product.images.length > 1 && (
-                <div className="product-thumbnails">
+                <div className="product-thumbnails-reference" aria-label="Product images">
                   {product.images.map((image, index) => (
-                    <button type="button" key={image.src} className={index === imageIndex ? "product-thumbnail is-active" : "product-thumbnail"} onClick={() => setImageIndex(index)} aria-label={`View product image ${index + 1}`}>
-                      <span style={{ backgroundImage: `url("${image.src}")` }} />
+                    <button type="button" key={image.src} className={index === imageIndex ? "is-active" : ""} onClick={() => setImageIndex(index)} aria-label={`View image ${index + 1}`} aria-pressed={index === imageIndex}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={image.src} alt="" />
                     </button>
                   ))}
                 </div>
               )}
             </div>
-            <div className="product-detail-copy">
-              <p className="eyebrow">{product.brand} · {product.category.replaceAll("-", " ")}</p>
+
+            <div className="product-information">
+              <p className="shop-overline">{product.brand} <span>·</span> {product.category.replaceAll("-", " ")}</p>
               <h1>{product.name}</h1>
-              <p className="product-detail-price">{formatNaira(selectedVariant.priceKobo)}</p>
-              <p className="product-detail-description">{product.description}</p>
+              <p className="product-reference-price">{formatNaira(selectedVariant.priceKobo)}</p>
+              <div className="product-reference-rule" />
+              <p className="product-reference-description">{product.description}</p>
+
               {availableVariants.length > 1 && (
-                <div className="product-variant-picker">
-                  <p className="eyebrow">SELECT AN OPTION</p>
+                <fieldset className="product-options">
+                  <legend>Choose an option</legend>
                   <div>{availableVariants.map(variant => (
-                    <button type="button" key={variant.id} className={(selectedVariant.id === variant.id ? "is-selected " : "") + "product-variant-option"} onClick={() => setVariantId(variant.id)}>
-                      {variant.label}
-                    </button>
+                    <button type="button" key={variant.id} className={selectedVariant.id === variant.id ? "is-selected" : ""} onClick={() => setVariantId(variant.id)} aria-pressed={selectedVariant.id === variant.id}>{variant.label}</button>
                   ))}</div>
-                </div>
+                </fieldset>
               )}
-              <p className="product-stock">IN STOCK · {getAvailableStock(selectedVariant)} AVAILABLE</p>
-              <AddToBagButton productId={product.id} variantId={selectedVariant.id} />
-              <p className="product-detail-note">Every listing is published with verified product information and current availability.</p>
+
+              <p className="product-availability"><span /> {getAvailableStock(selectedVariant)} available</p>
+              <div className="product-purchase-desktop"><AddToBagButton productId={product.id} variantId={selectedVariant.id} /></div>
+              <div className="product-information-note">
+                <span>01</span><p>Product details and availability are shown as confirmed in the JAM catalogue.</p>
+              </div>
+              <a className="product-continue-link" href={`${base}/our-story/`}>Discover the JAM story <span>↗</span></a>
             </div>
+          </section>
+          <div className="product-mobile-purchase">
+            <div><small>YOUR SELECTION</small><strong>{formatNaira(selectedVariant.priceKobo)}</strong></div>
+            <AddToBagButton productId={product.id} variantId={selectedVariant.id} />
           </div>
-        )}
-      </section>
-      <footer className="site-footer">
-        <a className="footer-brand" href={`${base}/`}>JAM<span>.</span></a>
+        </>
+      )}
+
+      <footer className="shop-footer product-reference-footer">
+        <a className="shop-footer-wordmark" href={`${base}/`}>JAM<span>.</span></a>
         <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p>
         <a href={`${base}/our-story/`}>OUR STORY ↗</a>
-        <p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>
   );

@@ -9,7 +9,7 @@ import {useCatalogProducts} from "@/lib/catalog";
 
 
 export default function HomePage(){
-  const {products}=useCatalogProducts();
+  const {products,loading}=useCatalogProducts();
   const [saved,setSaved]=useState<string[]>([]);
   const [avatar,setAvatar]=useState("");
   const [customerName,setCustomerName]=useState("");
@@ -33,7 +33,7 @@ export default function HomePage(){
     <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections"><span>THE JAM COLLECTIONS</span><div className="collection-ribbon-window"><div className="collection-ribbon-track"><span>PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span><span aria-hidden="true">PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span></div></div><ArrowUpRight size={15}/></Link>
     <section className="section-block arrivals">
       <div className="section-heading"><div><p className="eyebrow">A CONSIDERED SELECTION</p><h2>New arrivals</h2></div><Link href="/catalog/">View all <ArrowUpRight size={14}/></Link></div>
-      <div className="product-grid">{products.slice(0,4).map(p=><article className="product-card" key={p.slug}><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw,260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>
+      {loading?<div className="catalog-loading" role="status"><span className="catalog-loading-mark"/><p>Refreshing the JAM collection…</p></div>:<div className="product-grid">{products.slice(0,4).map(p=><article className="product-card" key={p.slug}><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw,260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>
     </section>
     <section className="brand-note"><span>JAM / THE EDIT</span><p>Good taste is in the details.<br/><em>Make every day feel considered.</em></p><Link href="/catalog/">Discover the edit <ArrowUpRight size={15}/></Link></section>
     <AppNavigation/>

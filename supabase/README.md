@@ -13,7 +13,7 @@ Apply `supabase/migrations/202612230001_initial_jam_schema.sql` in the Supabase 
 2. Select **SQL Editor**.
 3. Create a new query.
 4. Paste the complete migration file and run it once.
-5. Confirm the tables appear under **Table Editor**.
+5. Confirm the tables appear under **Table Editor**.\n\nThen apply `supabase/migrations/202612230002_catalogue_seed_and_media.sql` in a second SQL Editor query. It seeds the four current illustrative storefront listings into `products` and `categories`, attaches their existing demo image URLs, and creates the public-read / admin-write `jam-product-media` Storage bucket. It does not create stock quantities or real inventory claims.
 
 The migration creates customer profiles and addresses, categories, products and product images, admin membership, orders and order items, wishlists, marketing consent records, communication logs, and admin audit logs. It does not insert invented JAM products or customer data.
 
@@ -22,7 +22,7 @@ Do not expose an admin-registration button. After the owner account has been cre
 
 ```sql
 insert into public.admin_users (user_id, role)
-values ('REPLACE_WITH_AUTH_USER_UUID', 'owner');
+values ('REPLACE_WITH_AUTH_USER_UUID', 'owner')\non conflict (user_id) do update set role = 'owner';
 ```
 
 Only a trusted project operator should run this statement. Admin membership cannot be self-assigned through the customer browser.
@@ -33,5 +33,5 @@ Only a trusted project operator should run this statement. Admin membership cann
 - Public users can read active categories and published products only.
 - Customers can access only their own profile, addresses, wishlists, consents and orders.
 - Customers cannot write order totals, payment state, stock quantities, or admin membership.
-- Product images use storage paths; public/private bucket policy will be configured separately once the final image delivery model is chosen.
+- Product media bucket `jam-product-media` is public-read for storefront images; uploads, updates and deletes require an authenticated JAM admin role.\n- The Control Room is available at `/control-room/` and checks `admin_users` before exposing catalogue tools. It supports product creation, editing, deletion, categories, prices, stock, publication state and image uploads.
 - This is the database foundation, not yet a live checkout or payment integration.

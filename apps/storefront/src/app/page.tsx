@@ -7,7 +7,7 @@ const principles = [
   { number: "03", title: "Gifting, reimagined", detail: "Thoughtful finds for the people and moments worth celebrating." },
 ];
 
-export default function HomePage() {
+export default function HomePage() {\n  const homeHref = process.env.NEXT_PUBLIC_BASE_PATH\n    ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`\n    : "/";
   return (
     <main>
       <SiteHeader />
@@ -71,7 +71,7 @@ export default function HomePage() {
       </section>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="/">JAM<span>.</span></a>
+        <a className="footer-brand" href={homeHref}>JAM<span>.</span></a>
         <p>JOMI'S AURA & MART · LAGOS, NIGERIA</p><p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>

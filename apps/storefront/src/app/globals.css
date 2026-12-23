@@ -533,3 +533,86 @@ button { color: inherit; font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .mobile-dock-link { transition: none; }
 }
+
+
+/* Refined collection art direction: typographic, editorial and intentionally product-neutral. */
+.collection-card {
+  min-height: 440px;
+  border: 1px solid rgba(23,35,44,.035);
+  isolation: isolate;
+}
+.collection-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 0;
+  border: 1px solid rgba(23,35,44,.09);
+  pointer-events: none;
+}
+.collection-art {
+  inset: 52px 0 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.collection-art::before {
+  content: "";
+  position: absolute;
+  width: 72%;
+  height: 1px;
+  top: 50%;
+  left: 14%;
+  border: 0;
+  border-radius: 0;
+  background: rgba(23,35,44,.16);
+  transform: rotate(-34deg);
+}
+.collection-art::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 72%;
+  left: 50%;
+  top: 14%;
+  border: 0;
+  border-radius: 0;
+  background: rgba(23,35,44,.12);
+  transform: rotate(34deg);
+  box-shadow: none;
+}
+.collection-art span {
+  z-index: 1;
+  color: rgba(23,35,44,.76);
+  font: 500 clamp(58px, 7vw, 96px)/.85 var(--font-editorial);
+  letter-spacing: -.09em;
+  text-shadow: 0 12px 28px rgba(23,35,44,.07);
+}
+.collection-card-2 .collection-art::before { width: 62%; transform: rotate(28deg); }
+.collection-card-2 .collection-art::after { transform: rotate(-28deg); }
+.collection-card-3 .collection-art::before { width: 66%; transform: rotate(-18deg); }
+.collection-card-3 .collection-art::after { height: 58%; top: 21%; transform: rotate(18deg); }
+.collection-card-bottom {
+  padding: 17px 2px 0;
+  border-top: 1px solid rgba(23,35,44,.15);
+}
+.collection-card-bottom strong { letter-spacing: -.025em; }
+.collection-arrow {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(23,35,44,.18);
+  border-radius: 50%;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+.collection-card:hover .collection-arrow {
+  color: var(--jam-white);
+  background: var(--jam-ink);
+  transform: rotate(45deg);
+}
+@media (max-width: 640px) {
+  .collection-card { min-height: 290px; }
+  .collection-art { inset: 42px 0 72px; }
+  .collection-art span { font-size: clamp(64px, 18vw, 86px); }
+  .collection-card::after { inset: 9px; }
+}

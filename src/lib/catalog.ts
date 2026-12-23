@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { products as fallbackProducts, type Product } from "@/lib/products";
 
@@ -123,10 +123,9 @@ export function useCatalogProducts() {
   );
   const [loading, setLoading] = useState(!cachedSnapshot);
 
-  useEffect(() => {
-    let active = true;
-
-    // Restore the last real database response first; refresh it silently.
+  // Restore the browser's last successful catalogue before the first paint.
+  // This avoids a visible empty grid while the background Supabase refresh starts.
+  useLayoutEffect(() => {
     if (!cachedSnapshot) {
       const persisted = readPersistedCatalog();
       if (persisted) cachedSnapshot = persisted;
@@ -135,6 +134,10 @@ export function useCatalogProducts() {
       setSnapshot(cachedSnapshot);
       setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
 
     if (!catalogRequest) {
       catalogRequest = fetchCatalog()

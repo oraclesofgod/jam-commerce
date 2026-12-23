@@ -9,7 +9,7 @@ import {useCatalogProducts} from "@/lib/catalog";
 
 
 export default function HomePage(){
-  const {products,loading}=useCatalogProducts();
+  const {products}=useCatalogProducts();
   const [saved,setSaved]=useState<string[]>([]);
   const [avatar,setAvatar]=useState("");
   const [customerName,setCustomerName]=useState("");
@@ -23,7 +23,7 @@ export default function HomePage(){
   }
   return <main className="app-shell">
     <header className="profile-header">
-      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":customerResolved?"WELCOME TO JAM":"YOUR JAM SPACE"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:customerResolved?"Jomi’s Aura & Mart":"Loading your space…"}</p><p className="profile-location">{customerName?"What would you love to find today?":customerResolved?"Your everyday signature.":"Preparing your personal storefront."}</p></div></div>
+      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":customerResolved?"WELCOME TO JAM":"YOUR JAM SPACE"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:"Jomi’s Aura & Mart"}</p><p className="profile-location">{customerName?"What would you love to find today?":"What would you love to find today?"}</p></div></div>
       <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
     {announcement&&<div className="jam-announcement">{announcement}</div>}
@@ -34,7 +34,7 @@ export default function HomePage(){
     <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections"><span>THE JAM COLLECTIONS</span><div className="collection-ribbon-window"><div className="collection-ribbon-track"><span>PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span><span aria-hidden="true">PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i></span></div></div><ArrowUpRight size={15}/></Link>
     <section className="section-block arrivals">
       <div className="section-heading"><div><p className="eyebrow">A CONSIDERED SELECTION</p><h2>New arrivals</h2></div><Link href="/catalog/">View all <ArrowUpRight size={14}/></Link></div>
-      {loading?<div className="catalog-loading" role="status"><span className="catalog-loading-mark"/><p>Refreshing the JAM collection…</p></div>:<div className="product-grid">{products.slice(0,4).map(p=><article className="product-card" key={p.slug}><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw,260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>}
+      <div className="product-grid">{products.slice(0,4).map(p=><article className="product-card" key={p.slug}><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:600px) 44vw,260px"/><span className="product-tag">{p.tag}</span></Link><button className={saved.includes(p.slug)?"favorite saved":"favorite"} onClick={()=>toggle(p.slug)} aria-label={saved.includes(p.slug)?`Remove ${p.name} from favourites`:`Add ${p.name} to favourites`}><Heart size={19} fill={saved.includes(p.slug)?"currentColor":"none"}/></button><div className="product-meta"><div><Link href={`/item/?slug=${encodeURIComponent(p.slug)}`} className="product-name">{p.name}</Link><p>{p.type}</p></div><strong>{money(p.price)}</strong></div></article>)}</div>
     </section>
     <section className="brand-note"><span>JAM / THE EDIT</span><p>Good taste is in the details.<br/><em>Make every day feel considered.</em></p><Link href="/catalog/">Discover the edit <ArrowUpRight size={15}/></Link></section>
     <AppNavigation/>

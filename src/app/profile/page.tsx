@@ -15,6 +15,7 @@ const rows = [
   { label: "Saved favourites", sub: "Your personal edit", href: "/favorites/", Icon: Heart },
   { label: "Delivery details", sub: "Addresses and preferences", href: "/profile/", Icon: MapPin },
   { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
+  { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
   { label: "Help & support", sub: "We’re here to help", href: "mailto:hello@jomisAura.com", Icon: Headphones },
 ];
 

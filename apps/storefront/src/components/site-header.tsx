@@ -3,7 +3,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
-const homeHref = process.env.NEXT_PUBLIC_BASE_PATH\n  ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`\n  : "/";\n\nconst links = [
+const homeHref = process.env.NEXT_PUBLIC_BASE_PATH
+  ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`
+  : "/";
+
+const links = [
   { href: "#fragrance", label: "Fragrance" },
   { href: "#accessories", label: "Accessories" },
   { href: "#gifting", label: "Gifting" },

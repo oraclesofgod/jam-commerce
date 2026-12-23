@@ -5,7 +5,7 @@ const sections = {
   fragrance: {
     number: "01",
     eyebrow: "THE SCENT WARDROBE",
-    title: "Fragrance,\nwith a point of view.",
+    title: "Fragrance,|with a point of view.",
     intro: "Discover the scent that says something about you. Explore the fragrance families and formats that make up the JAM fragrance edit.",
     note: "A signature is personal. Finding yours should be too.",
     links: [
@@ -17,7 +17,7 @@ const sections = {
   accessories: {
     number: "02",
     eyebrow: "THE FINISHING TOUCH",
-    title: "The details\nmake the look.",
+    title: "The details|make the look.",
     intro: "A considered edit of the finishing touches: pieces that bring personality, function and polish to the everyday.",
     note: "Small details. A distinct point of view.",
     links: [
@@ -29,7 +29,7 @@ const sections = {
   beauty: {
     number: "03",
     eyebrow: "THE DAILY RITUAL",
-    title: "Make room\nfor your ritual.",
+    title: "Make room|for your ritual.",
     intro: "Explore the beauty and personal-care edit: everyday essentials chosen to make your routine feel more considered.",
     note: "The everyday, elevated by intention.",
     links: [
@@ -41,7 +41,7 @@ const sections = {
   gifting: {
     number: "04",
     eyebrow: "THE ART OF GIVING",
-    title: "A good gift\nsays it all.",
+    title: "A good gift|says it all.",
     intro: "Find thoughtful gifts for celebrations, milestones and the people who deserve something special.",
     note: "A little something, beautifully considered.",
     links: [
@@ -53,7 +53,7 @@ const sections = {
   "our-story": {
     number: "05",
     eyebrow: "THE JAM POINT OF VIEW",
-    title: "Luxury is\npersonal.",
+    title: "Luxury is|personal.",
     intro: "Jomi’s Aura & Mart is built around a simple idea: the things you choose should feel like you. We bring together fragrance, accessories, beauty and gifting in one considered destination.",
     note: "An expression of everyday luxury. Made to be discovered.",
     links: [
@@ -96,7 +96,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
       <section className="section-hero">
         <div className="section-hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> {item.eyebrow}</p>
-          <h1>{item.title.split("\\n").map((line, index) => <span key={line + index}>{line}{index === 0 && <br />}</span>)}</h1>
+          <h1>{item.title.split("|").map((line, index) => <span key={line + index}>{line}{index === 0 && <br />}</span>)}</h1>
           <p className="section-intro">{item.intro}</p>
           <p className="section-note">{item.note}</p>
         </div>

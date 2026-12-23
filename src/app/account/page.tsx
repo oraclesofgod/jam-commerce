@@ -30,13 +30,6 @@ export default function AccountPage() {
   return <main className="app-shell inner-screen account-screen">
     <header className="screen-header"><Link href="/" className="screen-back" aria-label="Back to shopping"><ArrowLeft size={19}/></Link><div><p className="eyebrow">JOMI’S AURA & MART</p><h1>Your JAM account</h1></div></header>
     <>
-      <div className="account-choice-mark"><Sparkles size={22}/></div><p className="eyebrow">A MORE PERSONAL JAM</p><h2>How would you like to shop?</h2><p>Come in, explore, and enjoy the collection. Choose the experience that feels right.</p>
-      <button className="account-choice-card account-choice-primary" onClick={()=>setMode("signup")}><span><strong>I'm here to stay</strong><small>Create an account, save your details and keep your favourites close.</small></span><b>Join JAM <span>↗</span></b></button>
-      <PwaInstallCard />
-      <button className="account-choice-card" onClick={()=>setMode("signin")}><span><strong>I already have an account</strong><small>Pick up right where you left off.</small></span><b>Sign in <span>↗</span></b></button>
-      <Link href="/catalog/" className="guest-entry">I’m just browsing — continue as a guest <span>→</span></Link>
-      <p className="account-privacy">No account is needed to explore the JAM collection.</p>
-    </section>:<>
       <section className="account-intro">
         {mode==="signup"&&<button type="button" className="avatar-upload" onClick={()=>fileRef.current?.click()} aria-label="Upload your profile photo">{avatar?<img src={avatar} alt="Profile preview"/>:<span className="avatar-upload-placeholder"><UserRound size={34}/></span>}<span className="avatar-camera"><Camera size={16}/></span></button>}
         {mode==="signup"&&<input ref={fileRef} className="avatar-file-input" type="file" accept="image/*" onChange={e=>chooseAvatar(e.target.files?.[0])}/>}

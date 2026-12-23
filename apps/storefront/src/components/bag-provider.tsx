@@ -15,31 +15,39 @@ type BagContextValue = {
 const STORAGE_KEY = "jam-shopping-bag-v1";
 const BagContext = createContext<BagContextValue | null>(null);
 
+function readSavedBag(): BagLine[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((line): line is BagLine =>
+      line && typeof line.productId === "string" &&
+      typeof line.variantId === "string" &&
+      Number.isSafeInteger(line.quantity) && line.quantity > 0
+    );
+  } catch {
+    return [];
+  }
+}
+
 export function BagProvider({ children }: { children: React.ReactNode }) {
-  const [lines, setLines] = useState<BagLine[]>([]);
+  const [lines, setLines] = useState<BagLine[]>(readSavedBag);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setLines(parsed.filter((line): line is BagLine =>
-            line && typeof line.productId === "string" &&
-            typeof line.variantId === "string" &&
-            Number.isSafeInteger(line.quantity) && line.quantity > 0
-          ));
-        }
-      }
-    } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    }
     setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    if (hydrated) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+      } catch {
+        // The bag remains usable for this session if browser storage is unavailable.
+      }
+    }
   }, [hydrated, lines]);
 
   const add = useCallback((productId: string, variantId: string) => {

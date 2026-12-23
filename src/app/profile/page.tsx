@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { UserRound } from "lucide-react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut } from "lucide-react";
+import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut } from "lucide-react";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
-import PwaInstallCard from "@/components/pwa-install-card";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/bag/", Icon: ShoppingBag },
@@ -72,14 +72,13 @@ export default function ProfilePage() {
     <main className="app-shell inner-screen profile-screen">
       <header className="profile-page-heading"><p className="eyebrow">YOUR JAM ACCOUNT</p><h1>Your space</h1></header>
       <section className="profile-card">
-        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" /> : user ? String(displayName).charAt(0).toUpperCase() : "J"}</div>
+        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : user ? String(displayName).charAt(0).toUpperCase() : <UserRound size={31}/>}</div>
         <div>
           <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : "WELCOME TO JAM"}</p>
           <h2>{loading ? "Loading your space…" : user ? displayName : "Your personal space."}</h2>
           <p>{user ? user.email : "Keep your details and favourites together."}</p>
         </div>
       </section>
-      <PwaInstallCard />
 
       {!loading && !user && (
         <div className="profile-auth-actions">
@@ -106,11 +105,6 @@ export default function ProfilePage() {
         )}
       </div>
 
-      <section className="profile-brand">
-        <span>JAM / JOMI’S AURA & MART</span>
-        <p>Good taste is in the details.</p>
-        <Link href="/catalog/">Discover the collection <ArrowUpRight size={14} /></Link>
-      </section>
     </main>
   );
 }

@@ -85,7 +85,13 @@ export function ProductExperience() {
             </div>
           </section>
           <div className="product-mobile-purchase">
-            <div><small>YOUR SELECTION</small><strong>{formatNaira(selectedVariant.priceKobo)}</strong></div>
+            <div className="product-mobile-option">
+              {availableVariants.length > 1 ? (
+                <select aria-label="Choose product option" value={selectedVariant.id} onChange={event => setVariantId(event.target.value)}>
+                  {availableVariants.map(variant => <option value={variant.id} key={variant.id}>{variant.label}</option>)}
+                </select>
+              ) : <span>{selectedVariant.label}</span>}
+            </div>
             <AddToBagButton productId={product.id} variantId={selectedVariant.id} />
           </div>
         </>

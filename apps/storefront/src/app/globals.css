@@ -358,3 +358,7 @@ button { color: inherit; font: inherit; }
  .product-detail-grid { grid-template-columns: 1fr; gap: 35px; }
  .product-detail-copy h1 { font-size: 43px; }
 }
+
+.mobile-utilities { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.mobile-utilities a { display: flex; align-items: center; justify-content: space-between; padding: 14px 13px; background: var(--jam-white); font-size: 11px; }
+.mobile-utilities a span { color: var(--jam-sky-deep); font-size: 17px; }

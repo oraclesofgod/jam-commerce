@@ -10,14 +10,15 @@ import {products,money} from "@/lib/products";
 export default function HomePage(){
   const [saved,setSaved]=useState<string[]>([]);
   const [avatar,setAvatar]=useState("");
-  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));setAvatar(localStorage.getItem("jam-profile-avatar")||"");}catch{setSaved([]);}},[]);
+  const [customerName,setCustomerName]=useState("");
+  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));setAvatar(localStorage.getItem("jam-profile-avatar")||"");}catch{setSaved([]);}import("@/lib/supabase/client").then(({getSupabaseBrowserClient})=>getSupabaseBrowserClient().auth.getSession()).then(({data})=>setCustomerName(String(data.session?.user.user_metadata?.full_name||"").trim().split(" ")[0])).catch(()=>setCustomerName(""));},[]);
   function toggle(slug:string){
     const next=saved.includes(slug)?saved.filter(x=>x!==slug):[...saved,slug];
     setSaved(next);localStorage.setItem("jam-favorites",JSON.stringify(next));
   }
   return <main className="app-shell">
     <header className="profile-header">
-      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">WELCOME TO JAM</p><p className="profile-name">Jomi’s Aura & Mart</p><p className="profile-location">Your everyday signature.</p></div></div>
+      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":"WELCOME TO JAM"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:"Jomi’s Aura & Mart"}</p><p className="profile-location">{customerName?"What would you love to find today?":"Your everyday signature."}</p></div></div>
       <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
     <section className="campaign">

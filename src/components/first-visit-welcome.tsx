@@ -24,6 +24,7 @@ export default function FirstVisitWelcome() {
   function continueAsGuest() {
     localStorage.setItem(KEY, "guest");
     setVisible(false);
+    router.replace("/");
   }
   function becomeCustomer() {
     localStorage.setItem(KEY, "customer");

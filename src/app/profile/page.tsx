@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { UserRound } from "lucide-react";
 import Link from "next/link";
-import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut } from "lucide-react";
+import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight } from "lucide-react";
+import ScreenHeader from "@/components/screen-header";
+import AppNavigation from "@/components/app-navigation";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
@@ -12,6 +14,7 @@ const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/bag/", Icon: ShoppingBag },
   { label: "Saved favourites", sub: "Your personal edit", href: "/favorites/", Icon: Heart },
   { label: "Delivery details", sub: "Addresses and preferences", href: "/profile/", Icon: MapPin },
+  { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
   { label: "Help & support", sub: "We’re here to help", href: "mailto:hello@jomisAura.com", Icon: Headphones },
 ];
 
@@ -70,7 +73,7 @@ export default function ProfilePage() {
 
   return (
     <main className="app-shell inner-screen profile-screen">
-      <header className="profile-page-heading"><p className="eyebrow">YOUR JAM ACCOUNT</p><h1>Your space</h1></header>
+      <ScreenHeader title="Your space"/>
       <section className="profile-card">
         <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
         <div>

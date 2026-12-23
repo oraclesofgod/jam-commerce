@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
-import {Search,Boxes,ArrowDownUp,AlertTriangle,History} from "lucide-react";
+import {Search,Boxes,ArrowDownUp,History} from "lucide-react";
 import ControlRoomFrame from "@/components/control-room-frame";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Product={id:string;name:string;sku:string|null;stock_quantity:number;low_stock_threshold:number;archived_at:string|null};

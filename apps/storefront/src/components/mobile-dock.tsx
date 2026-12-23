@@ -14,12 +14,13 @@ const destinations = [
 
 export function MobileDock() {
   const pathname = usePathname() || "/";
-  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const routePath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || "/" : pathname;
+  const currentPath = routePath.endsWith("/") ? routePath.slice(0, -1) || "/" : routePath;
 
   return (
     <nav className="mobile-dock" aria-label="Quick shopping navigation">
       {destinations.map((item) => {
-        const target = item.href.replace(/\/+$/, "") || "/";
+        const target = item.href.endsWith("/") ? item.href.slice(0, -1) || "/" : item.href;
         const active = currentPath === target;
         return (
           <Link

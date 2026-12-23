@@ -41,19 +41,19 @@ export function SearchExperience() {
           ))}
         </div>
       ) : results.length ? (
-        <div className="product-grid search-reference-results">
+        <div className="jam-product-grid search-reference-results">
           {results.map(product => {
             const variant = product.variants.find(candidate => getAvailableStock(candidate) > 0);
             const image = product.images[0];
             if (!variant) return null;
             return (
-              <article className="product-card" key={product.id}>
-                <a className="product-card-link" href={`${base}/product/?slug=${encodeURIComponent(product.slug)}`}>
-                  <div className="product-card-image" role={image ? "img" : undefined} aria-label={image?.alt} style={image ? { backgroundImage: `url("${image.src}")` } : undefined}>
+              <article className="jam-product-card" key={product.id}>
+                <a className="jam-product-card-link" href={`${base}/product/?slug=${encodeURIComponent(product.slug)}`}>
+                  <div className="jam-product-card-image" role={image ? "img" : undefined} aria-label={image?.alt} style={image ? { backgroundImage: `url("${image.src}")` } : undefined}>
                     {!image && <span>IMAGE TO BE ADDED</span>}
                     {product.featured && <span className="product-tag">THE JAM EDIT</span>}
                   </div>
-                  <div className="product-card-meta"><span>{product.brand}</span><span>{product.category.replaceAll("-", " ")}</span></div>
+                  <div className="jam-product-card-meta"><span>{product.brand}</span><span>{product.category.replaceAll("-", " ")}</span></div>
                   <h3>{product.name}</h3><p>{formatNaira(variant.priceKobo)}</p>
                 </a>
                 <AddToBagButton productId={product.id} variantId={variant.id} />

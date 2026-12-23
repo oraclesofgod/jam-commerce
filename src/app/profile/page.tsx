@@ -108,7 +108,8 @@ export default function ProfilePage() {
           </button>
         )}
       </div>
-
+      <section className="profile-brand"><span>JAM / YOUR SPACE</span><p>A little more personal.<br/><em>Every detail, just for you.</em></p><Link href="/catalog/">Continue exploring <ArrowUpRight size={14}/></Link></section>
+      <AppNavigation/>
     </main>
   );
 }

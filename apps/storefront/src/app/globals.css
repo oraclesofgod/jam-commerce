@@ -1815,3 +1815,14 @@ body{background:#f6f6f4;color:#25282a;font-family:var(--font-interface);padding-
  .jam-reference-product-rail{grid-auto-columns:calc(50% - 5px)}
  .jam-reference-product-photo{height:clamp(140px,42vw,190px)}
 }
+
+.jam-shared-profile-header{width:100%;max-width:760px}
+.product-reference-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.product-reference-tags span{padding:9px 13px;border-radius:99px;background:#f5f5f3;color:#424849;font-size:9px;text-transform:capitalize}
+@media(max-width:800px){
+ .product-experience>.jam-shared-profile-header{display:none}
+ .product-experience>.product-breadcrumb{display:none}
+ .product-experience .product-detail-reference{padding-top:0}
+ .product-experience .product-gallery-main{height:clamp(390px,60svh,620px);min-height:390px;max-height:620px;border-radius:0 0 16px 16px}
+ .product-experience .product-information{padding-top:16px}
+}

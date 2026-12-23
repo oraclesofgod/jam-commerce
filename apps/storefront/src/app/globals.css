@@ -1716,3 +1716,102 @@ body{background:#f6f6f4;color:#25282a;font-family:var(--font-interface);padding-
  .product-gallery-main{overflow:hidden}
  .product-information-note{padding:11px}
 }
+
+
+/* JAM application shell — reference-first home screen */
+.jam-app-home{min-height:100svh;background:#f4f3f1;color:#242729;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.jam-profile-header{height:76px;width:min(100%,760px);margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:#fff}
+.jam-profile-identity{display:flex;align-items:center;gap:12px;color:#282d2f}
+.jam-profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e7e9e6;color:#293234;font:600 20px var(--font-editorial);letter-spacing:-.1em}
+.jam-profile-avatar span{color:#d79eaa}
+.jam-profile-identity>span:last-child{display:flex;flex-direction:column;gap:4px}
+.jam-profile-identity strong{font-size:12px;font-weight:600}
+.jam-profile-identity small{font-size:10px;color:#a0a4a3}
+.jam-notification{position:relative}
+.jam-notification summary{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:#f7f7f5;list-style:none;cursor:pointer;color:#33393a}
+.jam-notification summary::-webkit-details-marker{display:none}
+.jam-notification summary span{font-size:21px;transform:rotate(180deg)}
+.jam-notification-popover{position:absolute;z-index:80;top:50px;right:0;width:240px;padding:17px;border:1px solid #ededeb;border-radius:15px;background:#fff;box-shadow:0 12px 40px rgba(29,35,36,.12)}
+.jam-notification-popover strong{font-size:11px}
+.jam-notification-popover p{margin:6px 0 0;color:#8b9292;font-size:9px;line-height:1.6}
+.jam-app-screen{width:min(100%,760px);min-height:calc(100svh - 76px);margin:0 auto;padding:14px 16px 32px;background:#fff}
+.jam-reference-hero{height:250px;position:relative;overflow:hidden;display:flex;align-items:center;border-radius:15px;background:#392c2a}
+.jam-reference-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(48,36,34,.96) 0%,rgba(48,36,34,.82) 40%,rgba(48,36,34,.16) 100%),url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=90") center/cover no-repeat}
+.jam-reference-hero-copy{position:relative;z-index:1;width:75%;padding:23px 21px;color:#fff}
+.jam-reference-eyebrow{font-size:7px;letter-spacing:.17em;color:rgba(255,255,255,.72)}
+.jam-reference-hero h1{margin:13px 0 8px;font:650 clamp(30px,5vw,42px)/.98 var(--font-interface);letter-spacing:-.065em}
+.jam-reference-hero h1 em{font-style:normal;color:#e9b7bf}
+.jam-reference-hero p{max-width:235px;margin:0;color:rgba(255,255,255,.8);font-size:9px;line-height:1.6}
+.jam-reference-hero-action{min-height:37px;margin-top:15px;padding:0 16px;display:inline-flex;align-items:center;gap:22px;border-radius:99px;background:#fff;color:#272c2e;font-size:9px;font-weight:600}
+.jam-reference-hero-action span{color:#6b9aab;font-size:14px}
+.jam-reference-hero-mark{position:absolute;right:13px;bottom:12px;color:rgba(255,255,255,.68);font-size:6px;letter-spacing:.17em}
+.jam-reference-section{margin-top:23px}
+.jam-reference-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.jam-reference-heading h2{margin:0;color:#272b2d;font-size:18px;font-weight:650;letter-spacing:-.045em}
+.jam-reference-heading>a{color:#999e9e;font-size:9px}
+.jam-reference-heading>a span{margin-left:4px;color:#6e9daf}
+.jam-reference-category-rail{display:flex;gap:8px;overflow-x:auto;padding:1px 0 4px;scrollbar-width:none}
+.jam-reference-category-rail::-webkit-scrollbar,.jam-reference-product-rail::-webkit-scrollbar{display:none}
+.jam-reference-category-chip{height:39px;flex:0 0 auto;padding:0 13px;display:flex;align-items:center;gap:8px;border:1px solid #f0f0ee;border-radius:99px;background:#f8f8f7;color:#303537;font-size:9px;font-weight:550;white-space:nowrap}
+.jam-reference-category-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;font-size:12px}
+.jam-reference-category-icon.fragrance{background:#eee3dc;color:#9b7769}
+.jam-reference-category-icon.accessories{background:#e0e9e9;color:#6e9197}
+.jam-reference-category-icon.beauty{background:#f1e3e7;color:#b27e8b}
+.jam-reference-category-icon.gifting{background:#eee9dc;color:#a18c65}
+.jam-reference-product-rail{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.jam-reference-product{min-width:0;scroll-snap-align:start;color:#252a2c}
+.jam-reference-product-photo{height:clamp(150px,31vw,225px);position:relative;overflow:hidden;border-radius:13px;background:#eae9e5 center/cover no-repeat}
+.jam-reference-heart{position:absolute;top:9px;right:10px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);font-size:17px}
+.jam-reference-product-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.jam-reference-product-meta strong{overflow:hidden;font-size:10px;font-weight:550;text-overflow:ellipsis;white-space:nowrap}
+.jam-reference-product-meta b{flex:0 0 auto;font-size:10px;font-weight:600}
+.jam-reference-product>small{display:block;margin-top:4px;color:#9a9f9f;font-size:8px}
+.jam-reference-arrivals-empty{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:105px auto;gap:8px}
+.jam-reference-category-photo{min-height:105px;border-radius:12px;background-position:center;background-size:cover}
+.jam-reference-fragrance-photo{background-image:url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85")}
+.jam-reference-beauty-photo{background-image:url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85")}
+.jam-reference-arrivals-message{grid-column:1/-1;padding:13px 14px;border:1px solid #f0f0ee;border-radius:12px;background:#fafaf9}
+.jam-reference-arrivals-message>span{font-size:7px;letter-spacing:.15em;color:#9b9f9e}
+.jam-reference-arrivals-message strong{display:block;margin-top:6px;font-size:13px;line-height:1.2}
+.jam-reference-arrivals-message p{margin:5px 0 9px;color:#939999;font-size:8px;line-height:1.5}
+.jam-reference-arrivals-message>a{color:#688f9e;font-size:8px;font-weight:600}
+.jam-reference-arrivals-message>a span{margin-left:5px}
+@media(min-width:600px){
+ .jam-app-screen{padding:18px 22px 40px}
+ .jam-reference-hero{height:290px}
+ .jam-reference-hero-copy{padding:30px}
+ .jam-reference-hero p{font-size:10px}
+ .jam-reference-section{margin-top:28px}
+ .jam-reference-heading h2{font-size:20px}
+ .jam-reference-category-chip{height:42px;padding:0 17px;font-size:10px}
+ .jam-reference-product-rail{grid-auto-columns:minmax(0,1fr)}
+ .jam-reference-arrivals-empty{grid-template-rows:155px auto}
+}
+@media(min-width:801px){
+ .jam-profile-header{width:min(100%,820px);height:82px}
+ .jam-app-screen{width:min(100%,820px);padding:20px 26px 42px}
+ .jam-reference-hero{height:330px}
+ .jam-reference-hero-copy{padding:38px}
+ .jam-reference-hero h1{font-size:48px}
+ .jam-reference-hero p{font-size:11px}
+ .jam-reference-category-rail{gap:12px}
+ .jam-reference-category-chip{height:45px;padding:0 20px}
+ .jam-reference-product-rail{grid-auto-columns:calc(50% - 5px)}
+}
+@media(max-width:480px){
+ .jam-profile-header{height:68px;padding:0 17px}
+ .jam-profile-avatar{width:39px;height:39px}
+ .jam-profile-identity strong{font-size:11px}
+ .jam-app-screen{padding:10px 13px 26px}
+ .jam-reference-hero{height:215px;border-radius:13px}
+ .jam-reference-hero-copy{width:82%;padding:18px}
+ .jam-reference-hero h1{font-size:34px}
+ .jam-reference-hero p{font-size:8px;max-width:205px}
+ .jam-reference-hero-action{min-height:34px;margin-top:12px;font-size:8px}
+ .jam-reference-section{margin-top:20px}
+ .jam-reference-heading h2{font-size:17px}
+ .jam-reference-category-chip{height:36px;padding:0 11px;font-size:8px}
+ .jam-reference-category-icon{width:19px;height:19px}
+ .jam-reference-product-rail{grid-auto-columns:calc(50% - 5px)}
+ .jam-reference-product-photo{height:clamp(140px,42vw,190px)}
+}

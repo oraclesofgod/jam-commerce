@@ -1,12 +1,72 @@
 "use client";
-import {useMemo,useState} from "react";
-import {catalogProducts,formatNaira,getAvailableStock} from "@/lib/catalog";
-import {AddToBagButton} from "@/components/add-to-bag-button";
-const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
-export function SearchExperience(){
- const [query,setQuery]=useState("");
- const results=useMemo(()=>{const q=query.trim().toLowerCase();if(!q)return [];return catalogProducts.filter(p=>p.status==="active"&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q)))&&p.variants.some(v=>getAvailableStock(v)>0))},[query]);
- return <section className="search-experience"><label htmlFor="jam-search" className="eyebrow">WHAT ARE YOU LOOKING FOR?</label><div className="search-field"><input id="jam-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search fragrance, accessories, beauty..." autoComplete="off"/><span>⌕</span></div>
- {!query.trim()?<p className="search-hint">Search by product, brand or collection.</p>:results.length?<div className="product-grid">{results.map(p=>{const v=p.variants.find(x=>getAvailableStock(x)>0);const img=p.images[0];if(!v)return null;return <article className="product-card" key={p.id}><a className="product-card-link" href={`${base}/product/?slug=${encodeURIComponent(p.slug)}`}><div className="product-card-image" role={img?"img":undefined} aria-label={img?.alt} style={img?{backgroundImage:`url("${img.src}")`}:undefined}>{!img&&<span>IMAGE TO BE ADDED</span>}</div><div className="product-card-meta"><span>{p.brand}</span><span>{p.category.replaceAll("-"," ")}</span></div><h3>{p.name}</h3><p>{formatNaira(v.priceKobo)}</p></a><AddToBagButton productId={p.id} variantId={v.id}/></article>})}</div>:<div className="catalogue-empty"><span className="catalogue-empty-mark">J.</span><div><p className="eyebrow">NO MATCHES YET</p><h3>{catalogProducts.length?"No products match that search.":"Our catalogue is being prepared."}</h3><p>{catalogProducts.length?"Try another product name, brand or keyword.":"Search results will appear as verified products are added to the JAM catalogue."}</p></div></div>}
- </section>;
+
+import { useMemo, useState } from "react";
+import { catalogProducts, formatNaira, getAvailableStock } from "@/lib/catalog";
+import { AddToBagButton } from "@/components/add-to-bag-button";
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function SearchExperience() {
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+  const results = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return catalogProducts.filter(product =>
+      product.status === "active" &&
+      (product.name.toLowerCase().includes(normalizedQuery) ||
+        product.brand.toLowerCase().includes(normalizedQuery) ||
+        product.category.replaceAll("-", " ").includes(normalizedQuery) ||
+        product.tags.some(tag => tag.toLowerCase().includes(normalizedQuery))) &&
+      product.variants.some(variant => getAvailableStock(variant) > 0)
+    );
+  }, [normalizedQuery]);
+
+  return (
+    <section className="search-experience-reference" aria-label="Search the JAM catalogue">
+      <label htmlFor="jam-search" className="search-reference-label">SEARCH THE CATALOGUE</label>
+      <div className="search-reference-field">
+        <span aria-hidden="true">⌕</span>
+        <input id="jam-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try a fragrance, brand or category…" autoComplete="off" />
+        {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search">×</button>}
+      </div>
+      <div className="search-reference-status" aria-live="polite">
+        {!normalizedQuery ? "Start with a product name, brand or category." : `${results.length} ${results.length === 1 ? "verified result" : "verified results"}`}
+      </div>
+
+      {!normalizedQuery ? (
+        <div className="search-reference-suggestions">
+          <span>EXPLORE</span>
+          {["Fragrance", "Accessories", "Beauty", "Gifting"].map(category => (
+            <a href={`${base}/${category === "Fragrance" ? "fragrance" : category === "Accessories" ? "accessories" : category.toLowerCase()}/`} key={category}>{category}<span>↗</span></a>
+          ))}
+        </div>
+      ) : results.length ? (
+        <div className="product-grid search-reference-results">
+          {results.map(product => {
+            const variant = product.variants.find(candidate => getAvailableStock(candidate) > 0);
+            const image = product.images[0];
+            if (!variant) return null;
+            return (
+              <article className="product-card" key={product.id}>
+                <a className="product-card-link" href={`${base}/product/?slug=${encodeURIComponent(product.slug)}`}>
+                  <div className="product-card-image" role={image ? "img" : undefined} aria-label={image?.alt} style={image ? { backgroundImage: `url("${image.src}")` } : undefined}>
+                    {!image && <span>IMAGE TO BE ADDED</span>}
+                    {product.featured && <span className="product-tag">THE JAM EDIT</span>}
+                  </div>
+                  <div className="product-card-meta"><span>{product.brand}</span><span>{product.category.replaceAll("-", " ")}</span></div>
+                  <h3>{product.name}</h3><p>{formatNaira(variant.priceKobo)}</p>
+                </a>
+                <AddToBagButton productId={product.id} variantId={variant.id} />
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="search-reference-empty">
+          <span className="search-reference-empty-mark">J<span>.</span></span>
+          <div><p className="shop-overline">NO MATCHES FOUND</p><h2>{catalogProducts.length ? "Nothing under that name, yet." : "Our catalogue is being prepared."}</h2><p>{catalogProducts.length ? "Try a different spelling, product name, brand or category." : "Verified products will appear here as the JAM catalogue is released."}</p></div>
+        </div>
+      )}
+    </section>
+  );
 }

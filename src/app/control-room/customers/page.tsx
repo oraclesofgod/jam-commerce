@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
-import {Search,UserRound,MapPin,ShoppingBag,Heart,MessageSquare,ArrowLeft,Plus} from "lucide-react";
+import {Search,UserRound,MapPin,ShoppingBag,MessageSquare,ArrowLeft,Plus} from "lucide-react";
 import ControlRoomFrame from "@/components/control-room-frame";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 import {money} from "@/lib/products";

@@ -1,5 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
-import { catalogProducts, formatNaira, getAvailableStock, storefrontCollections } from "@/lib/catalog";
+import { catalogProducts, formatNaira, getAvailableStock } from "@/lib/catalog";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const href = (path: string) => base + path;
@@ -30,7 +30,7 @@ export default function HomePage() {
         <section className="jam-home-section jam-category-section">
           <div className="jam-section-title-row"><h2>Category</h2><a href={href("/search/")}>View all <span>↗</span></a></div>
           <div className="jam-category-chips">
-            {categories.map((category, index) => <a className="jam-category-chip" href={href(category.path)} key={category.name}><span className={"jam-chip-dot jam-chip-" + category.tone} />{category.name}<i>↗</i></a>)}
+            {categories.map(category => <a className="jam-category-chip" href={href(category.path)} key={category.name}><span className={"jam-chip-dot jam-chip-" + category.tone} />{category.name}<i>↗</i></a>)}
           </div>
         </section>
 

@@ -1,0 +1,15 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Package, ShoppingBag } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { money } from "@/lib/products";
+import ScreenHeader from "@/components/screen-header";
+import AppNavigation from "@/components/app-navigation";
+type Order = { id:string; order_number:string; total_kobo:number; status:string; payment_status:string; placed_at:string };
+export default function OrdersPage(){
+ const [user,setUser]=useState<User|null>(null),[orders,setOrders]=useState<Order[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ useEffect(()=>{let alive=true;async function load(){try{const supabase=getSupabaseBrowserClient();const {data:session,error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;const current=session.session?.user??null;if(!alive)return;setUser(current);if(!current)return;const {data,error:queryError}=await supabase.from("orders").select("id,order_number,total_kobo,status,payment_status,placed_at").eq("customer_id",current.id).order("placed_at",{ascending:false});if(queryError)throw queryError;if(alive)setOrders((data??[]) as Order[]);}catch(cause){if(alive)setError(cause instanceof Error?cause.message:"We couldn't load your orders.");}finally{if(alive)setLoading(false);}}void load();return()=>{alive=false;};},[]);
+ return <main className="app-shell inner-screen orders-screen"><ScreenHeader title="My orders" back backHref="/profile/"/><section className="catalog-intro compact"><p className="eyebrow">YOUR JAM PURCHASES</p><h2>A little history<br/><em>of good choices.</em></h2><p>Every order, together in one place.</p></section>{loading?<p className="account-feedback">Loading your orders…</p>:!user?<div className="customer-empty"><span><ShoppingBag size={23}/></span><h3>Your orders live here.</h3><p>Sign in to see purchases connected to your JAM account.</p><Link href="/account/">Sign in <ArrowUpRight size={15}/></Link></div>:error?<p className="account-feedback error" role="alert">{error}</p>:orders.length===0?<div className="customer-empty"><span><Package size={23}/></span><p className="eyebrow">A FRESH START</p><h3>No orders just yet.</h3><p>Your purchases will appear here as soon as you place your first JAM order.</p><Link href="/catalog/">Explore the collection <ArrowUpRight size={15}/></Link></div>:<section className="orders-list" aria-label="Your orders">{orders.map(order=><article className="order-card" key={order.id}><div><span className="eyebrow">ORDER {order.order_number}</span><strong>{money(Number(order.total_kobo)/100)}</strong><small>{new Date(order.placed_at).toLocaleDateString("en-NG",{day:"numeric",month:"long",year:"numeric"})}</small></div><span className={"order-status status-"+order.status}>{order.status.replaceAll("_"," ")}</span><p>Payment: {order.payment_status}</p></article>)}</section>}<AppNavigation/></main>;
+}

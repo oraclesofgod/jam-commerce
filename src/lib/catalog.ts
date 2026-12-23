@@ -18,6 +18,7 @@ type CatalogSnapshot = {
   products: StoreProduct[];
   categories: string[];
   error: string;
+  generatedAt?: string;
 };
 
 const supabaseConfigured =
@@ -34,12 +35,14 @@ function readPersistedCatalog(): CatalogSnapshot | null {
     if (!raw) return null;
     const value = JSON.parse(raw) as Partial<CatalogSnapshot>;
     if (!Array.isArray(value.products) || !Array.isArray(value.categories)) return null;
-    return { products: value.products as StoreProduct[], categories: value.categories as string[], error: "" };
+    if (value.products.length === 0) return null;
+    return { products: value.products as StoreProduct[], categories: value.categories as string[], error: "", generatedAt: typeof value.generatedAt === "string" ? value.generatedAt : undefined };
   } catch { return null; }
 }
 
 function persistCatalog(snapshot: CatalogSnapshot) {
-  try { localStorage.setItem(persistedCatalogKey, JSON.stringify({ products: snapshot.products, categories: snapshot.categories, error: "" })); } catch {}
+  if (!snapshot.products.length) return;
+  try { localStorage.setItem(persistedCatalogKey, JSON.stringify({ products: snapshot.products, categories: snapshot.categories, error: "", generatedAt: snapshot.generatedAt ?? new Date().toISOString() })); } catch {}
 }
 
 let cachedSnapshot: CatalogSnapshot | null = buildSnapshot.products.length ? buildSnapshot : null;
@@ -108,6 +111,7 @@ async function fetchCatalog(): Promise<CatalogSnapshot> {
 
   return {
     products: mapped,
+    generatedAt: new Date().toISOString(),
     categories: categoryResult.error
       ? defaultCategories
       : (categoryResult.data ?? []).map((row: any) => row.name),
@@ -129,7 +133,9 @@ export function useCatalogProducts() {
   // This avoids a visible empty grid while the background Supabase refresh starts.
   useLayoutEffect(() => {
     const persisted = readPersistedCatalog();
-    if (persisted) cachedSnapshot = persisted;
+    const builtAt = Date.parse(cachedSnapshot?.generatedAt ?? "") || 0;
+    const persistedAt = Date.parse(persisted?.generatedAt ?? "") || 0;
+    if (persisted && persisted.products.length > 0 && (!cachedSnapshot || persistedAt > builtAt)) cachedSnapshot = persisted;
     if (cachedSnapshot) {
       setSnapshot(cachedSnapshot);
       setLoading(false);
@@ -142,9 +148,12 @@ export function useCatalogProducts() {
     if (!catalogRequest) {
       catalogRequest = fetchCatalog()
         .then((result) => {
-          cachedSnapshot = result;
-          persistCatalog(result);
-          return result;
+          const safeResult = result.products.length === 0 && cachedSnapshot?.products.length
+            ? { ...cachedSnapshot, categories: result.categories, error: "" }
+            : result;
+          cachedSnapshot = safeResult;
+          persistCatalog(safeResult);
+          return safeResult;
         })
         .catch((cause: unknown) => {
           catalogRequest = null;

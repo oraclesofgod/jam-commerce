@@ -266,3 +266,86 @@ html,body{background:#EEF0EF;color:var(--ink)}
  .catalog-product-grid .product-photo{aspect-ratio:.82}
  .catalog-toolbar{padding:18px 0}
 }
+
+
+/* JAM Pass 05 — shopping bag, checkout and navigation action */
+.screen-action{background:#EAF0F1;color:#365767;border:1px solid #DDE8E9;transition:background .18s ease,transform .18s ease}
+.screen-action:hover{background:#DCECEF}
+.screen-action:active{transform:scale(.94)}
+.screen-action:focus-visible{outline:2px solid #5D9FBD;outline-offset:3px}
+.bag-lines{gap:0;border-top:1px solid #E7E9E7}
+.bag-line{gap:14px;padding:17px 0;border-bottom:1px solid #E7E9E7}
+.bag-line>img{width:104px;height:124px;object-fit:cover;border-radius:15px;background:#EEF1EF}
+.bag-line-info{gap:6px;padding:2px 0;min-width:0}
+.bag-line-info strong{font-size:13px;line-height:1.35;color:#17232C}
+.bag-line-info small{font-size:10px;color:#849096}
+.bag-line-info b{font-size:12px;color:#365767;margin:3px 0}
+.bag-line .quantity{height:31px;border:1px solid #E3E9E8;border-radius:20px;background:#FFFEFA;gap:11px;padding:0 5px}
+.bag-line .quantity button{width:23px;height:23px;border-radius:50%;background:#EAF0F1;color:#365767}
+.bag-line .quantity span{font-size:10px;color:#263943;min-width:9px;text-align:center}
+.remove-line{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#F3F5F4;color:#879397;transition:background .18s ease,color .18s ease}
+.remove-line:hover{background:#F8EDEF;color:#A65E70}
+.bag-total{margin-top:22px;padding:20px;border:1px solid #E3E9E8;border-radius:20px;background:#F1F4F3}
+.bag-total>div{font-size:12px;color:#65747A}
+.bag-total>div strong{font-size:18px;color:#17232C;letter-spacing:-.4px}
+.bag-total p{font-size:10px;line-height:1.6;color:#899397;margin:8px 0 16px}
+.bag-total .checkout-button,.checkout-screen .checkout-button{height:52px;border-radius:15px;background:#17232C;color:#FFFEFA;font-size:11px;letter-spacing:.1px;transition:background .18s ease,transform .18s ease}
+.bag-total .checkout-button:hover,.checkout-screen .checkout-button:not(:disabled):hover{background:#294451}
+.bag-total .checkout-button:active,.checkout-screen .checkout-button:active{transform:scale(.99)}
+.empty-state{border:1px solid #E5EAE8;border-radius:22px;background:#FFFEFA;padding:34px 22px}
+.empty-state h3{color:#17232C;font-family:'Playfair Display',serif;font-size:23px;font-weight:500}
+.empty-state>p{color:#899397;line-height:1.7}
+.empty-state>a{color:#47788D;font-weight:650}
+.checkout-screen{padding-bottom:125px}
+.checkout-top{gap:13px;margin:4px 0 20px}
+.checkout-back{background:#EAF0F1;color:#365767}
+.checkout-top h1{font-family:'Playfair Display',serif;font-size:29px;font-weight:500;letter-spacing:-.7px;color:#17232C}
+.checkout-step{color:#78909A}
+.checkout-progress{height:3px;background:#E6ECEA}
+.checkout-progress i{background:#5D9FBD}
+.checkout-section,.checkout-summary{border:1px solid #E3E9E8;border-radius:20px;background:#FFFEFA}
+.checkout-section{padding:19px 17px}
+.checkout-icon{background:#EAF0F1;color:#47788D}
+.checkout-section-title h2,.checkout-summary-heading h2{color:#17232C;font-size:16px}
+.checkout-section-title p{color:#899397;font-size:10px}
+.delivery-form{gap:15px}
+.delivery-form label{color:#43535A;font-size:10px}
+.delivery-form input,.delivery-form textarea{border:1px solid #E2E8E7;border-radius:12px;background:#FAFBFA;color:#17232C;padding:13px;font-size:11px}
+.delivery-form input:focus,.delivery-form textarea:focus{border-color:#5D9FBD;box-shadow:0 0 0 3px #A9D8ED40}
+.delivery-form input::placeholder,.delivery-form textarea::placeholder{color:#A0AAAD}
+.delivery-form input[readonly]{background:#F0F3F2;color:#748187}
+.optional{color:#8C9BA0}
+.checkout-button:disabled{opacity:.45;cursor:not-allowed}
+.checkout-summary{margin-top:15px;padding:19px 17px}
+.checkout-summary-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.checkout-summary-heading>span{font-size:10px;color:#899397}
+.checkout-summary-heading h2{font-family:'Playfair Display',serif;font-size:21px;font-weight:500}
+.checkout-item{border-top:1px solid #E9EDEB;padding:12px 0;gap:11px}
+.checkout-item>img{border-radius:10px;object-fit:cover;background:#EEF1EF}
+.checkout-item>div strong{color:#263943;font-size:11px}
+.checkout-item>div small{color:#899397;font-size:9px}
+.checkout-item>b{color:#365767;font-size:10px}
+.checkout-subtotal{border-top:1px solid #E2E8E7;padding-top:14px;color:#718087;font-size:11px}
+.checkout-subtotal strong{color:#17232C;font-size:16px}
+.checkout-disclaimer{color:#8A969A;font-size:9px;line-height:1.65}
+.checkout-disclaimer svg{color:#5D9FBD}
+.review-overlay{background:#17232C80;backdrop-filter:blur(8px)}
+.review-card{border:1px solid #E1E9E8;border-radius:24px;background:#FFFEFA;color:#17232C}
+.review-mark{background:#EAF0F1;color:#47788D}
+.review-card h2{font-family:'Playfair Display',serif;font-weight:500}
+.review-card>p:not(.eyebrow){color:#77858A;line-height:1.7}
+.review-address{background:#F1F4F3;border:1px solid #E3E9E8;border-radius:14px;color:#53636A}
+.review-address strong{color:#17232C}
+@media(hover:hover){.checkout-back:hover{background:#DCECEF}.remove-line:hover{transform:translateY(-1px)}}
+@media(min-width:900px){
+ .checkout-screen{max-width:1040px;margin:0 auto}
+ .checkout-screen .checkout-section,.checkout-screen .checkout-summary{padding:24px}
+ .bag-total{max-width:520px;margin-left:auto}
+ .bag-line>img{width:112px;height:132px}
+}
+@media(max-width:599px){
+ .bag-line>img{width:88px;height:108px}
+ .bag-line{gap:10px}
+ .bag-line-info strong{font-size:12px}
+ .checkout-section,.checkout-summary{padding:16px 14px}
+}

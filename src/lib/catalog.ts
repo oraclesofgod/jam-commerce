@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { products as fallbackProducts, type Product } from "@/lib/products";
+import buildCatalog from "@/lib/catalog-snapshot.json";
 
 export type StoreProduct = Product & {
   id?: string;
@@ -25,6 +26,7 @@ const supabaseConfigured =
 
 const defaultCategories = ["Perfumes", "Body mists", "Watches", "Bags", "Beauty", "Gifting"];
 const persistedCatalogKey = "jam-catalog-snapshot-v1";
+const buildSnapshot = buildCatalog as CatalogSnapshot;
 
 function readPersistedCatalog(): CatalogSnapshot | null {
   try {
@@ -40,7 +42,7 @@ function persistCatalog(snapshot: CatalogSnapshot) {
   try { localStorage.setItem(persistedCatalogKey, JSON.stringify({ products: snapshot.products, categories: snapshot.categories, error: "" })); } catch {}
 }
 
-let cachedSnapshot: CatalogSnapshot | null = null;
+let cachedSnapshot: CatalogSnapshot | null = buildSnapshot.products.length ? buildSnapshot : null;
 let catalogRequest: Promise<CatalogSnapshot> | null = null;
 
 async function fetchCatalog(): Promise<CatalogSnapshot> {
@@ -126,10 +128,8 @@ export function useCatalogProducts() {
   // Restore the browser's last successful catalogue before the first paint.
   // This avoids a visible empty grid while the background Supabase refresh starts.
   useLayoutEffect(() => {
-    if (!cachedSnapshot) {
-      const persisted = readPersistedCatalog();
-      if (persisted) cachedSnapshot = persisted;
-    }
+    const persisted = readPersistedCatalog();
+    if (persisted) cachedSnapshot = persisted;
     if (cachedSnapshot) {
       setSnapshot(cachedSnapshot);
       setLoading(false);

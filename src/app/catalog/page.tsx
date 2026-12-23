@@ -8,12 +8,11 @@ import ScreenHeader from "@/components/screen-header";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";
 
-const categories=["All","Perfumes","Body mists","Watches","Bags","Beauty","Gifting"];
 type SortMode="featured"|"price-low"|"price-high"|"name"|"name-desc";
 const sortOptions:{value:SortMode;label:string;hint:string}[]=[{value:"featured",label:"Featured",hint:"Our considered edit"},{value:"price-low",label:"Price: low to high",hint:"Find a piece within reach"},{value:"price-high",label:"Price: high to low",hint:"Explore premium picks"},{value:"name",label:"Name: A–Z",hint:"Alphabetical order"},{value:"name-desc",label:"Name: Z–A",hint:"Reverse alphabetical order"}];
 
 export default function CatalogPage(){
- const {products}=useCatalogProducts();
+ const {products,categories}=useCatalogProducts();
  const [category,setCategory]=useState("All");
  const [query,setQuery]=useState("");
  const [sort,setSort]=useState<SortMode>("featured");

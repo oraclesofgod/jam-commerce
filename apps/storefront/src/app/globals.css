@@ -616,3 +616,56 @@ button { color: inherit; font: inherit; }
   .collection-art span { font-size: clamp(64px, 18vw, 86px); }
   .collection-card::after { inset: 9px; }
 }
+
+
+/* Shopping bag and catalogue action states */
+.product-card { display: flex; flex-direction: column; align-items: stretch; }
+.product-card-link { display: block; min-width: 0; }
+.add-to-bag {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 14px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(23,35,44,.2);
+  background: transparent;
+  color: var(--jam-ink);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .11em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.add-to-bag span { color: var(--jam-sky-deep); font-size: 18px; }
+.add-to-bag:hover { background: var(--jam-ink); color: var(--jam-white); border-color: var(--jam-ink); }
+.add-to-bag:hover span { color: var(--jam-pink); }
+.bag-status { margin-top: 55px; color: var(--jam-muted); font-size: 12px; }
+.bag-layout { margin-top: 52px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .7fr); gap: 7vw; align-items: start; }
+.bag-lines { border-top: 1px solid var(--jam-line); }
+.bag-line { padding: 24px 0; display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 24px; border-bottom: 1px solid var(--jam-line); }
+.bag-line-image { aspect-ratio: 4 / 5; display: grid; place-items: center; background: #eeece7 center / cover no-repeat; color: var(--jam-muted); font: 24px var(--font-editorial); }
+.bag-line-info h2 { margin: 8px 0; font: 500 25px/1.15 var(--font-editorial); }
+.bag-line-variant { margin: 0 0 12px; color: var(--jam-muted); font-size: 11px; }
+.bag-line-info > strong { font-size: 12px; font-weight: 500; }
+.bag-line-controls { margin-top: 20px; display: flex; align-items: center; gap: 22px; }
+.quantity-control { display: inline-flex; align-items: center; border: 1px solid var(--jam-line); }
+.quantity-control button { width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; font-size: 16px; }
+.quantity-control button:disabled { opacity: .35; cursor: not-allowed; }
+.quantity-control span { min-width: 25px; text-align: center; font-size: 11px; }
+.bag-remove, .bag-clear { padding: 7px 0; border: 0; border-bottom: 1px solid var(--jam-line); background: transparent; color: var(--jam-muted); font-size: 8px; letter-spacing: .12em; cursor: pointer; }
+.bag-summary { position: sticky; top: 25px; padding: 25px; background: var(--jam-white); }
+.bag-summary > div { margin-top: 24px; padding: 18px 0; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--jam-line); border-bottom: 1px solid var(--jam-line); font-size: 12px; }
+.bag-summary > div strong { font-weight: 600; }
+.bag-summary > p:not(.eyebrow) { color: var(--jam-muted); font-size: 10px; line-height: 1.8; }
+.bag-summary .button-primary { width: 100%; margin-top: 15px; border: 0; cursor: not-allowed; opacity: .58; }
+.bag-summary .bag-clear { margin-top: 18px; }
+@media (max-width: 640px) {
+  .add-to-bag { min-height: 39px; margin-top: 10px; padding: 0 9px; font-size: 8px; }
+  .bag-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 35px; }
+  .bag-line { grid-template-columns: 105px minmax(0,1fr); gap: 15px; padding: 18px 0; }
+  .bag-line-info h2 { font-size: 20px; }
+  .bag-line-controls { gap: 13px; flex-wrap: wrap; }
+  .bag-summary { position: static; padding: 22px; }
+}

@@ -7,7 +7,10 @@ const principles = [
   { number: "03", title: "Gifting, reimagined", detail: "Thoughtful finds for the people and moments worth celebrating." },
 ];
 
-export default function HomePage() {\n  const homeHref = process.env.NEXT_PUBLIC_BASE_PATH\n    ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`\n    : "/";
+export default function HomePage() {
+  const homeHref = process.env.NEXT_PUBLIC_BASE_PATH
+    ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`
+    : "/";
   return (
     <main>
       <SiteHeader />

@@ -84,6 +84,7 @@ const snapshot = {
   categories: Array.isArray(categoryRows) && categoryRows.length
     ? categoryRows.map((row) => row.name)
     : ["Perfumes", "Body mists", "Watches", "Bags", "Beauty", "Gifting"],
+  error: "",
   generatedAt: new Date().toISOString(),
 };
 

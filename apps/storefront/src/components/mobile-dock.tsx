@@ -14,12 +14,12 @@ const destinations = [
 
 export function MobileDock() {
   const pathname = usePathname() || "/";
-  const currentPath = pathname.replace(/\\/$/, "") || "/";
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
 
   return (
     <nav className="mobile-dock" aria-label="Quick shopping navigation">
       {destinations.map((item) => {
-        const target = item.href.replace(/\\/$/, "") || "/";
+        const target = item.href.replace(/\/+$/, "") || "/";
         const active = currentPath === target;
         return (
           <Link

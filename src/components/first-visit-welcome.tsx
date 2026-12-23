@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, ShoppingBag, UserRound } from "lucide-react";
 
 const KEY = "jam-visitor-onboarding-v1";
 
 export default function FirstVisitWelcome() {
-  const pathname = usePathname();
   const router = useRouter();
   const [visible, setVisible] = useState(false);
 
@@ -37,7 +36,7 @@ export default function FirstVisitWelcome() {
     router.push("/account/?mode=signin");
   }
 
-  if (!visible || pathname === "/account/" && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("mode")) return null;
+  if (!visible) return null;
   return <div className="jam-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="jam-welcome-title">
     <section className="jam-welcome-panel">
       <div className="jam-welcome-brand"><span><UserRound size={22}/></span><div><small>WELCOME TO</small><strong>JOMI’S AURA & MART</strong></div></div>

@@ -905,3 +905,22 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .control-stock-movement>span{font-size:10px;color:#6e7f84}
 @media(max-width:900px){.control-customer-layout,.control-order-layout{grid-template-columns:1fr}.control-customer-list{max-height:42vh}.control-customer-detail{min-height:280px}}
 @media(max-width:600px){.control-customer-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.control-stock-row{grid-template-columns:1fr auto}.control-stock-row input{grid-column:1}.control-stock-row button{grid-column:2;grid-row:2}.control-stock-movement{grid-template-columns:1fr auto}.control-stock-movement>small{grid-column:1/-1}}
+
+.customer-order-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;border:0;background:transparent;text-align:left;color:inherit;cursor:pointer}
+.customer-order-toggle>span:first-child{display:grid;gap:6px}
+.customer-order-toggle strong{font-size:16px}
+.customer-order-toggle small{color:#879397;font-size:11px}
+.customer-order-status{display:flex;align-items:center;gap:8px}
+.customer-order-progress{margin-top:14px;padding:15px;border-radius:13px;background:#f5f4f0}
+.customer-order-progress>p{display:flex;align-items:center;gap:6px;color:#718087;font-size:11px}
+.customer-order-progress h4{margin:16px 0 12px;font-size:12px}
+.customer-order-progress>a{display:inline-flex;align-items:center;gap:5px;color:#4c8498;font-size:11px;font-weight:700;text-decoration:none}
+.customer-eta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#6d7f84;font-size:11px}
+.customer-order-event{display:flex;gap:11px;padding:0 0 14px}
+.customer-order-event>i{width:8px;height:8px;flex:0 0 8px;margin-top:4px;border-radius:50%;background:#5d9fbd;box-shadow:0 0 0 4px #e6f0f3}
+.customer-order-event>div{min-width:0}
+.customer-order-event strong,.customer-order-event small{display:block}
+.customer-order-event strong{font-size:11px}
+.customer-order-event small{margin-top:4px;color:#899397;font-size:9px}
+.customer-order-event p{margin:6px 0 0;color:#6d7d82;font-size:11px;line-height:1.6}
+.control-module-heading h2 svg,.control-customer-section h3 svg{vertical-align:middle}

@@ -4,9 +4,10 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const href = (path: string) => base + path;
 const categories = [
   { name: "Fragrance", path: "/fragrance/", icon: "◌", tone: "fragrance" },
+  { name: "Body", path: "/fragrance/", icon: "◌", tone: "fragrance" },
   { name: "Accessories", path: "/accessories/", icon: "◇", tone: "accessories" },
   { name: "Beauty", path: "/beauty/", icon: "✳", tone: "beauty" },
-  { name: "Gifting", path: "/gifting/", icon: "⌑", tone: "gifting" },
+  { name: "Gifts", path: "/gifting/", icon: "⌑", tone: "gifting" },
 ];
 const featured = catalogProducts.filter(product => product.status === "active" && product.featured && product.variants.some(variant => getAvailableStock(variant) > 0)).slice(0, 8);
 
@@ -28,9 +29,9 @@ export default function HomePage() {
         <section className="jam-reference-hero" aria-label="JAM featured collection">
           <div className="jam-reference-hero-copy">
             <span className="jam-reference-eyebrow">THE JAM EDIT · 01</span>
-            <h1>Discover your<br/><em>signature.</em></h1>
-            <p>Fragrance, accessories and thoughtful little luxuries, chosen to feel like you.</p>
-            <a href={href("/fragrance/")} className="jam-reference-hero-action">Explore collection <span>↗</span></a>
+            <h1>New Collection</h1>
+            <p>Discover the new collection of fragrances, accessories and everyday essentials.</p>
+            <a href={href("/fragrance/")} className="jam-reference-hero-action">Explore</a>
           </div>
           <span className="jam-reference-hero-mark">JAM / 001</span>
         </section>

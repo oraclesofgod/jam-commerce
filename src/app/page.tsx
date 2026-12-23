@@ -22,7 +22,7 @@ export default function HomePage(){
   }
   return <main className="app-shell">
     <header className="profile-header">
-      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":customerResolved?"WELCOME TO JAM":"YOUR JAM SPACE"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:"Jomi’s Aura & Mart"}</p><p className="profile-location">{customerName?"What would you love to find today?":"What would you love to find today?"}</p></div></div>
+      <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":"WELCOME TO JAM"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:"Jomi’s Aura & Mart"}</p><p className="profile-location">What would you love to find today?</p></div></div>
       <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
     {announcement&&<div className="jam-announcement">{announcement}</div>}

@@ -1,80 +1,87 @@
 import { SiteHeader } from "@/components/site-header";
 import { storefrontCollections as collections } from "@/lib/catalog";
 
+const principles = [
+  { number: "01", title: "Considered selection", detail: "Pieces chosen for character, quality and the details that make them yours." },
+  { number: "02", title: "Everyday expression", detail: "Fragrance and accessories that make personal style feel effortless." },
+  { number: "03", title: "Gifting, reimagined", detail: "Thoughtful finds for the people and moments worth celebrating." },
+];
+
 export default function HomePage() {
   return (
     <main>
-      <div className="announcement">
-        <span>JOMI'S AURA & MART</span>
-        <span>AN EXPRESSION OF EVERYDAY LUXURY</span>
-        <span>MADE TO BE DISCOVERED</span>
-      </div>
-
       <SiteHeader />
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> THE NEW LUXURY IS PERSONAL</p>
-          <h1 id="hero-title">A world of<br /><em>beautiful</em> details.</h1>
+          <p className="eyebrow"><span className="eyebrow-line" /> JOMI'S AURA & MART · LAGOS</p>
+          <h1 id="hero-title">The art of<br /><em>being</em> you.</h1>
           <p className="hero-description">
-            Fragrance, accessories and little luxuries selected to make the everyday feel exceptional.
+            A considered world of fragrance, accessories and personal luxuries. Find the details that feel unmistakably yours.
           </p>
-          <a className="text-link" href="#collections">DISCOVER THE COLLECTION <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="hero-art" aria-label="Editorial still life placeholder for the JAM collection">
-          <div className="art-orbit art-orbit-one" />
-          <div className="art-orbit art-orbit-two" />
-          <div className="art-plinth">
-            <span className="plinth-label">JAM / Nº 01</span>
-            <span className="plinth-shape" />
-            <span className="plinth-base" />
+          <div className="hero-actions">
+            <a className="button-primary" href="#collections">Explore the collection <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="#story">Discover our world</a>
           </div>
-          <span className="art-caption">THE SIGNATURE EDIT<br />VOL. 01 — 2026</span>
-          <span className="art-index">01 / 03</span>
         </div>
-        <div className="hero-footer">
-          <span>LAGOS, NIGERIA</span>
-          <span>CURATED FOR THE WAY YOU FEEL</span>
-          <a href="#collections" aria-label="Scroll to collections">SCROLL TO EXPLORE ↓</a>
+
+        <div className="hero-stage" role="img" aria-label="JAM campaign art direction: layered soft-blue and blush forms with editorial typography">
+          <div className="stage-topline"><span>THE PERSONAL EDIT</span><span>01 — 03</span></div>
+          <div className="stage-composition">
+            <span className="stage-orb stage-orb-blue" />
+            <span className="stage-orb stage-orb-pink" />
+            <span className="stage-ring" />
+            <span className="stage-type">AURA<span>.</span></span>
+            <span className="stage-subtype">A STUDY IN EVERYDAY LUXURY</span>
+          </div>
+          <div className="stage-bottomline"><span>JAM / EST. LAGOS</span><span>CURATED WITH INTENTION</span></div>
         </div>
+
+        <div className="hero-meta"><span>FRAGRANCE · ACCESSORIES · BEAUTY · GIFTS</span><a href="#collections">SCROLL TO DISCOVER ↓</a></div>
       </section>
 
-      <section className="intro" id="story">
-        <p className="eyebrow">A MORE PERSONAL KIND OF LUXURY</p>
-        <p className="intro-statement">
-          Not simply what you wear.<br />
-          <span>How it makes you feel.</span>
-        </p>
-        <p className="intro-note">
-          A considered world of fragrance and accessories, brought together for self-expression, discovery and the joy of giving.
-        </p>
+      <section className="intro-band" id="story">
+        <p className="eyebrow">MORE THAN THE THINGS YOU OWN</p>
+        <h2>Luxury is personal.<br /><em>Make it yours.</em></h2>
+        <p>From the scent you become known for to the finishing touch that completes a look, discover pieces chosen to express who you are.</p>
       </section>
 
-      <section className="collections" id="collections">
+      <section className="collections-section" id="collections">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">EXPLORE THE JAM WORLD</p>
-            <h2>Find your <em>something.</em></h2>
-          </div>
-          <span className="section-aside">THOUGHTFULLY SELECTED<br />ALWAYS PERSONAL</span>
+          <div><p className="eyebrow">THE JAM EDITS</p><h2>Find your <em>something.</em></h2></div>
+          <p className="section-aside">A WORLD OF DETAILS.<br />A POINT OF VIEW.</p>
         </div>
         <div className="collection-grid">
-          {collections.map((item) => (
-            <a className="collection-card" href="#story" id={item.anchor} key={item.number}>
-              <span className="collection-number">{item.number} / COLLECTION</span>
-              <span className="collection-mark" aria-hidden="true">{item.number === "01" ? "✳" : item.number === "02" ? "◌" : "◇"}</span>
-              <span className="collection-card-bottom">
-                <span><strong>{item.name}</strong><small>{item.detail}</small></span>
-                <span className="collection-arrow" aria-hidden="true">↗</span>
-              </span>
+          {collections.map((item, index) => (
+            <a className={`collection-card collection-card-${index + 1}`} href={`#${item.anchor}`} id={item.anchor} key={item.number}>
+              <span className="collection-index">{item.number} / THE EDIT</span>
+              <span className="collection-art" aria-hidden="true"><span>{index === 0 ? "SCENT" : index === 1 ? "FORM" : "GIVE"}</span></span>
+              <span className="collection-card-bottom"><span><strong>{item.name}</strong><small>{item.detail}</small></span><span className="collection-arrow" aria-hidden="true">↗</span></span>
             </a>
           ))}
         </div>
       </section>
 
-      <footer className="site-footer" id="gifting">
+      <section className="principles-section">
+        <div className="principles-heading"><p className="eyebrow">THE JAM POINT OF VIEW</p><h2>Beautifully chosen.<br /><em>Never ordinary.</em></h2></div>
+        <div className="principles-list">
+          {principles.map((item) => (
+            <article className="principle" key={item.number}>
+              <span>{item.number}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div><span className="principle-mark" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="closing-panel">
+        <p className="eyebrow">YOUR NEXT FAVOURITE IS WAITING</p>
+        <h2>Discover the<br /><em>details.</em></h2>
+        <a className="button-light" href="#collections">Explore JAM <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer className="site-footer">
         <a className="footer-brand" href="/">JAM<span>.</span></a>
-        <p>JOMI'S AURA & MART — LAGOS, NIGERIA</p>
+        <p>JOMI'S AURA & MART · LAGOS, NIGERIA</p>
         <p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>

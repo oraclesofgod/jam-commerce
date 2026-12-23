@@ -16,7 +16,7 @@ export default function HomePage() {
       <SiteHeader />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> JOMI'S AURA & MART · LAGOS</p>
+          <p className="eyebrow"><span className="eyebrow-line" /> JOMI&apos;S AURA & MART · LAGOS</p>
           <h1 id="hero-title">The art of<br /><em>being</em> you.</h1>
           <p className="hero-description">A considered world of fragrance, accessories and personal luxuries. Find the details that feel unmistakably yours.</p>
           <div className="hero-actions">
@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <a className="footer-brand" href={homeHref}>JAM<span>.</span></a>
-        <p>JOMI'S AURA & MART · LAGOS, NIGERIA</p><p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
+        <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p><p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>
   );

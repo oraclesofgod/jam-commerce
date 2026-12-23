@@ -10,7 +10,7 @@ type Mode = "choice" | "signin" | "signup" | "forgot" | "reset";
 const AVATAR_KEY = "jam-profile-avatar";
 function accountRedirect(mode?: string) {
   const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
-  return `${window.location.origin}${basePath}/account/${mode ? `?mode=${mode}` : ""}`;
+  return `${window.location.origin}${basePath}${mode ? `/account/?mode=${mode}` : "/"}`;
 }
 function resizeAvatar(file: File): Promise<string> {
   return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("We couldn't read that image."));reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error("Please choose a valid image."));image.onload=()=>{const canvas=document.createElement("canvas");const scale=Math.min(1,512/Math.max(image.width,image.height));canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);const ctx=canvas.getContext("2d");if(!ctx){reject(new Error("Image preview is unavailable."));return;}ctx.drawImage(image,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.82));};image.src=String(reader.result);};reader.readAsDataURL(file);});
@@ -22,7 +22,7 @@ export default function AccountPage() {
   async function chooseAvatar(file?:File){if(!file)return;if(!file.type.startsWith("image/")){setError("Choose an image file to continue.");return;}if(file.size>8*1024*1024){setError("Please choose an image smaller than 8 MB.");return;}try{setAvatar(await resizeAvatar(file));setError("");}catch(cause){setError(cause instanceof Error?cause.message:"Unable to prepare that image.");}}
   async function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");setError("");try{const supabase=getSupabaseBrowserClient();
     if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;if(avatar){try{localStorage.setItem(AVATAR_KEY,avatar);}catch{}}
-      if(data.session){if(avatar)await supabase.auth.updateUser({data:{avatar_url:avatar}});window.location.assign(accountRedirect());return;}setMessage("Your account is ready. Confirm your email, then sign in on this device to finish setting up your profile photo.");
+      if(data.session){window.location.assign(accountRedirect());return;}setMessage("Your account is ready. Confirm your email, then sign in on this device to finish setting up your profile photo.");
     }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;if(avatar)try{localStorage.setItem(AVATAR_KEY,avatar);}catch{};window.location.assign(accountRedirect());return;
     }else if(mode==="forgot"){const {error:authError}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:accountRedirect("reset")});if(authError)throw authError;setMessage("If an account exists for that email, a password reset link will arrive shortly.");
     }else{const {error:authError}=await supabase.auth.updateUser({password});if(authError)throw authError;setMessage("Your password has been updated.");setPassword("");setMode("signin");}

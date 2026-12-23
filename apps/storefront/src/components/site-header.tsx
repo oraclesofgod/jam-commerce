@@ -65,6 +65,10 @@ export function SiteHeader() {
                 <span>0{index + 1}</span>{link.label}<span aria-hidden="true">↗</span>
               </a>
             ))}
+            <div className="mobile-utilities">
+              <a href={siteHref("/search/")} onClick={() => setMenuOpen(false)}>Search <span>⌕</span></a>
+              <a href={siteHref("/bag/")} onClick={() => setMenuOpen(false)}>Shopping bag <span>↗</span></a>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

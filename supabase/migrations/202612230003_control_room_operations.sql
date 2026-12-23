@@ -13,7 +13,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   insert into public.customer_profiles (id, display_name, phone, email)
   values (
@@ -25,7 +25,7 @@ begin
   on conflict (id) do update set email=excluded.email;
   return new;
 end;
-$;
+$$;
 
 alter table public.products
   add column if not exists brand_name text,

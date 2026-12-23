@@ -18,16 +18,17 @@ export default function BagPage() {
   const subtotal = items.reduce((sum, item) => sum + item.variant.priceKobo * item.line.quantity, 0);
 
   return (
-    <main>
+    <main className="bag-experience">
       <SiteHeader />
-      <section className="utility-page bag-page">
-        <a className="section-back" href={`${base}/`}>← CONTINUE EXPLORING</a>
-        <p className="eyebrow">YOUR JAM SELECTION</p>
+      <div className="bag-breadcrumb"><a href={`${base}/`}>Home</a><span>/</span><span>Your bag</span></div>
+      <section className="bag-page-reference">
+        <p className="shop-overline">YOUR JAM SELECTION · SHOPPING BAG</p>
         <h1>Your bag, <em>your edit.</em></h1>
+        <p className="bag-page-intro">A considered selection, saved for when you are ready.</p>
         {!hydrated ? (
           <p className="bag-status" role="status">Loading your saved selection…</p>
         ) : items.length === 0 ? (
-          <div className="bag-empty">
+          <div className="bag-empty bag-empty-reference">
             <span className="catalogue-empty-mark">J.</span>
             <div>
               <p className="eyebrow">NOTHING HERE JUST YET</p>
@@ -71,11 +72,10 @@ export default function BagPage() {
           </div>
         )}
       </section>
-      <footer className="site-footer">
-        <a className="footer-brand" href={`${base}/`}>JAM<span>.</span></a>
+      <footer className="shop-footer">
+        <a className="shop-footer-wordmark" href={`${base}/`}>JAM<span>.</span></a>
         <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p>
-        <a href={`${base}/`}>BACK TO HOME ↗</a>
-        <p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
+        <a href={`${base}/our-story/`}>OUR STORY ↗</a>
       </footer>
     </main>
   );

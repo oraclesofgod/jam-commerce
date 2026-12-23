@@ -6,7 +6,7 @@ import AppNavigation from "@/components/app-navigation";
 
 const options=[
  {title:"Personal details",description:"Your name and contact information",icon:UserRound,href:"/profile/"},
- {title:"Delivery addresses",description:"Manage where your JAM orders arrive",icon:MapPin,href:"/profile/"},
+ {title:"Delivery addresses",description:"Manage where your JAM orders arrive",icon:MapPin,href:"/addresses/"},
  {title:"Notifications",description:"Updates about orders and the JAM edit",icon:Bell,href:"/profile/"},
  {title:"Privacy & security",description:"Your account and personal information",icon:ShieldCheck,href:"/profile/"},
  {title:"Sign-in & password",description:"Manage access to your JAM account",icon:LockKeyhole,href:"/account/"},

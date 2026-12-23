@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { PwaProvider } from "@/components/pwa-provider";
+import FirstVisitWelcome from "@/components/first-visit-welcome";
+import PostSignupInstallPrompt from "@/components/post-signup-install-prompt";
 import "./globals.css";
 
 const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
@@ -12,5 +14,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><body><PwaProvider>{children}</PwaProvider></body></html>;
+  return <html lang="en"><body><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></body></html>;
 }

@@ -81,7 +81,7 @@ export default function ProfilePage() {
         <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
         <div>
           <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : "WELCOME TO JAM"}</p>
-          <h2>{loading ? "Loading your space…" : user ? displayName : "Your personal space."}</h2>
+          <h2>{user ? displayName : "Your personal space."}</h2>
           <p>{user ? user.email : "Keep your details and favourites together."}</p>
         </div>
         <Link href="/bag/" className="profile-card-bag" aria-label="Open shopping bag" title="Shopping bag"><ShoppingBag size={19}/><span>Bag</span></Link>

@@ -13,7 +13,9 @@ export default function HomePage(){
   const [saved,setSaved]=useState<string[]>([]);
   const [avatar,setAvatar]=useState("");
   const [customerName,setCustomerName]=useState("");
-  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));setAvatar(localStorage.getItem("jam-profile-avatar")||"");}catch{setSaved([]);}import("@/lib/supabase/client").then(({getSupabaseBrowserClient})=>getSupabaseBrowserClient().auth.getSession()).then(({data})=>setCustomerName(String(data.session?.user.user_metadata?.full_name||"").trim().split(" ")[0])).catch(()=>setCustomerName(""));},[]);
+  const [announcement,setAnnouncement]=useState("");
+  const [campaign,setCampaign]=useState({title:"Find your",emphasis:"signature.",copy:"Scents that stay with you. Details that speak for you.",ctaLabel:"Explore collection",ctaUrl:"/catalog/"});
+  useEffect(()=>{try{setSaved(JSON.parse(localStorage.getItem("jam-favorites")||"[]"));setAvatar(localStorage.getItem("jam-profile-avatar")||"");}catch{setSaved([]);}import("@/lib/supabase/client").then(async({getSupabaseBrowserClient})=>{const db=getSupabaseBrowserClient();const [{data:session},{data:settings}]=await Promise.all([db.auth.getSession(),db.from("storefront_settings").select("setting_key,setting_value").in("setting_key",["announcement_bar","home_campaign"])]);setCustomerName(String(session.session?.user.user_metadata?.full_name||"").trim().split(" ")[0]);const bar=(settings??[]).find(x=>x.setting_key==="announcement_bar")?.setting_value as any;const hero=(settings??[]).find(x=>x.setting_key==="home_campaign")?.setting_value as any;if(bar?.text)setAnnouncement(String(bar.text));if(hero)setCampaign(old=>({...old,title:String(hero.title||old.title),emphasis:String(hero.emphasis||old.emphasis),copy:String(hero.copy||old.copy),ctaLabel:String(hero.cta_label||old.ctaLabel),ctaUrl:String(hero.cta_url||old.ctaUrl).startsWith("/")?String(hero.cta_url||old.ctaUrl):"/catalog/"}));}).catch(()=>setCustomerName(""));},[]);
   function toggle(slug:string){
     const next=saved.includes(slug)?saved.filter(x=>x!==slug):[...saved,slug];
     setSaved(next);localStorage.setItem("jam-favorites",JSON.stringify(next));
@@ -23,8 +25,9 @@ export default function HomePage(){
       <div className="profile-left"><div className="avatar">{avatar?<Image src={avatar} alt="Your profile" fill sizes="44px" className="avatar-image"/>:<UserRound size={20}/>}</div><div><p className="eyebrow">{customerName?"WELCOME BACK":"WELCOME TO JAM"}</p><p className="profile-name">{customerName?`Hello, ${customerName}`:"Jomi’s Aura & Mart"}</p><p className="profile-location">{customerName?"What would you love to find today?":"Your everyday signature."}</p></div></div>
       <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag"><ShoppingBag size={20}/></Link>
     </header>
+    {announcement&&<div className="jam-announcement">{announcement}</div>}
     <section className="campaign">
-      <div className="campaign-copy"><span className="campaign-kicker"><Sparkles size={12}/> THE ART OF PRESENCE</span><h1>Find your<br/><em>signature.</em></h1><p>Scents that stay with you.<br/>Details that speak for you.</p><Link href="/catalog/" className="campaign-cta">Explore collection <ArrowUpRight size={16}/></Link></div>
+      <div className="campaign-copy"><span className="campaign-kicker"><Sparkles size={12}/> THE ART OF PRESENCE</span><h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1><p>{campaign.copy}</p><Link href={campaign.ctaUrl} className="campaign-cta">{campaign.ctaLabel} <ArrowUpRight size={16}/></Link></div>
       <div className="campaign-art"><div className="campaign-glow"/><Image src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90" alt="Luxury fragrance campaign" fill priority sizes="(max-width:600px) 55vw,300px" className="campaign-image"/></div>
       <span className="campaign-index">THE JAM EDIT / 01</span>
     </section>

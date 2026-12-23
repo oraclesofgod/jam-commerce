@@ -72,7 +72,7 @@ export default function ProfilePage() {
     <main className="app-shell inner-screen profile-screen">
       <header className="profile-page-heading"><p className="eyebrow">YOUR JAM ACCOUNT</p><h1>Your space</h1></header>
       <section className="profile-card">
-        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : user ? String(displayName).charAt(0).toUpperCase() : <UserRound size={31}/>}</div>
+        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
         <div>
           <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : "WELCOME TO JAM"}</p>
           <h2>{loading ? "Loading your space…" : user ? displayName : "Your personal space."}</h2>

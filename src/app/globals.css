@@ -585,3 +585,68 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .inner-screen{padding-top:18px}
 .profile-screen{padding-top:18px}
 .screen-mark{display:grid;place-items:center;border-radius:50%;background:#EAF0F1;color:#365767}
+
+/* JAM profile and settings consistency */
+.profile-screen{padding-top:18px;padding-bottom:112px}
+.profile-screen .screen-header{margin-bottom:20px}
+.profile-screen .profile-page-heading{display:none}
+.profile-screen .profile-card{align-items:center;gap:15px;padding:20px;margin:0 0 20px;border:1px solid #E5EAE8;background:linear-gradient(120deg,#F0F5F4,#F8F7F4);border-radius:20px}
+.profile-screen .profile-avatar-large{width:66px;height:66px;flex:0 0 66px;border-radius:50%;background:#E4EFF0;color:#426A79;box-shadow:0 0 0 5px #F8FBFA}
+.profile-screen .profile-card h2{font-size:19px;line-height:1.25;font-weight:750;color:#17232C}
+.profile-screen .profile-card p:last-child{font-size:12px;line-height:1.5;color:#75848A;overflow-wrap:anywhere}
+.profile-screen .profile-menu{padding:4px 15px;border:1px solid #E7EBE8;border-radius:20px;background:#FFFEFA}
+.profile-screen .profile-menu-row{min-height:68px;padding:12px 0;gap:13px}
+.profile-screen .profile-menu-row:last-child{border-bottom:0}
+.profile-screen .profile-menu-icon{width:42px;height:42px;border-radius:14px;background:#EDF3F2;color:#527A88}
+.profile-screen .profile-menu-copy strong{font-size:14px;font-weight:700;color:#17232C}
+.profile-screen .profile-menu-copy small{font-size:11px;line-height:1.4;color:#829096}
+.profile-screen .profile-menu-row>svg{color:#7C969D}
+.profile-brand{margin:20px 0 0;padding:19px 20px;border-radius:19px;background:#17232C;color:#FFFEFA}
+.profile-brand>span{font-size:9px;letter-spacing:1.5px;font-weight:700;color:#A9D8ED}
+.profile-brand p{font:23px/1.25 'Playfair Display',serif;margin:12px 0 15px}
+.profile-brand p em{color:#A9D8ED}
+.profile-brand a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#FFFEFA;text-decoration:none}
+.profile-auth-actions{margin:18px 0 20px}
+.profile-auth-actions p{font-size:12px;color:#78858A;text-align:center}
+.profile-auth-actions p a{color:#47788D;font-weight:700}
+.settings-screen{padding-top:18px;padding-bottom:110px}
+.settings-screen .screen-header{margin-bottom:25px}
+.settings-intro{padding:5px 2px 22px}
+.settings-intro h2{margin:7px 0 9px;font:500 clamp(31px,8vw,39px)/1.08 'Playfair Display',serif;letter-spacing:-.7px;color:#17232C}
+.settings-intro h2 em{color:#5D9FBD}
+.settings-intro>p:last-child{font-size:13px;line-height:1.6;color:#829096}
+.settings-list{padding:3px 15px;border:1px solid #E5EAE8;border-radius:20px;background:#FFFEFA}
+.settings-row{min-height:76px;display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #EDF0EE;text-decoration:none;color:#17232C}
+.settings-row:last-child{border-bottom:0}
+.settings-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:14px;background:#EDF3F2;color:#527A88}
+.settings-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-copy strong{font-size:14px;font-weight:700}
+.settings-copy small{font-size:11px;line-height:1.4;color:#829096}
+.settings-row>svg{color:#7C969D}
+.settings-note{margin:20px 2px;padding:15px 3px;border-top:1px solid #E6EBE9}
+.settings-note>span{font-size:9px;letter-spacing:1.5px;font-weight:700;color:#7D969E}
+.settings-note p{font:18px/1.35 'Playfair Display',serif;color:#53666E;margin:8px 0 0}
+/* Catalogue sorting sheet */
+.catalog-sort-trigger{display:flex;align-items:center;gap:9px;min-width:0;max-width:62%;padding:8px 10px;border:1px solid #E1E8E6;border-radius:14px;background:#FFFEFA;color:#17232C;text-align:left;cursor:pointer}
+.catalog-sort-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#EDF3F2;color:#527A88}
+.catalog-sort-trigger>span:nth-child(2){display:flex;min-width:0;flex-direction:column;gap:3px}
+.catalog-sort-trigger small{font-size:8px;letter-spacing:1.1px;color:#8A999D;font-weight:750}
+.catalog-sort-trigger strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalog-sort-trigger>svg{flex:0 0 auto;color:#66828C}
+.sort-sheet-backdrop{position:fixed;z-index:80;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0;background:#101E25A8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sort-sheet{width:min(100%,430px);padding:10px 20px max(24px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#F8F7F4;color:#17232C;box-shadow:0 -18px 55px #07151d30;animation:jam-sort-rise .24s ease-out}
+.sort-sheet-grip{width:38px;height:4px;border-radius:8px;background:#D2DAD8;margin:0 auto 18px}
+.sort-sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.sort-sheet-heading h2{font:500 27px/1.1 'Playfair Display',serif;margin:4px 0 0}
+.sort-sheet-heading>button{width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:#EDF1EF;color:#52666D}
+.sort-options{display:flex;flex-direction:column}
+.sort-option{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 3px;border:0;border-bottom:1px solid #E7ECE9;background:transparent;color:#17232C;text-align:left;cursor:pointer}
+.sort-option>span{display:flex;flex-direction:column;gap:4px}
+.sort-option strong{font-size:14px;font-weight:700}
+.sort-option small{font-size:11px;color:#89969A}
+.sort-option>svg{color:#54869A}
+.sort-option.active strong{color:#47788D}
+.sort-reset{width:100%;height:45px;margin-top:14px;border:1px solid #DDE6E4;border-radius:14px;background:#EFF4F2;color:#456A78;font:inherit;font-size:12px;font-weight:700}
+@keyframes jam-sort-rise{from{transform:translateY(24px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@media(min-width:600px){.sort-sheet{margin-bottom:25px;border-radius:25px;max-width:430px}.sort-sheet-backdrop{align-items:center;padding:20px}.profile-screen .profile-menu{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.sort-sheet{animation:none}}

@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -14,7 +13,6 @@ function accountRedirect(mode?: string) {
 }
 
 export default function AccountPage() {
-  const searchParams = useSearchParams();
   const [mode, setMode] = useState<Mode>("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,9 +23,9 @@ export default function AccountPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const requestedMode = searchParams.get("mode");
-    if (requestedMode === "reset") setMode("reset");
-  }, [searchParams]);
+    const requestedMode = new URLSearchParams(window.location.search).get("mode");
+    if (requestedMode === "reset" || requestedMode === "signup") setMode(requestedMode);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

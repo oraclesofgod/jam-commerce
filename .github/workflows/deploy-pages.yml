@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Verify Supabase public build configuration
+        shell: bash
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then echo "::error::NEXT_PUBLIC_SUPABASE_URL is missing from GitHub Actions Variables"; exit 1; fi
+          if [ -z "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then echo "::error::NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is missing from GitHub Actions Variables"; exit 1; fi
+          echo "Supabase public build configuration is present (values intentionally hidden)."
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

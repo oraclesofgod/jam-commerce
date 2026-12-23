@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBag } from "@/components/bag-provider";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -19,6 +19,15 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { lines, hydrated } = useBag();
   const bagCount = lines.reduce((total, line) => total + line.quantity, 0);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <>

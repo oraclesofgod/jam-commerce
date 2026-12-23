@@ -55,7 +55,6 @@ export function formatNaira(priceKobo: number): string {
   if (!Number.isSafeInteger(priceKobo) || priceKobo < 0) {
     throw new RangeError("Price must be a non-negative integer amount in kobo.");
   }
-
   return nairaFormatter.format(priceKobo / 100);
 }
 
@@ -63,23 +62,11 @@ export function getAvailableStock(variant: ProductVariant): number {
   return Math.max(0, variant.stockOnHand - variant.stockReserved);
 }
 
+/** Only verified catalogue entries belong here. No demo or placeholder products. */
+export const catalogProducts: CatalogProduct[] = [];
+
 export const storefrontCollections = [
-  {
-    number: "01",
-    name: "The fragrance edit",
-    detail: "Find a signature that stays with you.",
-    anchor: "fragrance",
-  },
-  {
-    number: "02",
-    name: "Objects of desire",
-    detail: "Finishing touches, thoughtfully chosen.",
-    anchor: "accessories",
-  },
-  {
-    number: "03",
-    name: "The art of gifting",
-    detail: "A little something, beautifully considered.",
-    anchor: "gifting",
-  },
+  { number: "01", name: "The fragrance edit", detail: "Find a signature that stays with you.", anchor: "fragrance" },
+  { number: "02", name: "Objects of desire", detail: "Finishing touches, thoughtfully chosen.", anchor: "accessories" },
+  { number: "03", name: "The art of gifting", detail: "A little something, beautifully considered.", anchor: "gifting" },
 ] as const;

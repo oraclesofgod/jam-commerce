@@ -1041,3 +1041,11 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
  .control-stock-row>div{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.bottom-nav,.control-dock{scroll-behavior:auto;transition:none}}
+
+
+/* Catalogue request states: reserved space prevents the storefront jumping during hydration. */
+.catalog-loading{grid-column:1/-1;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#73848a;text-align:center}
+.catalog-loading p{margin:0;font-size:13px;font-weight:600;letter-spacing:.01em}
+.catalog-loading-mark{width:28px;height:28px;border:2px solid #dce7e8;border-top-color:#5d9fbd;border-radius:50%;animation:jam-catalog-spin .8s linear infinite}
+@keyframes jam-catalog-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.catalog-loading-mark{animation:none}}

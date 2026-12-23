@@ -15,6 +15,7 @@ export function ProductExperience() {
   const availableVariants = product?.variants.filter(variant => getAvailableStock(variant) > 0) ?? [];
   const [variantId, setVariantId] = useState("");
   const [imageIndex, setImageIndex] = useState(0);
+  const [saved, setSaved] = useState(false);
   const selectedVariant = availableVariants.find(variant => variant.id === variantId) ?? availableVariants[0];
   const selectedImage = product?.images[imageIndex];
 
@@ -38,7 +39,7 @@ export function ProductExperience() {
         <>
           <section className="product-detail-reference">
             <div className="product-gallery-reference">
-              <div className="product-gallery-main">
+              <div className="product-gallery-main">\n                <div className="product-gallery-controls"><a href={`${base}/${product.category.includes("fragrance") || product.category === "body-mist" ? "fragrance" : product.category === "beauty" ? "beauty" : "accessories"}/`} aria-label="Back to collection">‹</a><button type="button" onClick={() => setSaved(value => !value)} aria-label={saved ? "Remove from saved items" : "Save item"} aria-pressed={saved}>{saved ? "♥" : "♡"}</button></div>
                 {selectedImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={selectedImage.src} alt={selectedImage.alt || product.name} />

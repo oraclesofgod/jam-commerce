@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { products as fallbackProducts, type Product } from "@/lib/products";
 
@@ -148,12 +148,14 @@ export function useCatalogProducts() {
     return () => { active = false; };
   }, []);
 
+  const categoryOptions = useMemo(() => ["All", ...snapshot.categories], [snapshot.categories]);
+
   return {
     products: snapshot.products,
     loading,
     source: supabaseConfigured ? (snapshot.error ? "unavailable" : "database") : "demo",
     error: snapshot.error,
-    categories: ["All", ...snapshot.categories],
+    categories: categoryOptions,
   };
 }
 

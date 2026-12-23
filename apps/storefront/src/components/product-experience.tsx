@@ -62,7 +62,7 @@ export function ProductExperience() {
             </div>
 
             <div className="product-information">
-              <p className="shop-overline">{product.brand} <span>·</span> {product.category.replaceAll("-", " ")}</p>
+              <div className="product-reference-tags"><span>{product.brand}</span><span>{product.category.replaceAll("-", " ")}</span></div>
               <h1>{product.name}</h1>
               <p className="product-reference-price">{formatNaira(selectedVariant.priceKobo)}</p>
               <div className="product-reference-rule" />

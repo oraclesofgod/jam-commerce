@@ -1,12 +1,17 @@
-const CACHE_NAME = "jam-shell-v1";
+const CACHE_NAME = "jam-shell-v2";
 const BASE_PATH = "/jam-commerce";
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
+const CORE_URLS = [
+  OFFLINE_URL,
+  `${BASE_PATH}/`,
+  `${BASE_PATH}/catalog/`,
+  `${BASE_PATH}/catalog-snapshot.json`,
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll([OFFLINE_URL, `${BASE_PATH}/`]))
-      .catch(() => Promise.resolve())
+      .then((cache) => cache.addAll(CORE_URLS).catch(() => Promise.resolve()))
       .then(() => self.skipWaiting())
   );
 });
@@ -19,6 +24,16 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+async function refreshCache(request, cache) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) await cache.put(request, response.clone());
+    return response;
+  } catch {
+    return null;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -26,29 +41,33 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
-        })
-        .catch(async () => (await caches.match(request)) || (await caches.match(OFFLINE_URL)) || Response.error())
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      const refresh = refreshCache(request, cache);
+      if (cached) {
+        event.waitUntil(refresh.then(() => undefined));
+        return cached;
+      }
+      return (await refresh) || (await cache.match(OFFLINE_URL)) || Response.error();
+    })());
     return;
   }
 
-  if (url.pathname.includes("/_next/static/") || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      }))
-    );
+  if (
+    url.pathname.includes("/_next/static/") ||
+    url.pathname.endsWith("/catalog-snapshot.json") ||
+    /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      const refresh = refreshCache(request, cache);
+      if (cached) {
+        event.waitUntil(refresh.then(() => undefined));
+        return cached;
+      }
+      return (await refresh) || Response.error();
+    })());
   }
 });

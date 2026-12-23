@@ -68,8 +68,8 @@ export default function ProfilePage() {
   const displayName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "JAM customer";
 
   return (
-    <main className="app-shell inner-screen">
-      <ScreenHeader title="Your space" />
+    <main className="app-shell inner-screen profile-screen">
+      <header className="profile-page-heading"><p className="eyebrow">YOUR JAM ACCOUNT</p><h1>Your space</h1></header>
       <section className="profile-card">
         <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" /> : user ? String(displayName).charAt(0).toUpperCase() : "J"}</div>
         <div>
@@ -109,7 +109,6 @@ export default function ProfilePage() {
         <p>Good taste is in the details.</p>
         <Link href="/catalog/">Discover the collection <ArrowUpRight size={14} /></Link>
       </section>
-      <AppNavigation />
     </main>
   );
 }

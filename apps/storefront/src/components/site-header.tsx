@@ -33,8 +33,8 @@ export function SiteHeader() {
           {links.map((link) => <a href={siteHref(link.href)} key={link.href}>{link.label}</a>)}
         </nav>
         <div className="header-actions">
-          <a href={siteHref("/fragrance/")}>Discover <span aria-hidden="true">↗</span></a>
-          <a href={siteHref("/gifting/")}>The gift edit <span className="bag-count">↗</span></a>
+          <a className="utility-link" href={siteHref("/search/")}>Search <span aria-hidden="true">⌕</span></a>
+          <a className="utility-link" href={siteHref("/bag/")}>Bag <span aria-hidden="true">↗</span></a>
           <button
             className="menu-toggle"
             type="button"

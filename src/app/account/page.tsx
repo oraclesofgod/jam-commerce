@@ -2,10 +2,10 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Camera, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound, Sparkles } from "lucide-react";
+import { ArrowLeft, Camera, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type Mode = "choice" | "signin" | "signup" | "forgot" | "reset";
+type Mode = "signin" | "signup" | "forgot" | "reset";
 const AVATAR_KEY = "jam-profile-avatar";
 function accountRedirect(mode?: string) {
   const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
@@ -26,10 +26,10 @@ export default function AccountPage() {
     }else if(mode==="forgot"){const {error:authError}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:accountRedirect("reset")});if(authError)throw authError;setMessage("If an account exists for that email, a password reset link will arrive shortly.");
     }else{const {error:authError}=await supabase.auth.updateUser({password});if(authError)throw authError;setMessage("Your password has been updated.");setPassword("");setMode("signin");}
   }catch(cause){setError(cause instanceof Error?cause.message:"We couldn't complete that request. Please try again.");}finally{setBusy(false);}}
-  const titles:Record<Exclude<Mode,"choice">,string>={signin:"Welcome back.",signup:"Make it yours.",forgot:"Reset your password.",reset:"Choose a new password."};
+  const titles:Record<Mode,string>={signin:"Welcome back.",signup:"Make it yours.",forgot:"Reset your password.",reset:"Choose a new password."};
   return <main className="app-shell inner-screen account-screen">
     <header className="screen-header"><Link href="/" className="screen-back" aria-label="Back to shopping"><ArrowLeft size={19}/></Link><div><p className="eyebrow">JOMI’S AURA & MART</p><h1>Your JAM account</h1></div></header>
-    {mode==="choice"? <section className="account-choice">
+    <>
       <div className="account-choice-mark"><Sparkles size={22}/></div><p className="eyebrow">A MORE PERSONAL JAM</p><h2>How would you like to shop?</h2><p>Come in, explore, and enjoy the collection. Choose the experience that feels right.</p>
       <button className="account-choice-card account-choice-primary" onClick={()=>setMode("signup")}><span><strong>I'm here to stay</strong><small>Create an account, save your details and keep your favourites close.</small></span><b>Join JAM <span>↗</span></b></button>
       <PwaInstallCard />
@@ -55,6 +55,6 @@ export default function AccountPage() {
         {(mode==="forgot"||mode==="reset")&&<p><button onClick={()=>{setMode("signin");setMessage("");setError("");}}>Back to sign in</button></p>}
         </div>
       <p className="account-privacy">Your account is protected by JAM’s secure sign-in service.</p>
-    </>}
+    </>
   </main>;
 }

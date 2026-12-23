@@ -41,16 +41,12 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      const refresh = refreshCache(request, cache);
-      if (cached) {
-        event.waitUntil(refresh.then(() => undefined));
-        return cached;
-      }
-      return (await refresh) || (await cache.match(OFFLINE_URL)) || Response.error();
-    })());
+    const cachePromise = caches.open(CACHE_NAME);
+    const refreshPromise = cachePromise.then((cache) => refreshCache(request, cache));
+    event.waitUntil(refreshPromise.then(() => undefined));
+    event.respondWith(cachePromise.then(async (cache) =>
+      (await cache.match(request)) || (await refreshPromise) || (await cache.match(OFFLINE_URL)) || Response.error()
+    ));
     return;
   }
 
@@ -59,15 +55,11 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/catalog-snapshot.json") ||
     /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)
   ) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      const refresh = refreshCache(request, cache);
-      if (cached) {
-        event.waitUntil(refresh.then(() => undefined));
-        return cached;
-      }
-      return (await refresh) || Response.error();
-    })());
+    const cachePromise = caches.open(CACHE_NAME);
+    const refreshPromise = cachePromise.then((cache) => refreshCache(request, cache));
+    event.waitUntil(refreshPromise.then(() => undefined));
+    event.respondWith(cachePromise.then(async (cache) =>
+      (await cache.match(request)) || (await refreshPromise) || Response.error()
+    ));
   }
 });

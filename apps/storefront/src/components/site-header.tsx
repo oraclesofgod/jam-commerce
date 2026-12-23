@@ -3,15 +3,15 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
-const homeHref = process.env.NEXT_PUBLIC_BASE_PATH
-  ? `${process.env.NEXT_PUBLIC_BASE_PATH}/`
-  : "/";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const siteHref = (path: string) => `${basePath}${path}`;
 
 const links = [
-  { href: "#fragrance", label: "Fragrance" },
-  { href: "#accessories", label: "Accessories" },
-  { href: "#gifting", label: "Gifting" },
-  { href: "#story", label: "Our world" },
+  { href: "/fragrance/", label: "Fragrance" },
+  { href: "/accessories/", label: "Accessories" },
+  { href: "/beauty/", label: "Beauty" },
+  { href: "/gifting/", label: "Gifting" },
+  { href: "/our-story/", label: "Our story" },
 ];
 
 export function SiteHeader() {
@@ -25,16 +25,16 @@ export function SiteHeader() {
         <span>MADE TO BE DISCOVERED</span>
       </div>
       <header className="site-header">
-        <a className="wordmark" href={homeHref} aria-label="JAM home">
+        <a className="wordmark" href={siteHref("/")} aria-label="JAM home">
           <span className="wordmark-main">JAM<span className="wordmark-period">.</span></span>
           <span className="wordmark-sub">JOMI&apos;S AURA & MART</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
+          {links.map((link) => <a href={siteHref(link.href)} key={link.href}>{link.label}</a>)}
         </nav>
         <div className="header-actions">
-          <a href="#collections" aria-label="Browse collections">Discover</a>
-          <a href="#collections" aria-label="View collections">Collections <span className="bag-count">↗</span></a>
+          <a href={siteHref("/fragrance/")}>Discover <span aria-hidden="true">↗</span></a>
+          <a href={siteHref("/gifting/")}>The gift edit <span className="bag-count">↗</span></a>
           <button
             className="menu-toggle"
             type="button"
@@ -61,7 +61,7 @@ export function SiteHeader() {
           >
             <p className="eyebrow">EXPLORE THE JAM WORLD</p>
             {links.map((link, index) => (
-              <a href={link.href} key={link.href} onClick={() => setMenuOpen(false)}>
+              <a href={siteHref(link.href)} key={link.href} onClick={() => setMenuOpen(false)}>
                 <span>0{index + 1}</span>{link.label}<span aria-hidden="true">↗</span>
               </a>
             ))}

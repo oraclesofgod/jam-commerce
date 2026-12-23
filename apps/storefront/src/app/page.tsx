@@ -11,32 +11,24 @@ export default function HomePage() {
   return (
     <main>
       <SiteHeader />
-
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> JOMI'S AURA & MART · LAGOS</p>
           <h1 id="hero-title">The art of<br /><em>being</em> you.</h1>
-          <p className="hero-description">
-            A considered world of fragrance, accessories and personal luxuries. Find the details that feel unmistakably yours.
-          </p>
+          <p className="hero-description">A considered world of fragrance, accessories and personal luxuries. Find the details that feel unmistakably yours.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#collections">Explore the collection <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="#story">Discover our world</a>
           </div>
         </div>
-
         <div className="hero-stage" role="img" aria-label="JAM campaign art direction: layered soft-blue and blush forms with editorial typography">
           <div className="stage-topline"><span>THE PERSONAL EDIT</span><span>01 — 03</span></div>
           <div className="stage-composition">
-            <span className="stage-orb stage-orb-blue" />
-            <span className="stage-orb stage-orb-pink" />
-            <span className="stage-ring" />
-            <span className="stage-type">AURA<span>.</span></span>
-            <span className="stage-subtype">A STUDY IN EVERYDAY LUXURY</span>
+            <span className="stage-orb stage-orb-blue" /><span className="stage-orb stage-orb-pink" /><span className="stage-ring" />
+            <span className="stage-type">AURA<span>.</span></span><span className="stage-subtype">A STUDY IN EVERYDAY LUXURY</span>
           </div>
           <div className="stage-bottomline"><span>JAM / EST. LAGOS</span><span>CURATED WITH INTENTION</span></div>
         </div>
-
         <div className="hero-meta"><span>FRAGRANCE · ACCESSORIES · BEAUTY · GIFTS</span><a href="#collections">SCROLL TO DISCOVER ↓</a></div>
       </section>
 
@@ -53,11 +45,11 @@ export default function HomePage() {
         </div>
         <div className="collection-grid">
           {collections.map((item, index) => (
-            <a className={`collection-card collection-card-${index + 1}`} href={`#${item.anchor}`} id={item.anchor} key={item.number}>
+            <article className={`collection-card collection-card-${index + 1}`} id={item.anchor} key={item.number}>
               <span className="collection-index">{item.number} / THE EDIT</span>
               <span className="collection-art" aria-hidden="true"><span>{index === 0 ? "SCENT" : index === 1 ? "FORM" : "GIVE"}</span></span>
               <span className="collection-card-bottom"><span><strong>{item.name}</strong><small>{item.detail}</small></span><span className="collection-arrow" aria-hidden="true">↗</span></span>
-            </a>
+            </article>
           ))}
         </div>
       </section>
@@ -74,15 +66,13 @@ export default function HomePage() {
       </section>
 
       <section className="closing-panel">
-        <p className="eyebrow">YOUR NEXT FAVOURITE IS WAITING</p>
-        <h2>Discover the<br /><em>details.</em></h2>
+        <p className="eyebrow">YOUR NEXT FAVOURITE IS WAITING</p><h2>Discover the<br /><em>details.</em></h2>
         <a className="button-light" href="#collections">Explore JAM <span aria-hidden="true">↗</span></a>
       </section>
 
       <footer className="site-footer">
         <a className="footer-brand" href="/">JAM<span>.</span></a>
-        <p>JOMI'S AURA & MART · LAGOS, NIGERIA</p>
-        <p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
+        <p>JOMI'S AURA & MART · LAGOS, NIGERIA</p><p>AN EXPRESSION OF EVERYDAY LUXURY.</p>
       </footer>
     </main>
   );

@@ -2,91 +2,70 @@ import { SiteHeader } from "@/components/site-header";
 import { storefrontCollections } from "@/lib/catalog";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const href = (path: string) => `${basePath}${path}`;
-
+const href = (path: string) => basePath + path;
 const categories = [
-  { label: "Fragrance", path: "/fragrance/" },
-  { label: "Body mists", path: "/fragrance/" },
-  { label: "Watches", path: "/accessories/" },
-  { label: "Jewellery", path: "/accessories/" },
-  { label: "Bags", path: "/accessories/" },
-  { label: "Beauty", path: "/beauty/" },
-  { label: "Gift sets", path: "/gifting/" },
+  { label: "Fragrance", path: "/fragrance/", number: "01" },
+  { label: "Accessories", path: "/accessories/", number: "02" },
+  { label: "Beauty", path: "/beauty/", number: "03" },
+  { label: "Gifting", path: "/gifting/", number: "04" },
 ];
-
 const collectionPaths = ["/fragrance/", "/accessories/", "/gifting/"];
-const collectionKickers = ["SCENT & SENSIBILITY", "THE FINISHING TOUCH", "THOUGHTFUL BY DESIGN"];
-const collectionDescriptions = [
-  "Find a fragrance that feels like your signature.",
-  "The considered details that complete your look.",
-  "Make the moment feel a little more special.",
-];
+const collectionNotes = ["A signature, bottled.", "The details that make the look.", "Considered gifts, beautifully given."];
 
 export default function HomePage() {
   return (
-    <main className="shop-home">
+    <main className="jam-home-v2">
       <SiteHeader />
-
-      <section className="shop-welcome" aria-label="Welcome to JAM">
-        <div className="shop-welcome-copy">
-          <span className="shop-overline">A MORE PERSONAL KIND OF LUXURY</span>
-          <h1>Find what<br /><em>feels like you.</em></h1>
-          <p>Fragrance, accessories and little luxuries, thoughtfully brought together.</p>
-          <a className="shop-pill-button" href={href("/fragrance/")}>Explore the collection <span aria-hidden="true">↗</span></a>
+      <section className="jam-hero-v2" aria-labelledby="jam-hero-title">
+        <div className="jam-hero-copy-v2">
+          <span className="jam-eyebrow-v2"><i /> THE JAM EDITION · LAGOS</span>
+          <h1 id="jam-hero-title">The art of<br /><em>being you.</em></h1>
+          <p>Fragrance, accessories and everyday luxuries chosen to make the ordinary feel exceptional.</p>
+          <div className="jam-hero-actions-v2">
+            <a className="jam-button-v2" href={href("/fragrance/")}>Discover the collection <span>↗</span></a>
+            <a className="jam-quiet-link-v2" href={href("/our-story/")}>Our point of view</a>
+          </div>
+          <div className="jam-hero-index-v2"><span>01 — 04</span><span>AN EXPRESSION OF EVERYDAY LUXURY</span></div>
         </div>
-        <div className="shop-campaign-art" aria-label="The JAM edit — scent, form and feeling">
-          <span className="shop-campaign-label">THE JAM EDIT <i>01 / LAGOS</i></span>
-          <div className="shop-campaign-shape shop-campaign-shape-one" />
-          <div className="shop-campaign-shape shop-campaign-shape-two" />
-          <div className="shop-campaign-type">AURA<span>.</span></div>
-          <span className="shop-campaign-foot">SCENT · FORM · FEELING</span>
+        <div className="jam-hero-image-v2" role="img" aria-label="Editorial still life of fragrance and fashion accessories in warm natural light">
+          <div className="jam-image-topline-v2"><span>OBJECTS, WITH FEELING</span><span>JAM / 001</span></div>
+          <div className="jam-image-caption-v2"><span>THE EVERYDAY, ELEVATED.</span><span>SCENT · FORM · FEELING</span></div>
         </div>
       </section>
-
-      <section className="shop-category-section" aria-labelledby="shop-category-title">
-        <div className="shop-section-title">
-          <h2 id="shop-category-title">Category</h2>
-          <a href={href("/search/")}>View all <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="shop-category-rail">
+      <section className="jam-category-v2" aria-label="Shop by category">
+        <div className="jam-category-heading-v2"><span>FIND YOUR SOMETHING</span><span>01 / CATEGORIES</span></div>
+        <div className="jam-category-grid-v2">
           {categories.map((category) => (
-            <a className="shop-category-chip" href={href(category.path)} key={category.label}>{category.label}</a>
-          ))}
-        </div>
-      </section>
-
-      <section className="shop-arrivals" aria-labelledby="shop-arrivals-title">
-        <div className="shop-section-title">
-          <div><span className="shop-overline">CURATED WITH INTENTION</span><h2 id="shop-arrivals-title">New arrivals</h2></div>
-          <a href={href("/search/")}>View all <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="shop-arrivals-empty">
-          <div className="shop-arrivals-mark" aria-hidden="true">J<span>.</span></div>
-          <div><span className="shop-overline">THE NEXT GOOD THING</span><h3>Something worth discovering is on its way.</h3><p>Our first edit is being prepared. Verified products, real photography and accurate prices will appear here as soon as they are ready.</p></div>
-          <a href={href("/our-story/")} aria-label="Discover the JAM story">↗</a>
-        </div>
-      </section>
-
-      <section className="shop-edits" aria-labelledby="shop-edits-title">
-        <div className="shop-section-title">
-          <div><span className="shop-overline">A WORLD OF DETAILS</span><h2 id="shop-edits-title">Explore the edits</h2></div>
-          <span className="shop-edits-note">THOUGHTFULLY SELECTED<br />FOR YOUR EVERYDAY</span>
-        </div>
-        <div className="shop-edit-grid">
-          {storefrontCollections.map((collection, index) => (
-            <a className={`shop-edit-card shop-edit-card-${index + 1}`} href={href(collectionPaths[index])} key={collection.number}>
-              <span className="shop-edit-index">{collection.number} / THE EDIT</span>
-              <span className="shop-edit-graphic" aria-hidden="true"><i>{index === 0 ? "S" : index === 1 ? "F" : "G"}</i></span>
-              <span className="shop-edit-copy"><span className="shop-overline">{collectionKickers[index]}</span><strong>{collection.name}</strong><small>{collectionDescriptions[index]}</small></span>
-              <span className="shop-edit-arrow" aria-hidden="true">↗</span>
+            <a href={href(category.path)} className="jam-category-link-v2" key={category.number}>
+              <span>{category.number}</span><strong>{category.label}</strong><i>↗</i>
             </a>
           ))}
         </div>
       </section>
-
-      <footer className="shop-footer">
-        <a className="shop-footer-wordmark" href={href("/")}>JAM<span>.</span></a>
-        <p>JOMI&apos;S AURA & MART · LAGOS, NIGERIA</p>
+      <section className="jam-collections-v2" aria-labelledby="jam-collections-title">
+        <div className="jam-section-head-v2">
+          <div><span className="jam-eyebrow-v2"><i /> A WORLD OF DETAILS</span><h2 id="jam-collections-title">Made to <em>move</em> with you.</h2></div>
+          <p>Little luxuries. A considered edit.<br />A more personal way to shop.</p>
+        </div>
+        <div className="jam-collection-grid-v2">
+          {storefrontCollections.map((collection, index) => (
+            <a className={index === 0 ? "jam-collection-card-v2 jam-collection-card-v2-1" : index === 1 ? "jam-collection-card-v2 jam-collection-card-v2-2" : "jam-collection-card-v2 jam-collection-card-v2-3"} href={href(collectionPaths[index])} key={collection.number}>
+              <span className="jam-collection-number-v2">{collection.number} / THE EDIT</span>
+              <span className="jam-collection-glyph-v2" aria-hidden="true">{index === 0 ? "S" : index === 1 ? "F" : "G"}</span>
+              <span className="jam-collection-meta-v2"><strong>{collection.name}</strong><small>{collectionNotes[index]}</small></span>
+              <span className="jam-collection-arrow-v2">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className="jam-note-v2">
+        <span className="jam-eyebrow-v2"><i /> THE JAM POINT OF VIEW</span>
+        <p>Luxury is not always more.<br /><em>Sometimes, it is simply more you.</em></p>
+        <a href={href("/our-story/")}>Get to know us <span>↗</span></a>
+      </section>
+      <footer className="jam-footer-v2">
+        <a className="jam-footer-mark-v2" href={href("/")}>JAM<span>.</span></a>
+        <span>JOMI'S AURA & MART · LAGOS, NIGERIA</span>
         <a href={href("/our-story/")}>OUR STORY ↗</a>
         <small>AN EXPRESSION OF EVERYDAY LUXURY.</small>
       </footer>

@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { PwaProvider } from "@/components/pwa-provider";
 import "./globals.css";
-export const metadata: Metadata = { title: "JAM — Jomi's Aura & Mart", description: "Discover your signature scent and everyday essentials." };
-export const viewport: Viewport = { themeColor: "#fbfaf8", width: "device-width", initialScale: 1 };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html>; }
+
+const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
+export const metadata: Metadata = {
+  title: "JAM — Jomi's Aura & Mart",
+  description: "Discover your signature scent and everyday essentials.",
+  manifest: `${basePath}/manifest.webmanifest`,
+  icons: { icon: `${basePath}/icon.svg`, apple: `${basePath}/apple-touch-icon.svg` },
+  appleWebApp: { capable: true, title: "JAM", statusBarStyle: "default" },
+};
+export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export default function RootLayout({children}:{children:React.ReactNode}) {
+  return <html lang="en"><body><PwaProvider>{children}</PwaProvider></body></html>;
+}

@@ -20,14 +20,14 @@ export function SiteHeader() {
   return (
     <>
       <div className="announcement">
-        <span>JOMI'S AURA & MART</span>
+        <span>JOMI&apos;S AURA & MART</span>
         <span>AN EXPRESSION OF EVERYDAY LUXURY</span>
         <span>MADE TO BE DISCOVERED</span>
       </div>
       <header className="site-header">
         <a className="wordmark" href={homeHref} aria-label="JAM home">
           <span className="wordmark-main">JAM<span className="wordmark-period">.</span></span>
-          <span className="wordmark-sub">JOMI'S AURA & MART</span>
+          <span className="wordmark-sub">JOMI&apos;S AURA & MART</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}

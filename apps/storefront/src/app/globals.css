@@ -1180,3 +1180,6 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .product-experience * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* The product page uses its own persistent purchase rail instead of the global dock. */
+body:has(.product-experience) .mobile-dock { display: none !important; }

@@ -47,7 +47,7 @@ export function ProductExperience() {
                 ) : (
                   <div className="product-image-pending"><span>JAM</span><small>PRODUCT PHOTOGRAPHY</small></div>
                 )}
-                <span className="product-image-count">{String(imageIndex + 1).padStart(2, "0")} / {String(Math.max(product.images.length, 1)).padStart(2, "0")}</span>
+                <div className="product-image-pagination" aria-label="Product image pagination">{product.images.map((image,index)=><button type="button" key={image.src} onClick={()=>setImageIndex(index)} className={index===imageIndex?"is-active":""} aria-label={`View image ${index+1}`} aria-current={index===imageIndex?"true":undefined}/>)}</div>
               </div>
               {product.images.length > 1 && (
                 <div className="product-thumbnails-reference" aria-label="Product images">
@@ -63,8 +63,7 @@ export function ProductExperience() {
 
             <div className="product-information">
               <div className="product-reference-tags"><span>{product.brand}</span><span>{product.category.replaceAll("-", " ")}</span></div>
-              <h1>{product.name}</h1>
-              <p className="product-reference-price">{formatNaira(selectedVariant.priceKobo)}</p>
+              <div className="product-title-price"><h1>{product.name}</h1><p className="product-reference-price">{formatNaira(selectedVariant.priceKobo)}</p></div>
               <div className="product-reference-rule" />
               <p className="product-reference-description">{product.description}</p>
 

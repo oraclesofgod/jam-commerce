@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
-import {Megaphone,Plus,Save} from "lucide-react";
+import {Megaphone,Save} from "lucide-react";
 import ControlRoomFrame from "@/components/control-room-frame";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Campaign={id:string;name:string;channel:string;subject:string|null;body_content:string;status:string;created_at:string};

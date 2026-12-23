@@ -8,12 +8,14 @@ import ScreenHeader from "@/components/screen-header";
 import {products,money} from "@/lib/products";
 
 const categories=["All","Perfumes","Body mists","Watches","Bags","Beauty","Gifting"];
-type SortMode="featured"|"price-low"|"price-high"|"name"|"name-desc";\nconst sortOptions:{value:SortMode;label:string;hint:string}[]=[{value:"featured",label:"Featured",hint:"Our considered edit"},{value:"price-low",label:"Price: low to high",hint:"Find a piece within reach"},{value:"price-high",label:"Price: high to low",hint:"Explore premium picks"},{value:"name",label:"Name: A–Z",hint:"Alphabetical order"},{value:"name-desc",label:"Name: Z–A",hint:"Reverse alphabetical order"}];
+type SortMode="featured"|"price-low"|"price-high"|"name"|"name-desc";
+const sortOptions:{value:SortMode;label:string;hint:string}[]=[{value:"featured",label:"Featured",hint:"Our considered edit"},{value:"price-low",label:"Price: low to high",hint:"Find a piece within reach"},{value:"price-high",label:"Price: high to low",hint:"Explore premium picks"},{value:"name",label:"Name: A–Z",hint:"Alphabetical order"},{value:"name-desc",label:"Name: Z–A",hint:"Reverse alphabetical order"}];
 
 export default function CatalogPage(){
  const [category,setCategory]=useState("All");
  const [query,setQuery]=useState("");
- const [sort,setSort]=useState<SortMode>("featured");\n const [sortOpen,setSortOpen]=useState(false);
+ const [sort,setSort]=useState<SortMode>("featured");
+ const [sortOpen,setSortOpen]=useState(false);
  const [saved,setSaved]=useState<string[]>([]);
  useEffect(()=>{
   const requested=new URLSearchParams(window.location.search).get("category");
@@ -24,7 +26,8 @@ export default function CatalogPage(){
   const filtered=products.filter(p=>(category==="All"||p.category===category)&&(`${p.name} ${p.type} ${p.category} ${p.tag}`.toLowerCase().includes(query.trim().toLowerCase())));
   if(sort==="price-low")return [...filtered].sort((a,b)=>a.price-b.price);
   if(sort==="price-high")return [...filtered].sort((a,b)=>b.price-a.price);
-  if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));\n  if(sort==="name-desc")return [...filtered].sort((a,b)=>b.name.localeCompare(a.name));
+  if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="name-desc")return [...filtered].sort((a,b)=>b.name.localeCompare(a.name));
   return filtered;
  },[category,query,sort]);
  function toggle(slug:string){

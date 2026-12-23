@@ -246,6 +246,6 @@ begin
 end;
 $$;
 revoke all on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean,text) from public, anon;
-grant execute on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean) to authenticated;
+grant execute on function public.admin_update_order_tracking(uuid,text,text,text,text,date,text,text,text,boolean,text) to authenticated;
 
 commit;

@@ -58,10 +58,15 @@ export default function HomePage() {
               })}
             </div>
           ) : (
-            <div className="jam-reference-arrivals-empty">
-              <div className="jam-reference-category-photo jam-reference-fragrance-photo" role="img" aria-label="Editorial fragrance still life"/>
-              <div className="jam-reference-category-photo jam-reference-beauty-photo" role="img" aria-label="Editorial beauty still life"/>
-              <a className="jam-reference-arrival-tile" href={href("/fragrance/")}><strong>Fragrance edit</strong><span>Discover the collection ↗</span></a><a className="jam-reference-arrival-tile jam-reference-arrival-tile-beauty" href={href("/beauty/")}><strong>Beauty essentials</strong><span>Explore the edit ↗</span></a>
+            <div className="jam-reference-product-rail jam-reference-editorial-products">
+              <a className="jam-reference-product" href={href("/fragrance/")}>
+                <div className="jam-reference-product-photo jam-reference-fragrance-photo"><span className="jam-reference-heart" aria-hidden="true">♡</span></div>
+                <div className="jam-reference-product-meta"><strong>Fragrance edit</strong><b>Explore ↗</b></div>
+              </a>
+              <a className="jam-reference-product" href={href("/beauty/")}>
+                <div className="jam-reference-product-photo jam-reference-beauty-photo"><span className="jam-reference-heart" aria-hidden="true">♡</span></div>
+                <div className="jam-reference-product-meta"><strong>Beauty essentials</strong><b>Explore ↗</b></div>
+              </a>
             </div>
           )}
         </section>

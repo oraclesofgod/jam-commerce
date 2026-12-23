@@ -1826,3 +1826,8 @@ body{background:#f6f6f4;color:#25282a;font-family:var(--font-interface);padding-
  .product-experience .product-gallery-main{height:clamp(390px,60svh,620px);min-height:390px;max-height:620px;border-radius:0 0 16px 16px}
  .product-experience .product-information{padding-top:16px}
 }
+
+.jam-reference-arrival-tile{min-height:88px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;border-radius:12px;background:linear-gradient(180deg,rgba(29,33,33,.02),rgba(29,33,33,.68)),url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85") center/cover;color:#fff}
+.jam-reference-arrival-tile strong{font-size:11px;font-weight:600}
+.jam-reference-arrival-tile span{font-size:8px;color:rgba(255,255,255,.8)}
+.jam-reference-arrival-tile-beauty{background-image:linear-gradient(180deg,rgba(29,33,33,.02),rgba(29,33,33,.68)),url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85")}

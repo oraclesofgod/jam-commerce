@@ -8,7 +8,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const destinations = [
   { href: "/", label: "Home", symbol: "⌂", match: ["/"] },
   { href: "/search/", label: "Catalog", symbol: "⌕", match: ["/search", "/fragrance", "/accessories", "/beauty", "/gifting"] },
-  { href: "/bag/", label: "Bag", symbol: "♡", match: ["/bag"] },
+  { href: "/bag/", label: "Bag", symbol: "▱", match: ["/bag"] },
   { href: "/our-story/", label: "About", symbol: "◯", match: ["/our-story"] },
 ];
 

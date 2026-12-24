@@ -1,10 +1,10 @@
 {
-  "id": "/jam-commerce/",
+  "id": "./",
   "name": "JOMI’S AURA & MART",
   "short_name": "JAM",
   "description": "Your everyday signature. Discover fragrances, accessories and considered essentials.",
-  "start_url": "/jam-commerce/",
-  "scope": "/jam-commerce/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -12,7 +12,7 @@
   "theme_color": "#17232C",
   "categories": ["shopping", "lifestyle"],
   "icons": [
-    { "src": "/jam-commerce/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/jam-commerce/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ]
 }

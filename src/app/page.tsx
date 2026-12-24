@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { ArrowUpRight, Heart, ShoppingBag, UserRound } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
-import ProductDiscoveryRail from "@/components/product-discovery-rail";
+import ProductDiscoveryRail, { saveFavorites } from "@/components/product-discovery-rail";
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
 import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
@@ -131,7 +131,7 @@ export default function HomePage() {
 
     setSaved(next);
     try {
-      localStorage.setItem("jam-favorites", JSON.stringify(next));
+      saveFavorites(next);
     } catch {
       // The current page remains usable if browser storage is unavailable.
     }
@@ -272,6 +272,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ProductDiscoveryRail mode="favorites"/>
       <ProductDiscoveryRail mode="recent"/>
 
       <section className="brand-note">

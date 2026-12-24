@@ -92,12 +92,19 @@ export default function ProfilePage() {
     try {
       const supabase = getSupabaseBrowserClient();
       const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = user.id + "/profile." + extension;
-      const { error: uploadError } = await supabase.storage.from("jam-customer-media").upload(path, file, { upsert: true, contentType: file.type, cacheControl: "3600" });
+      const path = user.id + "/profile-" + Date.now() + "." + extension;
+      const { error: uploadError } = await supabase.storage.from("jam-customer-media").upload(path, file, { contentType: file.type, cacheControl: "3600" });
       if (uploadError) throw uploadError;
       const { data } = supabase.storage.from("jam-customer-media").getPublicUrl(path);
       const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
       if (updateError) throw updateError;
+      if (avatarUrl) {
+        const marker = "/object/public/jam-customer-media/";
+        const previousPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split("?")[0]) : "";
+        if (previousPath && previousPath.startsWith(user.id + "/")) {
+          await supabase.storage.from("jam-customer-media").remove([previousPath]);
+        }
+      }
       setUser(updated.user);
       saveCustomerIdentity(updated.user);
     } catch (cause) {

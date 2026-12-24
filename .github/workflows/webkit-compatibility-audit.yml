@@ -28,43 +28,51 @@ jobs:
           cat > /tmp/jam-webkit-audit.cjs <<'EOF'
           const { webkit } = require("playwright");
           (async () => {
-            const url = "https://oraclesofgod.github.io/jam-commerce/";
+            const base = "https://oraclesofgod.github.io/jam-commerce";
+            const routes = ["/", "/catalog/", "/bag/", "/profile/", "/account/", "/checkout/", "/control-room/"];
             const browser = await webkit.launch({ headless: true });
-            const context = await browser.newContext({
-              viewport: { width: 390, height: 844 },
-              deviceScaleFactor: 3,
-              isMobile: true,
-              hasTouch: true,
-              userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-            });
-            const page = await context.newPage();
             const failures = [];
-            const consoleErrors = [];
-            page.on("requestfailed", request => failures.push({ url: request.url(), error: request.failure()?.errorText }));
-            page.on("pageerror", error => consoleErrors.push(error.message));
-            page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
-            const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
-            await page.waitForTimeout(7000);
-            const report = await page.evaluate(() => ({
-              title: document.title,
-              readyState: document.readyState,
-              htmlLang: document.documentElement.lang,
-              viewport: document.querySelector('meta[name="viewport"]')?.content ?? null,
-              bodyText: document.body.innerText.slice(0, 900),
-              appShell: !!document.querySelector(".app-shell"),
-              campaign: !!document.querySelector(".campaign"),
-              stylesheetCount: [...document.styleSheets].length,
-              serviceWorkerSupported: "serviceWorker" in navigator,
-              serviceWorkerController: !!navigator.serviceWorker?.controller,
-              displayMode: matchMedia("(display-mode: standalone)").matches ? "standalone" : "browser"
-            }));
-            console.log("HTTP_STATUS=" + (response?.status() ?? "NO_RESPONSE"));
-            console.log("PAGE_REPORT=" + JSON.stringify(report));
+            const errors = [];
+            const results = [];
+            for (const serviceWorkers of ["block", "allow"]) {
+              const context = await browser.newContext({
+                viewport: { width: 390, height: 844 },
+                deviceScaleFactor: 3,
+                isMobile: true,
+                hasTouch: true,
+                serviceWorkers,
+                userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+              });
+              for (const route of routes) {
+                const page = await context.newPage();
+                page.on("requestfailed", request => failures.push({ mode: serviceWorkers, route, url: request.url(), error: request.failure()?.errorText }));
+                page.on("pageerror", error => errors.push({ mode: serviceWorkers, route, error: error.message }));
+                page.on("console", message => { if (message.type() === "error") errors.push({ mode: serviceWorkers, route, error: message.text() }); });
+                try {
+                  const response = await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 60000 });
+                  await page.waitForTimeout(1800);
+                  const data = await page.evaluate(() => ({
+                    title: document.title,
+                    ready: document.readyState,
+                    appShell: !!document.querySelector(".app-shell"),
+                    bodyText: document.body.innerText.slice(0, 160)
+                  }));
+                  results.push({ mode: serviceWorkers, route, status: response?.status() ?? null, ...data });
+                  if (route === "/" && serviceWorkers === "allow") await page.screenshot({ path: "/tmp/jam-webkit-iphone.png", fullPage: true });
+                } catch (error) {
+                  results.push({ mode: serviceWorkers, route, failure: String(error) });
+                }
+                await page.close();
+              }
+              await context.close();
+            }
+            console.log("ROUTE_RESULTS=" + JSON.stringify(results));
             console.log("REQUEST_FAILURES=" + JSON.stringify(failures));
-            console.log("BROWSER_ERRORS=" + JSON.stringify(consoleErrors));
-            await page.screenshot({ path: "/tmp/jam-webkit-iphone.png", fullPage: true });
-            const ok = response?.status() === 200 && report.appShell && report.campaign && consoleErrors.length === 0;
+            console.log("BROWSER_ERRORS=" + JSON.stringify(errors));
             await browser.close();
+            const ok = results.length === routes.length * 2 &&
+              results.every(item => item.status === 200 && item.appShell) &&
+              failures.length === 0 && errors.length === 0;
             if (!ok) process.exit(1);
           })().catch(error => { console.error(error); process.exit(1); });
           EOF

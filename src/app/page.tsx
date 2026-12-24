@@ -19,6 +19,8 @@ type Campaign = {
   ctaUrl: string;
 };
 
+const STOREFRONT_CACHE_KEY = "jam-storefront-content-v1";
+
 const DEFAULT_CAMPAIGN: Campaign = {
   title: "Find your",
   emphasis: "signature.",
@@ -48,6 +50,22 @@ export default function HomePage() {
   const [campaign, setCampaign] = useState<Campaign>(DEFAULT_CAMPAIGN);
 
   useLayoutEffect(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(STOREFRONT_CACHE_KEY) || "null") as
+        | { announcement?: unknown; campaign?: Partial<Campaign> }
+        | null;
+      if (typeof cached?.announcement === "string") setAnnouncement(cached.announcement);
+      if (cached?.campaign && typeof cached.campaign.title === "string" && typeof cached.campaign.emphasis === "string" && typeof cached.campaign.copy === "string") {
+        setCampaign({
+          title: cached.campaign.title,
+          emphasis: cached.campaign.emphasis,
+          copy: cached.campaign.copy,
+          ctaLabel: typeof cached.campaign.ctaLabel === "string" ? cached.campaign.ctaLabel : DEFAULT_CAMPAIGN.ctaLabel,
+          ctaUrl: safeCampaignUrl(cached.campaign.ctaUrl),
+        });
+      }
+    } catch {}
+
     const identity = readCustomerIdentity();
     if (identity) {
       setCustomerName(identity.name.split(/\s+/)[0]);
@@ -84,6 +102,8 @@ export default function HomePage() {
         setCustomerName(firstName(sessionUser?.user_metadata?.full_name || sessionUser?.user_metadata?.name || sessionUser?.email));
         if (sessionUser?.user_metadata?.avatar_url) setAvatar(String(sessionUser.user_metadata.avatar_url));
 
+        if (settingsResult.error) return;
+
         const settings = settingsResult.data ?? [];
         const announcementSetting = settings.find((item) => item.setting_key === "announcement_bar")?.setting_value as
           | { text?: unknown }
@@ -94,17 +114,25 @@ export default function HomePage() {
           | null
           | undefined;
 
-        setAnnouncement(typeof announcementSetting?.text === "string" ? announcementSetting.text : "");
+        const nextAnnouncement = typeof announcementSetting?.text === "string" ? announcementSetting.text : "";
+        const nextCampaign: Campaign = campaignSetting
+          ? {
+              title: campaignSetting.title || DEFAULT_CAMPAIGN.title,
+              emphasis: campaignSetting.emphasis || DEFAULT_CAMPAIGN.emphasis,
+              copy: campaignSetting.copy || DEFAULT_CAMPAIGN.copy,
+              ctaLabel: campaignSetting.cta_label || DEFAULT_CAMPAIGN.ctaLabel,
+              ctaUrl: safeCampaignUrl(campaignSetting.cta_url),
+            }
+          : DEFAULT_CAMPAIGN;
 
-        if (campaignSetting) {
-          setCampaign({
-            title: campaignSetting.title || DEFAULT_CAMPAIGN.title,
-            emphasis: campaignSetting.emphasis || DEFAULT_CAMPAIGN.emphasis,
-            copy: campaignSetting.copy || DEFAULT_CAMPAIGN.copy,
-            ctaLabel: campaignSetting.cta_label || DEFAULT_CAMPAIGN.ctaLabel,
-            ctaUrl: safeCampaignUrl(campaignSetting.cta_url),
-          });
-        }
+        setAnnouncement(nextAnnouncement);
+        setCampaign(nextCampaign);
+        try {
+          localStorage.setItem(STOREFRONT_CACHE_KEY, JSON.stringify({
+            announcement: nextAnnouncement,
+            campaign: nextCampaign,
+          }));
+        } catch {}
       } catch {
         // A failed settings request uses the single local default, not a second page.
         if (active) {

@@ -37,15 +37,20 @@ export default function ProfilePage() {
       supabase.auth.getSession().then(async ({ data, error }) => {
         if (!alive) return;
         if (error) setAccountError(error.message);
-        const currentUser = data.session?.user ? await migrateLegacyProfileAvatar(data.session.user) : null;
+        const currentUser = data.session?.user ?? null;
         if (!alive) return;
         setUser(currentUser);
         saveCustomerIdentity(currentUser);
+        setLoading(false);
         if (currentUser) {
+          void migrateLegacyProfileAvatar(currentUser).then((updatedUser) => {
+            if (!alive) return;
+            setUser(updatedUser);
+            saveCustomerIdentity(updatedUser);
+          });
           const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", currentUser.id).maybeSingle();
           if (alive) setIsAdmin(!!membership);
         }
-        setLoading(false);
       }).catch((cause: unknown) => {
         if (!alive) return;
         setAccountError(cause instanceof Error ? cause.message : "Unable to load your account.");

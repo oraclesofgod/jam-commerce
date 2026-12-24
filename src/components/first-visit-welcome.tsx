@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check, Crown, ShoppingBag, UserRound } from "lucide-react";
 
-const KEY = "jam-visitor-onboarding-v1";
+const KEY = "jam-visitor-onboarding-v2";
 
 export default function FirstVisitWelcome() {
   const router = useRouter();

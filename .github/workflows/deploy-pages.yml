@@ -42,3 +42,45 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Diagnose published GitHub Pages endpoint
+        id: pages_smoke
+        continue-on-error: true
+        shell: bash
+        env:
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -u
+          base="${PUBLISHED_URL%/}/"
+          body="$(mktemp)"
+          headers="$(mktemp)"
+          echo "Published URL: $base"
+          homepage_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --dump-header "$headers" --output "$body" --write-out '%{http_code}' "$base" 2>&1)" || homepage_status="000"
+          echo "Homepage HTTP status: $homepage_status"
+          if [ "$homepage_status" != "200" ] || ! grep -qi '<html' "$body"; then
+            echo "::error::GitHub Pages homepage did not return HTTP 200 with HTML."
+            echo "Response headers:"
+            cat "$headers" || true
+            echo "Response body preview:"
+            head -c 1500 "$body" || true
+            echo
+            echo "RESULT=homepage_failed" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          css_path="$(grep -Eo '/jam-commerce/_next/static/css/[^"]+\.css' "$body" | head -n 1 || true)"
+          if [ -z "$css_path" ]; then
+            echo "::error::Homepage loaded, but no exported JAM stylesheet URL was found in its HTML."
+            echo "RESULT=css_reference_missing" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          asset_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --output /dev/null --write-out '%{http_code}' "${PUBLISHED_URL%/}$css_path" 2>&1)" || asset_status="000"
+          echo "Stylesheet URL: ${PUBLISHED_URL%/}$css_path"
+          echo "Stylesheet HTTP status: $asset_status"
+          if [ "$asset_status" != "200" ]; then
+            echo "::error::GitHub Pages returned the homepage but its referenced stylesheet failed."
+            echo "RESULT=asset_failed (HTTP $asset_status)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "GitHub Pages homepage and stylesheet both returned HTTP 200."
+          echo "RESULT=homepage_200_and_css_200" >> "$GITHUB_STEP_SUMMARY"

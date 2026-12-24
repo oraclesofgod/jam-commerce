@@ -1324,3 +1324,42 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 @media(max-width:599px){.bottom-nav{bottom:max(10px,env(safe-area-inset-bottom));left:12px;width:calc(100% - 24px);border-radius:24px;padding:7px 9px}}
 @media(min-width:600px) and (max-width:899px){.bottom-nav{bottom:16px;width:min(calc(100% - 24px),720px)}}
 @media(min-width:900px){.bottom-nav{width:560px;height:76px;border-radius:28px;padding:9px 22px}}
+
+
+/* Product merchandising polish — stronger image presence and consistent card rhythm */
+.arrivals .product-card,.catalog-product-grid .product-card{
+  border-radius:18px;
+  transition:transform .22s ease;
+}
+.arrivals .product-photo,.catalog-product-grid .product-photo{
+  border-radius:18px;
+  background:#E9E8E3;
+  box-shadow:0 5px 18px #25211B0D;
+}
+.arrivals .product-photo img,.catalog-product-grid .product-photo img{
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease;
+}
+.arrivals .product-tag,.catalog-product-grid .product-tag{
+  top:11px;left:11px;padding:7px 10px;border:1px solid #FFFFFFA8;
+  background:#FFFEFAF0;color:#38434A;font-size:9px;letter-spacing:.45px;
+}
+.arrivals .favorite,.catalog-product-grid .favorite{
+  width:36px;height:36px;right:10px;top:10px;
+  border:1px solid #FFFFFFA8;background:#FFFEFAF2;color:#34434A;
+  box-shadow:0 3px 12px #17232C12;transition:transform .18s ease,color .18s ease;
+}
+.arrivals .favorite:active,.catalog-product-grid .favorite:active{transform:scale(.91)}
+.arrivals .favorite.saved,.catalog-product-grid .favorite.saved{color:#B66E82}
+.arrivals .product-meta,.catalog-product-grid .product-meta{padding:11px 2px 2px;gap:8px}
+.arrivals .product-name,.catalog-product-grid .product-name{display:inline-block;color:#202B31;font-size:13px;font-weight:700;letter-spacing:-.15px}
+.arrivals .product-meta p,.catalog-product-grid .product-meta p{color:#899196;font-size:11px;margin-top:5px}
+.arrivals .product-meta strong,.catalog-product-grid .product-meta strong{color:#263943;font-size:12px;font-weight:700}
+@media(hover:hover){
+ .arrivals .product-card:hover,.catalog-product-grid .product-card:hover{transform:translateY(-3px)}
+ .arrivals .product-card:hover .product-photo img,.catalog-product-grid .product-card:hover .product-photo img{transform:scale(1.045);filter:saturate(1.06)}
+}
+@media(max-width:599px){
+ .arrivals .product-grid{gap:19px 12px}
+ .arrivals .product-photo{aspect-ratio:.78}
+ .arrivals .product-meta strong,.catalog-product-grid .product-meta strong{font-size:11px}
+}

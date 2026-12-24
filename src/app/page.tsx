@@ -70,8 +70,10 @@ export default function HomePage() {
     if (identity) {
       setCustomerName(identity.name.split(/\s+/)[0]);
       setAvatar(identity.avatar || localStorage.getItem("jam-profile-avatar") || "");
-      setIdentityReady(true);
     }
+    // Resolve the cached identity before the first hydrated paint. If no
+    // identity is cached, keep the greeting area quiet until auth resolves.
+    setIdentityReady(Boolean(identity));
     try {
       const storedFavorites = JSON.parse(localStorage.getItem("jam-favorites") || "[]");
       setSaved(Array.isArray(storedFavorites) ? storedFavorites : []);
@@ -184,9 +186,13 @@ export default function HomePage() {
           </div>
 
           <div className="profile-identity" aria-live="polite">
-            <p className="eyebrow">{identityReady && customerName ? "WELCOME BACK" : "WELCOME TO JAM"}</p>
-            <p className="profile-name">{identityReady && customerName ? `Hello, ${customerName}` : "Welcome to JAM"}</p>
-            <p className="profile-location">What would you love to find today?</p>
+            {identityReady && customerName ? (
+              <>
+                <p className="eyebrow">WELCOME BACK</p>
+                <p className="profile-name">{`Hello, ${customerName}`}</p>
+                <p className="profile-location">What would you love to find today?</p>
+              </>
+            ) : null}
           </div>
         </div>
 

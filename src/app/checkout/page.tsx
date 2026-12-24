@@ -93,7 +93,7 @@ export default function CheckoutPage() {
   const subtotal = items.reduce((sum, item) => sum + item.product!.price * item.line.qty, 0);
   const deliveryFee = deliveryPolicy.threshold > 0 && subtotal >= deliveryPolicy.threshold ? 0 : deliveryPolicy.fee;
   const total = subtotal + deliveryFee;
-  const ready = !!(name.trim() && /^\\+?[0-9\\s()-]{8,18}$/.test(phone) && address.trim() && city.trim() && state.trim() && items.length);
+  const ready = !!(name.trim() && phone.replace(/[^0-9+]/g, "").length >= 8 && phone.replace(/[^0-9+]/g, "").length <= 18 && address.trim() && city.trim() && state.trim() && items.length);
 
   if (catalogueLoading && !catalogue.length) return (
     <main className="app-shell inner-screen checkout-screen">
@@ -143,7 +143,7 @@ export default function CheckoutPage() {
         )}
         <form className="delivery-form" onSubmit={event => { event.preventDefault(); if (ready) setReview(true); }}>
           <label>Full name<input value={name} onChange={event => setName(event.target.value)} autoComplete="name" placeholder="Name for delivery" required /></label>
-          <label>Phone number<input value={phone} onChange={event => setPhone(event.target.value)} autoComplete="tel" inputMode="tel" placeholder="+234 800 000 0000" required pattern="\\+?[0-9\\s()-]{8,18}" /></label>
+          <label>Phone number<input value={phone} onChange={event => setPhone(event.target.value)} autoComplete="tel" inputMode="tel" placeholder="+234 800 000 0000" required /></label>
           <label>Street address<textarea value={address} onChange={event => { setAddress(event.target.value); setSelectedAddressId(""); }} autoComplete="street-address" placeholder="House number, street and area" rows={3} required /></label>
           <div className="checkout-two-col">
             <label>City<input value={city} onChange={event => { setCity(event.target.value); setSelectedAddressId(""); }} autoComplete="address-level2" placeholder="e.g. Lagos" required /></label>

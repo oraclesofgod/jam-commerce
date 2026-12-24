@@ -9,6 +9,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
+import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -52,7 +53,7 @@ export default function ProfilePage() {
         setLoading(false);
       });
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) { setIsAdmin(false); try { localStorage.removeItem("jam-profile-avatar"); } catch {} } }
+        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) setIsAdmin(false); }
       });
       return () => {
         alive = false;

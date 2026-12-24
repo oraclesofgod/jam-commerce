@@ -3,13 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Clock3, Sparkles } from "lucide-react";
+import { ArrowUpRight, Clock3, Sparkles, Heart } from "lucide-react";
 import { money } from "@/lib/products";
 import { useCatalogProducts, type StoreProduct } from "@/lib/catalog";
 
 const RECENT_KEY = "jam-recently-viewed-v1";
+const FAVORITES_KEY = "jam-favorites";
+const FAVORITES_EVENT = "jam:favorites-updated";
 
-type Props = { mode: "recent" | "related"; currentSlug?: string };
+type Props = { mode: "recent" | "related" | "favorites"; currentSlug?: string };
+
+export function saveFavorites(slugs: string[]) {
+  if (typeof window === "undefined") return;
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(slugs)); } catch {}
+  window.dispatchEvent(new Event(FAVORITES_EVENT));
+}
 
 export function recordRecentlyViewed(slug: string) {
   if (!slug || typeof window === "undefined") return;
@@ -25,15 +33,27 @@ export function recordRecentlyViewed(slug: string) {
 export default function ProductDiscoveryRail({ mode, currentSlug = "" }: Props) {
   const { products } = useCatalogProducts();
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
+  const [favoriteSlugs, setFavoriteSlugs] = useState<string[]>([]);
 
   useEffect(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-      setRecentSlugs(Array.isArray(stored) ? stored.filter((item): item is string => typeof item === "string") : []);
-    } catch { setRecentSlugs([]); }
+    const sync = () => {
+      try {
+        const recent = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+        const favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+        setRecentSlugs(Array.isArray(recent) ? recent.filter((item): item is string => typeof item === "string") : []);
+        setFavoriteSlugs(Array.isArray(favorites) ? favorites.filter((item): item is string => typeof item === "string") : []);
+      } catch { setRecentSlugs([]); setFavoriteSlugs([]); }
+    };
+    sync();
+    window.addEventListener(FAVORITES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(FAVORITES_EVENT, sync); window.removeEventListener("storage", sync); };
   }, []);
 
   const items = useMemo(() => {
+    if (mode === "favorites") {
+      return favoriteSlugs.map(slug => products.find(product => product.slug === slug)).filter((product): product is StoreProduct => !!product).slice(0, 4);
+    }
     if (mode === "recent") {
       return recentSlugs
         .filter(slug => slug !== currentSlug)
@@ -58,13 +78,13 @@ export default function ProductDiscoveryRail({ mode, currentSlug = "" }: Props) 
       .sort((a, b) => b.score - a.score)
       .slice(0, 4)
       .map(item => item.product);
-  }, [mode, recentSlugs, products, currentSlug]);
+  }, [mode, recentSlugs, favoriteSlugs, products, currentSlug]);
 
   if (!items.length) return null;
 
-  const heading = mode === "recent" ? "Pick up where you left off" : "You may also like";
-  const eyebrow = mode === "recent" ? "YOUR RECENT DISCOVERIES" : "CONTINUE EXPLORING";
-  const Icon = mode === "recent" ? Clock3 : Sparkles;
+  const heading = mode === "recent" ? "Pick up where you left off" : mode === "favorites" ? "Your saved pieces" : "You may also like";
+  const eyebrow = mode === "recent" ? "YOUR RECENT DISCOVERIES" : mode === "favorites" ? "KEPT CLOSE, FOR LATER" : "CONTINUE EXPLORING";
+  const Icon = mode === "recent" ? Clock3 : mode === "favorites" ? Heart : Sparkles;
 
   return (
     <section className={`product-discovery-rail ${mode === "recent" ? "recent-discovery" : "related-discovery"}`}>

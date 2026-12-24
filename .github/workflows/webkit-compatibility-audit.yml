@@ -1,0 +1,71 @@
+name: JAM WebKit compatibility audit
+
+on:
+  push:
+    branches: [diagnostics/safari-pages-connectivity]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install WebKit browser test runner
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps webkit
+      - name: Audit published JAM site using WebKit at iPhone viewport
+        shell: bash
+        run: |
+          cat > /tmp/jam-webkit-audit.cjs <<'EOF'
+          const { chromium, webkit } = require("playwright");
+          (async () => {
+            const url = "https://oraclesofgod.github.io/jam-commerce/";
+            const browser = await webkit.launch({ headless: true });
+            const context = await browser.newContext({
+              viewport: { width: 390, height: 844 },
+              deviceScaleFactor: 3,
+              isMobile: true,
+              hasTouch: true,
+              userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+            });
+            const page = await context.newPage();
+            const failures = [];
+            const consoleErrors = [];
+            page.on("requestfailed", request => failures.push({ url: request.url(), error: request.failure()?.errorText }));
+            page.on("pageerror", error => consoleErrors.push(error.message));
+            page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+            const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+            await page.waitForTimeout(7000);
+            const report = await page.evaluate(() => ({
+              title: document.title,
+              readyState: document.readyState,
+              htmlLang: document.documentElement.lang,
+              viewport: document.querySelector('meta[name="viewport"]')?.content ?? null,
+              bodyText: document.body.innerText.slice(0, 900),
+              appShell: !!document.querySelector(".app-shell"),
+              campaign: !!document.querySelector(".campaign"),
+              stylesheetCount: [...document.styleSheets].length,
+              serviceWorkerSupported: "serviceWorker" in navigator,
+              serviceWorkerController: !!navigator.serviceWorker?.controller,
+              displayMode: matchMedia("(display-mode: standalone)").matches ? "standalone" : "browser"
+            }));
+            console.log("HTTP_STATUS=" + (response?.status() ?? "NO_RESPONSE"));
+            console.log("PAGE_REPORT=" + JSON.stringify(report));
+            console.log("REQUEST_FAILURES=" + JSON.stringify(failures));
+            console.log("BROWSER_ERRORS=" + JSON.stringify(consoleErrors));
+            await page.screenshot({ path: "/tmp/jam-webkit-iphone.png", fullPage: true });
+            const ok = response?.status() === 200 && report.appShell && report.campaign && consoleErrors.length === 0;
+            await browser.close();
+            if (!ok) process.exit(1);
+          })().catch(error => { console.error(error); process.exit(1); });
+          EOF
+          node /tmp/jam-webkit-audit.cjs

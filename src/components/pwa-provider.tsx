@@ -42,7 +42,7 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     window.addEventListener("appinstalled", onInstalled);
 
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      const basePath = "/jam-commerce";
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
       navigator.serviceWorker.register(`${basePath}/sw.js`, { scope: `${basePath}/` }).catch((error) => {
         console.error("JAM offline support could not be registered:", error);
       });

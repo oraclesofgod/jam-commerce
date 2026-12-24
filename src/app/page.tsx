@@ -9,7 +9,7 @@ import AppNavigation from "@/components/app-navigation";
 import ProductDiscoveryRail, { saveFavorites } from "@/components/product-discovery-rail";
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
-import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
+import { saveCustomerIdentity } from "@/lib/customer-identity";
 
 type Campaign = {
   title: string;
@@ -45,6 +45,7 @@ export default function HomePage() {
   const [saved, setSaved] = useState<string[]>([]);
   const [avatar, setAvatar] = useState("");
   const [customerName, setCustomerName] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
   const [identityReady, setIdentityReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [campaign, setCampaign] = useState<Campaign>(DEFAULT_CAMPAIGN);
@@ -66,18 +67,10 @@ export default function HomePage() {
       }
     } catch {}
 
-    const identity = readCustomerIdentity();
-    if (identity) {
-      setCustomerName(identity.name.split(/\s+/)[0]);
-      setAvatar(identity.avatar || localStorage.getItem("jam-profile-avatar") || "");
-    }
-    // Resolve the cached identity before the first hydrated paint. If no
-    // identity is cached, keep the greeting area quiet until auth resolves.
-    setIdentityReady(Boolean(identity));
+    setIdentityReady(false);
     try {
       const storedFavorites = JSON.parse(localStorage.getItem("jam-favorites") || "[]");
       setSaved(Array.isArray(storedFavorites) ? storedFavorites : []);
-      if (!identity) setAvatar(localStorage.getItem("jam-profile-avatar") || "");
     } catch { setSaved([]); }
   }, []);
 
@@ -101,8 +94,9 @@ export default function HomePage() {
 
         const sessionUser = sessionResult.data.session?.user ?? null;
         saveCustomerIdentity(sessionUser);
-        setCustomerName(firstName(sessionUser?.user_metadata?.full_name || sessionUser?.user_metadata?.name || sessionUser?.email));
-        if (sessionUser?.user_metadata?.avatar_url) setAvatar(String(sessionUser.user_metadata.avatar_url));
+        setSignedIn(Boolean(sessionUser));
+        setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
+        setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
 
         if (settingsResult.error) return;
 
@@ -168,7 +162,7 @@ export default function HomePage() {
     <main className="app-shell">
       <header className="profile-header">
         <div className="profile-left">
-          <div className="avatar">
+          {signedIn ? <Link href="/profile/" className="avatar profile-avatar-link" aria-label="Your account">
             {avatar ? (
               <Image
                 src={avatar}
@@ -180,7 +174,7 @@ export default function HomePage() {
             ) : (
               <UserRound size={20} />
             )}
-          </div>
+          </Link> : <Link href="/account/" className="header-signin"><UserRound size={17}/> <span>Sign in</span></Link>}
 
           <div className="profile-identity" aria-live="polite">
             {identityReady && customerName ? (

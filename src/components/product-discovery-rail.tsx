@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Clock3, Sparkles, Heart } from "lucide-react";
 import { money } from "@/lib/products";
 import { useCatalogProducts, type StoreProduct } from "@/lib/catalog";
@@ -35,7 +35,7 @@ export default function ProductDiscoveryRail({ mode, currentSlug = "" }: Props) 
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
   const [favoriteSlugs, setFavoriteSlugs] = useState<string[]>([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sync = () => {
       try {
         const recent = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");

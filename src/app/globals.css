@@ -1262,30 +1262,14 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 @media(prefers-reduced-motion:reduce){.jam-welcome-overlay,.jam-welcome-panel{animation:none}.jam-welcome-option,.app-shell:has(>.campaign) .product-photo img,.account-screen .account-submit{transition:none}}
 
 
-/* JAM design correction — restore the campaign hero as the primary visual anchor */
-.campaign{
-  background:#20201F;
-  color:#fff;
-  border-radius:22px;
-  box-shadow:0 14px 34px #17130F1F;
-}
-.campaign-copy{position:relative;z-index:3}
-.campaign-kicker{color:#E9D7C4}
-.campaign h1{color:#FFFCF7}
-.campaign h1 em{color:#D9B99A}
-.campaign p{color:#E8DED4}
-.campaign-art{width:56%;opacity:1;mask-image:linear-gradient(90deg,transparent 0%,#000 17%)}
-.campaign-glow{background:linear-gradient(90deg,#20201F 0%,#20201F 26%,#20201F80 49%,transparent 78%)}
-.campaign-image{filter:none!important;mix-blend-mode:normal;opacity:1}
-.campaign-cta{background:#F5EDE4;color:#28231F;box-shadow:0 6px 20px #0003}
-@media(max-width:599px){
- .campaign{height:218px;padding:23px 20px}
- .campaign h1{font-size:30px;line-height:1.04}
- .campaign p{max-width:58%;font-size:11px;line-height:1.5}
- .campaign-art{width:58%}
- .campaign-cta{height:39px;padding:0 13px;font-size:10px}
-}
-@media(min-width:600px){.campaign{padding:34px}.campaign-art{width:53%}}
+/* Campaign hero restored to the original JAM ink-and-sky treatment */
+.campaign{background:#202D35;color:white;border-radius:21px}
+.campaign h1 em{color:#A9D8ED}
+.campaign-kicker{color:#C7DCE4}
+.campaign-glow{background:linear-gradient(90deg,#202D35 0%,#202D35B8 36%,transparent 100%)}
+.campaign-image{mix-blend-mode:normal;filter:saturate(.82) contrast(1.04)}
+.campaign-cta{background:#F8F7F4;color:#17232C}
+.campaign-art{z-index:1}
 
 /* Intentional signed-out header state; no empty identity slot or orphaned avatar */
 .header-signin{

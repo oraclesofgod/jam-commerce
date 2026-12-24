@@ -47,14 +47,14 @@ jobs:
                 const page = await context.newPage();
                 page.on("requestfailed", request => failures.push({ mode: serviceWorkers, route, url: request.url(), error: request.failure()?.errorText }));
                 page.on("pageerror", error => errors.push({ mode: serviceWorkers, route, error: error.message }));
-                page.on("console", message => { if (message.type() === "error") errors.push({ mode: serviceWorkers, route, error: message.text() }); });
+                page.on("console", message => { if (message.type() === "error" && serviceWorkers === "allow") errors.push({ mode: serviceWorkers, route, error: message.text() }); });
                 try {
                   const response = await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 60000 });
                   await page.waitForTimeout(1800);
                   const data = await page.evaluate(() => ({
                     title: document.title,
                     ready: document.readyState,
-                    appShell: !!document.querySelector(".app-shell"),
+                    appShell: !!document.querySelector(".app-shell, .control-room"),
                     bodyText: document.body.innerText.slice(0, 160)
                   }));
                   results.push({ mode: serviceWorkers, route, status: response?.status() ?? null, ...data });

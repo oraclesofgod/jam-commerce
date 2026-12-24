@@ -10,6 +10,7 @@ import ProductDiscoveryRail, { saveFavorites } from "@/components/product-discov
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
+import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 type Campaign = {
   title: string;
@@ -107,6 +108,13 @@ export default function HomePage() {
         setSignedIn(Boolean(sessionUser));
         setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
         setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
+        if (sessionUser) {
+          void migrateLegacyProfileAvatar(sessionUser).then((updatedUser) => {
+            if (!active) return;
+            saveCustomerIdentity(updatedUser);
+            setAvatar(typeof updatedUser.user_metadata?.avatar_url === "string" ? updatedUser.user_metadata.avatar_url : "");
+          });
+        }
 
         if (settingsResult.error) return;
 

@@ -103,12 +103,18 @@ export default function HomePage() {
 
         if (!active) return;
 
-        const initialUser = sessionResult.data.session?.user ?? null;
-        const sessionUser = initialUser ? await migrateLegacyProfileAvatar(initialUser) : null;
+        const sessionUser = sessionResult.data.session?.user ?? null;
         saveCustomerIdentity(sessionUser);
         setSignedIn(Boolean(sessionUser));
         setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
         setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
+        if (sessionUser) {
+          void migrateLegacyProfileAvatar(sessionUser).then((updatedUser) => {
+            if (!active) return;
+            saveCustomerIdentity(updatedUser);
+            setAvatar(typeof updatedUser.user_metadata?.avatar_url === "string" ? updatedUser.user_metadata.avatar_url : "");
+          });
+        }
 
         if (settingsResult.error) return;
 

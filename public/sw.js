@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
-const CACHE_NAME = `jam-shell-v4${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `jam-shell-v5${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,

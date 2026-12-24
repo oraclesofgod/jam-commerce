@@ -1173,3 +1173,90 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 /* Clearly distinguish illustrative catalogue concepts from real inventory. */
 .product-tag{background:#e8f0f2;color:#385967}
 .detail-tags .detail-demo-tag{background:#fff1df;color:#8a5a24;letter-spacing:.45px}
+
+/* ── JAM premium experience refresh · welcome, account, home & discovery ── */
+.jam-welcome-overlay{position:fixed;z-index:120;inset:0;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:rgba(16,27,32,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:jamWelcomeFade .28s ease both}
+.jam-welcome-panel{position:relative;isolation:isolate;overflow:hidden;width:min(100%,510px);max-height:min(92dvh,780px);overflow-y:auto;padding:clamp(22px,5vw,38px);border:1px solid #ffffffb8;border-radius:30px;background:linear-gradient(145deg,#fffefa 0%,#f8f8f3 58%,#edf3f2 100%);color:#17232c;box-shadow:0 34px 100px #07111655;animation:jamWelcomeRise .42s cubic-bezier(.2,.75,.25,1) both}
+.jam-welcome-panel:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-145px;top:105px;border-radius:50%;background:radial-gradient(circle,#d9e9e8aa 0%,#d9e9e800 70%)}
+.jam-welcome-topline{display:flex;align-items:center;gap:10px;padding-bottom:24px;border-bottom:1px solid #e8ece7}
+.jam-welcome-monogram{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#17232c;color:#fffefa;font:500 22px/1 'Playfair Display',serif}
+.jam-welcome-wordmark{color:#34464d;font-size:9px;font-weight:800;letter-spacing:1.15px}
+.jam-welcome-wordmark i{padding:0 4px;color:#8eb4bd;font-style:normal}
+.jam-welcome-edition{margin-left:auto;color:#8c9a9b;font-size:8px;font-weight:700;letter-spacing:1.25px}
+.jam-welcome-editorial{padding:30px 0 23px}
+.jam-welcome-editorial .eyebrow{margin:0 0 13px;color:#6f939a;font-size:9px;letter-spacing:1.8px;font-weight:800}
+.jam-welcome-editorial h2{margin:0;color:#17232c;font:500 clamp(31px,7vw,43px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-1.25px}
+.jam-welcome-editorial h2 em{color:#658c96;font-weight:400}
+.jam-welcome-copy{max-width:360px;margin:14px 0 0;color:#78868a;font-size:12px;line-height:1.7}
+.jam-welcome-choices{display:grid;gap:10px}
+.jam-welcome-option{width:100%;display:flex;align-items:center;gap:13px;min-width:0;padding:15px 14px;border:1px solid #e1e8e4;border-radius:17px;background:#fffefa;color:#17232c;text-align:left;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.jam-welcome-option:hover{transform:translateY(-2px);border-color:#a9c6c8;box-shadow:0 9px 24px #17232c0c}
+.jam-welcome-option-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:#edf3f1;color:#557f89}
+.jam-welcome-option-copy{display:grid;gap:4px;flex:1;min-width:0}
+.jam-welcome-option-copy small{color:#8ba0a2;font-size:8px;font-weight:800;letter-spacing:1.15px}
+.jam-welcome-option-copy strong{color:#263940;font-size:13px;font-weight:750;line-height:1.35}
+.jam-welcome-option-copy>span{color:#849094;font-size:10px;line-height:1.5}
+.jam-welcome-arrow{flex:0 0 auto;color:#78969a}
+.jam-welcome-primary{border-color:#17232c;background:#17232c;color:#fffefa}
+.jam-welcome-primary .jam-welcome-option-icon{background:#ffffff18;color:#c3e0e2}
+.jam-welcome-primary .jam-welcome-option-copy small{color:#a7c8cb}
+.jam-welcome-primary .jam-welcome-option-copy strong{color:#fffefa}
+.jam-welcome-primary .jam-welcome-option-copy>span{color:#c0cbca}
+.jam-welcome-primary .jam-welcome-arrow{color:#d8eeee}
+.jam-welcome-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:17px;border-top:1px solid #e8ece7;color:#879295;font-size:10px}
+.jam-welcome-bottom>span:first-child{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.jam-welcome-bottom button{display:inline-flex;align-items:center;gap:3px;padding:0;border:0;background:transparent;color:#426e78;font:inherit;font-weight:800}
+.jam-welcome-note{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#829395;font-size:9px}
+.jam-welcome-note svg{color:#6e9d8b}
+@keyframes jamWelcomeFade{from{opacity:0}to{opacity:1}}
+@keyframes jamWelcomeRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.account-screen{position:relative;isolation:isolate;min-height:100dvh;padding-bottom:125px;background:radial-gradient(ellipse at 90% 22%,#e5eff0 0%,#e5eff000 36%),linear-gradient(180deg,#fbfaf6 0%,#f4f5f0 100%)}
+.account-screen:after{content:"J";position:absolute;z-index:-1;right:-12px;top:105px;color:#17232c06;font:500 clamp(210px,55vw,360px)/.8 'Playfair Display',serif;pointer-events:none}
+.account-screen .screen-header{padding-top:26px;margin-bottom:24px}
+.account-screen .screen-header h1{font-size:clamp(20px,5vw,25px);letter-spacing:-.5px}
+.account-screen .account-intro{position:relative;max-width:430px;margin:0 auto 25px;padding:26px 23px 22px;border:1px solid #e6eae5;border-radius:23px;background:#fffefa;box-shadow:0 12px 34px #17232c08}
+.account-screen .account-intro .eyebrow{color:#6e929a;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.account-screen .account-intro h2{margin:10px 0 8px;color:#17232c;font:500 clamp(31px,7vw,39px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.8px}
+.account-screen .account-intro>p:last-child{max-width:330px;color:#7d898d;font-size:12px;line-height:1.7}
+.account-screen .account-form{max-width:430px;margin:0 auto;padding:23px;border:1px solid #e6eae5;border-radius:23px;background:#fffefa;box-shadow:0 14px 38px #17232c09}
+.account-screen .account-field{gap:8px;margin-bottom:17px;color:#53656b;font-size:10px;font-weight:750;letter-spacing:.25px}
+.account-screen .account-input{min-height:52px;gap:10px;padding:0 14px;border:1px solid #e2e8e4;border-radius:13px;background:#fbfcf9;color:#799197;transition:border-color .2s,box-shadow .2s}
+.account-screen .account-input:focus-within{border-color:#8bb5bf;box-shadow:0 0 0 3px #9fcbd01c}
+.account-screen .account-input input{min-width:0;color:#20343c;font-size:13px}
+.account-screen .account-input input::placeholder{color:#a8b1b0}
+.account-screen .password-toggle{color:#789095}
+.account-screen .account-submit{min-height:53px;margin-top:6px;border-radius:14px;background:#17232c;box-shadow:0 9px 20px #17232c20;font-size:12px;letter-spacing:.15px;transition:transform .2s,box-shadow .2s}
+.account-screen .account-submit:hover{transform:translateY(-1px);box-shadow:0 13px 26px #17232c28}
+.account-screen .account-links{max-width:430px;margin:18px auto 0;color:#829093;font-size:11px}
+.account-screen .account-links button{color:#477b88;font-weight:750}
+.account-screen .account-privacy{max-width:430px;margin:24px auto 0;color:#98a2a1;font-size:9px;letter-spacing:.15px}
+.account-screen .avatar-upload{width:76px;height:76px;margin:0 auto 17px;border:4px solid #fff;border-radius:50%;box-shadow:0 5px 20px #17232c18}
+
+.app-shell:has(>.campaign) .profile-header{padding-top:22px}
+.app-shell:has(>.campaign) .campaign{position:relative;isolation:isolate;min-height:310px;overflow:hidden;padding:27px 22px;border:1px solid #e7e9e3;border-radius:26px;background:linear-gradient(118deg,#f4f5ef 0%,#e9f0ee 100%);box-shadow:0 13px 34px #17232c08}
+.app-shell:has(>.campaign) .campaign-copy{position:relative;z-index:2;max-width:60%;padding:5px 0}
+.app-shell:has(>.campaign) .campaign-kicker{color:#668b91;font-size:8px;font-weight:800;letter-spacing:1.65px}
+.app-shell:has(>.campaign) .campaign h1{margin:15px 0 10px;color:#17232c;font-size:clamp(32px,8vw,46px);line-height:1.03;letter-spacing:-1.2px}
+.app-shell:has(>.campaign) .campaign h1 em{color:#688f98}
+.app-shell:has(>.campaign) .campaign-copy>p{max-width:245px;color:#6f7f83;font-size:11px;line-height:1.65}
+.app-shell:has(>.campaign) .campaign-cta{min-height:43px;display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:0 15px;border-radius:13px;background:#17232c;color:#fffefa;font-size:10px;font-weight:750;box-shadow:0 7px 18px #17232c20}
+.app-shell:has(>.campaign) .campaign-art{position:absolute;z-index:1;right:0;top:0;width:48%;height:100%;overflow:hidden;border-radius:0 25px 25px 0}
+.app-shell:has(>.campaign) .campaign-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#edf2ef 0%,#edf2ef00 48%),linear-gradient(0deg,#17232c24,#17232c00 45%)}
+.app-shell:has(>.campaign) .campaign-image{object-fit:cover;object-position:48% center;mix-blend-mode:multiply}
+.app-shell:has(>.campaign) .campaign-glow{position:absolute;inset:10% 4%;border-radius:50%;background:#d7e8e5;filter:blur(22px)}
+.app-shell:has(>.campaign) .collection-ribbon{min-height:64px;margin:17px 0 30px;border:1px solid #e6eae5;border-radius:17px;background:#fffefa;box-shadow:0 7px 22px #17232c06}
+.app-shell:has(>.campaign) .collection-ribbon>span{color:#7b9295;font-size:8px;letter-spacing:1.25px}
+.app-shell:has(>.campaign) .section-heading{align-items:flex-end;margin-bottom:16px}
+.app-shell:has(>.campaign) .section-heading h2{font-size:clamp(22px,5vw,27px);letter-spacing:-.6px}
+.app-shell:has(>.campaign) .product-card{position:relative}
+.app-shell:has(>.campaign) .product-photo{overflow:hidden;border:1px solid #edf0ec;border-radius:17px;background:#f0f1ec}
+.app-shell:has(>.campaign) .product-photo img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.app-shell:has(>.campaign) .product-card .favorite{top:10px;right:10px;width:34px;height:34px;border:1px solid #ffffffb8;background:#fffefaed;box-shadow:0 3px 12px #17232c12}
+.app-shell:has(>.campaign) .product-meta{align-items:flex-start;padding-top:10px}
+.app-shell:has(>.campaign) .product-name{font-size:12px;line-height:1.4}
+.app-shell:has(>.campaign) .product-meta>strong{font-size:11px;white-space:nowrap}
+.app-shell:has(>.campaign) .brand-note{margin-top:30px;padding:26px 22px;border:1px solid #e6eae5;border-radius:22px;background:linear-gradient(135deg,#f4f6f1,#eaf1ef)}
+@media(hover:hover){.app-shell:has(>.campaign) .product-card:hover .product-photo img{transform:scale(1.035)}}
+@media(max-width:390px){.jam-welcome-panel{padding:21px 18px;border-radius:25px}.jam-welcome-edition{font-size:7px;letter-spacing:.8px}.jam-welcome-editorial{padding:25px 0 19px}.jam-welcome-option{gap:10px;padding:13px 11px}.jam-welcome-option-icon{width:38px;height:38px;flex-basis:38px}.jam-welcome-option-copy strong{font-size:12px}.jam-welcome-option-copy>span{font-size:9px}.jam-welcome-note{display:none}.account-screen .account-form,.account-screen .account-intro{margin-left:0;margin-right:0;padding:19px}.app-shell:has(>.campaign) .campaign{min-height:286px;padding:22px 17px}.app-shell:has(>.campaign) .campaign-copy{max-width:65%}.app-shell:has(>.campaign) .campaign-art{width:45%}.app-shell:has(>.campaign) .campaign h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.jam-welcome-overlay,.jam-welcome-panel{animation:none}.jam-welcome-option,.app-shell:has(>.campaign) .product-photo img,.account-screen .account-submit{transition:none}}

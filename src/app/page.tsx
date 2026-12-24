@@ -49,7 +49,7 @@ export default function HomePage() {
   useLayoutEffect(() => {
     const identity = readCustomerIdentity();
     if (identity) {
-      setCustomerName(identity.name.split(/\\s+/)[0]);
+      setCustomerName(identity.name.split(/\s+/)[0]);
       setAvatar(identity.avatar || localStorage.getItem("jam-profile-avatar") || "");
       setIdentityReady(true);
     }

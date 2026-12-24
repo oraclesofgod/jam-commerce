@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Probe exact JAM URL from Lagos using Globalping
+      - name: Probe exact JAM URL from Globacom Glo network using Globalping
         shell: bash
         run: |
           set -euo pipefail
-          payload='{"type":"http","target":"oraclesofgod.github.io","locations":[{"city":"Lagos","country":"NG","tags":["eyeball-network"],"limit":1}],"measurementOptions":{"request":{"method":"GET","path":"/jam-commerce/"}}}'
-          echo "Submitting an HTTP probe for https://oraclesofgod.github.io/jam-commerce/ from Lagos, Nigeria."
+          payload='{"type":"http","target":"oraclesofgod.github.io","locations":[{"magic":"AS37148","limit":3}],"measurementOptions":{"request":{"method":"GET","path":"/jam-commerce/"}}}'
+          echo "Submitting an HTTP probe for https://oraclesofgod.github.io/jam-commerce/ from Globacom Limited (Glo), AS37148."
           created="$(curl --fail-with-body --silent --show-error --connect-timeout 15 --max-time 45 \
             -H 'Content-Type: application/json' \
             -H 'User-Agent: JAM-GitHub-Pages-Diagnostic/1.0' \

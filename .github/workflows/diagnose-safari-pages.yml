@@ -1,3 +1,5 @@
+
+# Isolated diagnostic only; does not build or deploy the JAM site.
 name: Diagnose JAM GitHub Pages from Nigeria
 
 on:

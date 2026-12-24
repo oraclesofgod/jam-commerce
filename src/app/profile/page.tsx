@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { UserRound } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
+import { readCustomerIdentity, saveCustomerIdentity, type CustomerIdentity } from "@/lib/customer-identity";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -24,9 +25,15 @@ export default function ProfilePage() {
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
   const [localAvatar, setLocalAvatar] = useState("");
+  const [cachedIdentity, setCachedIdentity] = useState<CustomerIdentity | null>(null);
+
+  useLayoutEffect(() => {
+    const identity = readCustomerIdentity();
+    if (identity) setCachedIdentity(identity);
+    try { setLocalAvatar(identity?.avatar || localStorage.getItem("jam-profile-avatar") || ""); } catch {}
+  }, []);
 
   useEffect(() => {
-    try { setLocalAvatar(localStorage.getItem("jam-profile-avatar") || ""); } catch {}
     let alive = true;
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try {
@@ -35,6 +42,8 @@ export default function ProfilePage() {
         if (!alive) return;
         if (error) setAccountError(error.message);
         setUser(data.session?.user ?? null);
+        saveCustomerIdentity(data.session?.user ?? null);
+        if (data.session?.user) setCachedIdentity(readCustomerIdentity());
         if (data.session?.user) {
           const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", data.session.user.id).maybeSingle();
           if (alive) setIsAdmin(!!membership);
@@ -46,7 +55,7 @@ export default function ProfilePage() {
         setLoading(false);
       });
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) { setUser(session?.user ?? null); if (!session?.user) setIsAdmin(false); }
+        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); setCachedIdentity(session?.user ? readCustomerIdentity() : null); if (!session?.user) setIsAdmin(false); }
       });
       return () => {
         alive = false;
@@ -66,6 +75,8 @@ export default function ProfilePage() {
       const { error } = await getSupabaseBrowserClient().auth.signOut();
       if (error) throw error;
       setUser(null);
+      saveCustomerIdentity(null);
+      setCachedIdentity(null);
     } catch (cause) {
       setAccountError(cause instanceof Error ? cause.message : "Unable to sign out. Please try again.");
     } finally {
@@ -73,16 +84,17 @@ export default function ProfilePage() {
     }
   }
 
-  const displayName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "JAM customer";
+  const displayName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || cachedIdentity?.name || "JAM customer";
+  const accountEmail = user?.email || cachedIdentity?.email || "";
 
   return (
     <main className="app-shell inner-screen profile-screen">
       <section className="profile-card">
         <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
         <div>
-          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : "WELCOME TO JAM"}</p>
-          <h2>{user ? displayName : "Your personal space."}</h2>
-          <p>{user ? user.email : "Keep your details and favourites together."}</p>
+          <p className="eyebrow">{user || cachedIdentity ? "YOUR JAM ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
+          <h2>{user || cachedIdentity ? displayName : loading ? "" : "Your personal space."}</h2>
+          <p>{user || cachedIdentity ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
         </div>
         <Link href="/bag/" className="profile-card-bag" aria-label="Open shopping bag" title="Shopping bag"><ShoppingBag size={19}/><span>Bag</span></Link>
       </section>

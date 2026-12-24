@@ -98,6 +98,8 @@ export default function ProfilePage() {
       const { data } = supabase.storage.from("jam-customer-media").getPublicUrl(path);
       const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
       if (updateError) throw updateError;
+      const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: data.publicUrl }).eq("id", user.id);
+      if (profileError) throw profileError;
       if (avatarUrl) {
         const marker = "/object/public/jam-customer-media/";
         const previousPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split("?")[0]) : "";

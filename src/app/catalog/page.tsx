@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
+import {useRouter} from "next/navigation";
 import {Heart,Search,X,ArrowUpRight,SlidersHorizontal,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
@@ -18,6 +19,7 @@ const sortOptions:{value:SortMode;label:string;hint:string}[]=[
 ];
 
 export default function CatalogPage(){
+ const router=useRouter();
  const {products,categories,loading,error}=useCatalogProducts();
  const [category,setCategory]=useState("All");
  const [query,setQuery]=useState("");
@@ -25,6 +27,7 @@ export default function CatalogPage(){
  const [sortOpen,setSortOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [searchFocused,setSearchFocused]=useState(false);
+ const [activeSuggestion,setActiveSuggestion]=useState(-1);
  const [inStockOnly,setInStockOnly]=useState(false);
  const [maxPrice,setMaxPrice]=useState(0);
  const [saved,setSaved]=useState<string[]>([]);
@@ -44,11 +47,12 @@ export default function CatalogPage(){
   if(!term)return [];
   return products.filter(p=>`${p.name} ${p.type} ${p.category}`.toLowerCase().includes(term)).slice(0,5);
  },[products,query]);
+ useEffect(()=>setActiveSuggestion(-1),[query]);
  const visible=useMemo(()=>{
   const filtered=products.filter(p=>{
    const matchesCategory=category==="All"||p.category===category;
-   const matchesSearch=`${p.name} ${p.type} ${p.category} ${p.tag}`.toLowerCase().includes(query.trim().toLowerCase());
-   const matchesStock=!inStockOnly||typeof p.stockQuantity!=="number"||p.stockQuantity>0;
+   const matchesSearch=`${p.name} ${p.type} ${p.category} ${p.tag} ${p.description} ${p.slug}`.toLowerCase().includes(query.trim().toLowerCase());
+   const matchesStock=!inStockOnly||(typeof p.stockQuantity==="number"&&p.stockQuantity>0);
    const matchesPrice=maxPrice===0||p.price<=maxPrice;
    return matchesCategory&&matchesSearch&&matchesStock&&matchesPrice;
   });
@@ -63,7 +67,7 @@ export default function CatalogPage(){
   setSaved(old=>{const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];localStorage.setItem("jam-favorites",JSON.stringify(next));return next;});
  }
  function clearFilters(){setCategory("All");setQuery("");setSort("featured");setInStockOnly(false);setMaxPrice(0);}
- function chooseSuggestion(value:string){setQuery(value);setSearchFocused(false);}
+ function openSuggestion(slug:string){setSearchFocused(false);router.push(`/item/?slug=${encodeURIComponent(slug)}`);}
  const formatCompact=(value:number)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0,notation:"compact"}).format(value);
 
  return <main className="app-shell inner-screen catalog-screen">
@@ -71,8 +75,8 @@ export default function CatalogPage(){
   <div className="catalog-intro"><p className="eyebrow">THE JAM COLLECTION</p><h2>Find your next<br/><em>favourite thing.</em></h2><p>Considered pieces for your everyday rituals.</p></div>
 
   <div className="catalog-search-wrap">
-   <label className="search-field"><Search size={18}/><input value={query} onFocus={()=>setSearchFocused(true)} onBlur={()=>window.setTimeout(()=>setSearchFocused(false),140)} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape"){setQuery("");setSearchFocused(false);}}} placeholder="Search fragrances, accessories…" aria-label="Search the JAM collection"/>{query&&<button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>setQuery("")} aria-label="Clear search" className="search-clear"><X size={16}/></button>}</label>
-   {searchFocused&&query.trim()&&suggestions.length>0&&<div className="catalog-suggestions" role="listbox" aria-label="Search suggestions">{suggestions.map(p=><button type="button" key={p.slug} onMouseDown={e=>e.preventDefault()} onClick={()=>chooseSuggestion(p.name)}><span className="suggestion-icon"><Search size={14}/></span><span><strong>{p.name}</strong><small>{p.category} · {p.type}</small></span><ArrowUpRight size={15}/></button>)}</div>}
+   <label className="search-field"><Search size={18}/><input value={query} onFocus={()=>setSearchFocused(true)} onBlur={()=>window.setTimeout(()=>setSearchFocused(false),140)} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Escape"){setSearchFocused(false);setActiveSuggestion(-1);}else if(e.key==="ArrowDown"&&suggestions.length){e.preventDefault();setActiveSuggestion(index=>Math.min(index+1,suggestions.length-1));}else if(e.key==="ArrowUp"&&suggestions.length){e.preventDefault();setActiveSuggestion(index=>Math.max(index-1,0));}else if(e.key==="Enter"&&activeSuggestion>=0&&suggestions[activeSuggestion]){e.preventDefault();openSuggestion(suggestions[activeSuggestion].slug);}}} placeholder="Search fragrances, accessories…" aria-label="Search the JAM collection" aria-controls="jam-search-suggestions" aria-expanded={searchFocused&&suggestions.length>0} aria-activedescendant={activeSuggestion>=0?`jam-search-option-${activeSuggestion}`:undefined}/>{query&&<button type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>setQuery("")} aria-label="Clear search" className="search-clear"><X size={16}/></button>}</label>
+   {searchFocused&&query.trim()&&suggestions.length>0&&<div className="catalog-suggestions" id="jam-search-suggestions" role="listbox" aria-label="Search suggestions">{suggestions.map((p,index)=><button type="button" id={`jam-search-option-${index}`} role="option" aria-selected={activeSuggestion===index} className={activeSuggestion===index?"active":""} key={p.slug} onMouseDown={e=>e.preventDefault()} onMouseEnter={()=>setActiveSuggestion(index)} onClick={()=>openSuggestion(p.slug)}><span className="suggestion-icon"><Search size={14}/></span><span><strong>{p.name}</strong><small>{p.category} · {p.type}</small></span><ArrowUpRight size={15}/></button>)}</div>}
   </div>
 
   <div className="catalog-filter-heading"><span className="eyebrow">BROWSE BY CATEGORY</span><span>{categories.length-1} edits</span></div>

@@ -86,3 +86,23 @@ jobs:
           fi
           echo "GitHub Pages homepage and stylesheet both returned HTTP 200."
           echo "RESULT=homepage_200_and_css_200" >> "$GITHUB_STEP_SUMMARY"
+      - name: Diagnose GitHub Pages DNS and IP-family reachability
+        continue-on-error: true
+        shell: bash
+        env:
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          host="$(printf '%s' "$PUBLISHED_URL" | sed -E 's#^https?://([^/]+).*#\1#')"
+          echo "DNS answers for $host"
+          if command -v dig >/dev/null 2>&1; then
+            echo "--- A records (IPv4) ---"
+            dig +short A "$host" || true
+            echo "--- AAAA records (IPv6) ---"
+            dig +short AAAA "$host" || true
+          else
+            getent ahosts "$host" || true
+          fi
+          echo "--- HTTPS over IPv4 ---"
+          curl -4 -sS -L --connect-timeout 15 --max-time 45 -o /dev/null -w 'IPv4 HTTP %{http_code}; remote %{remote_ip}; TLS %{ssl_verify_result}\n' "$PUBLISHED_URL" || true
+          echo "--- HTTPS over IPv6 ---"
+          curl -6 -sS -L --connect-timeout 15 --max-time 45 -o /dev/null -w 'IPv6 HTTP %{http_code}; remote %{remote_ip}; TLS %{ssl_verify_result}\n' "$PUBLISHED_URL" || true

@@ -1,9 +1,9 @@
 name: JAM CI
 on:
   pull_request:
-    branches: [main]
+    branches: [main, design/neo-luxury-mobile-first]
   push:
-    branches: [design/neo-luxury-mobile-first, enhancement/premium-storefront-experience]
+    branches: [design/neo-luxury-mobile-first, enhancement/premium-storefront-experience, fix/account-identity-and-storefront-polish]
 permissions:
   contents: read
 jobs:

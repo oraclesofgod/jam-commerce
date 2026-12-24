@@ -1,18 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import ProductDetail from "@/app/product/[slug]/product-detail";
 
-export default function CatalogueItemPage() {
-  const [slug, setSlug] = useState("");
+function CatalogueItemContent() {
+  const searchParams = useSearchParams();
+  const slug = searchParams.get("slug") ?? "";
 
-  useEffect(() => {
-    setSlug(new URLSearchParams(window.location.search).get("slug") ?? "");
-  }, []);
-
-  // Static export cannot resolve query parameters on the server. Keep the
-  // first client render free of temporary copy; mount the detail once known.
+  // useSearchParams tracks client-side query-string navigation, so selecting
+  // another recommendation replaces the current product instead of reusing
+  // the slug captured on the first mount.
   if (!slug) return null;
+  return <ProductDetail key={slug} slug={slug} />;
+}
 
-  return <ProductDetail slug={slug} />;
+export default function CatalogueItemPage() {
+  return (
+    <Suspense fallback={null}>
+      <CatalogueItemContent />
+    </Suspense>
+  );
 }

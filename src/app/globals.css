@@ -1363,3 +1363,13 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
  .arrivals .product-photo{aspect-ratio:.78}
  .arrivals .product-meta strong,.catalog-product-grid .product-meta strong{font-size:11px}
 }
+
+
+/* Account entry in secondary page headers */
+.screen-account-signin{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:40px;padding:0 12px;border:1px solid #E3E8E6;border-radius:22px;
+ background:#FFFEFA;color:#33434A;text-decoration:none;font-size:11px;font-weight:700;
+}
+.screen-account-link{display:grid;place-items:center;text-decoration:none}
+.screen-avatar-image{width:100%;height:100%;object-fit:cover;border-radius:50%}

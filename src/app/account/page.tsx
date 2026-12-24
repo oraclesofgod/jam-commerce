@@ -1,28 +1,22 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Camera, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Mode = "signin" | "signup" | "forgot" | "reset";
-const AVATAR_KEY = "jam-profile-avatar";
 function accountRedirect(mode?: string) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return `${window.location.origin}${basePath}${mode ? `/account/?mode=${mode}` : "/"}`;
 }
-function resizeAvatar(file: File): Promise<string> {
-  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error("We couldn't read that image."));reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error("Please choose a valid image."));image.onload=()=>{const canvas=document.createElement("canvas");const scale=Math.min(1,512/Math.max(image.width,image.height));canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);const ctx=canvas.getContext("2d");if(!ctx){reject(new Error("Image preview is unavailable."));return;}ctx.drawImage(image,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.82));};image.src=String(reader.result);};reader.readAsDataURL(file);});
-}
 export default function AccountPage() {
-  const [mode,setMode]=useState<Mode>("signin"),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState(""),[avatar,setAvatar]=useState("");
-  const fileRef=useRef<HTMLInputElement>(null);
-  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("mode");if(requested==="reset"||requested==="signup"||requested==="signin")setMode(requested);try{setAvatar(localStorage.getItem(AVATAR_KEY)||"");}catch{}},[]);
-  async function chooseAvatar(file?:File){if(!file)return;if(!file.type.startsWith("image/")){setError("Choose an image file to continue.");return;}if(file.size>8*1024*1024){setError("Please choose an image smaller than 8 MB.");return;}try{setAvatar(await resizeAvatar(file));setError("");}catch(cause){setError(cause instanceof Error?cause.message:"Unable to prepare that image.");}}
+  const [mode,setMode]=useState<Mode>("signin"),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState("");
+  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("mode");if(requested==="reset"||requested==="signup"||requested==="signin")setMode(requested);},[]);
   async function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");setError("");try{const supabase=getSupabaseBrowserClient();
-    if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;if(avatar){try{localStorage.setItem(AVATAR_KEY,avatar);}catch{}}
-      if(data.session){try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}window.location.assign(accountRedirect());return;}setMessage("Your account is ready. Confirm your email, then sign in on this device to finish setting up your profile photo.");
-    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;if(avatar)try{localStorage.setItem(AVATAR_KEY,avatar);}catch{};const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
+    if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;
+      if(data.session){try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}window.location.assign(accountRedirect());return;}setMessage("Your account is ready. Confirm your email, then sign in and add your profile photo from your account page.");
+    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
     }else if(mode==="forgot"){const {error:authError}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:accountRedirect("reset")});if(authError)throw authError;setMessage("If an account exists for that email, a password reset link will arrive shortly.");
     }else{const {error:authError}=await supabase.auth.updateUser({password});if(authError)throw authError;setMessage("Your password has been updated.");setPassword("");setMode("signin");}
   }catch(cause){setError(cause instanceof Error?cause.message:"We couldn't complete that request. Please try again.");}finally{setBusy(false);}}
@@ -31,9 +25,7 @@ export default function AccountPage() {
     <header className="screen-header"><Link href="/" className="screen-back" aria-label="Back to shopping"><ArrowLeft size={19}/></Link><div><p className="eyebrow">JOMI’S AURA & MART</p><h1>Your JAM account</h1></div></header>
     <>
       <section className="account-intro">
-        {mode==="signup"&&<button type="button" className="avatar-upload" onClick={()=>fileRef.current?.click()} aria-label="Upload your profile photo">{avatar?<img src={avatar} alt="Profile preview"/>:<span className="avatar-upload-placeholder"><UserRound size={34}/></span>}<span className="avatar-camera"><Camera size={16}/></span></button>}
-        {mode==="signup"&&<input ref={fileRef} className="avatar-file-input" type="file" accept="image/*" onChange={e=>chooseAvatar(e.target.files?.[0])}/>}
-        <p className="eyebrow">{mode==="signup"?"YOUR PERSONAL SPACE":mode==="forgot"?"ACCOUNT RECOVERY":mode==="reset"?"SECURE PASSWORD UPDATE":"JAM MEMBER ACCESS"}</p><h2>{titles[mode]}</h2><p>{mode==="signup"?"Add a photo and a few details. Your JAM space will be ready in moments.":mode==="forgot"?"Enter your email and we'll send a secure reset link if an account exists.":mode==="reset"?"Your secure reset link has brought you here.":"Your personal edit, saved favourites and order history are waiting. Sign in to pick up where you left off."}</p>
+        <p className="eyebrow">{mode==="signup"?"YOUR PERSONAL SPACE":mode==="forgot"?"ACCOUNT RECOVERY":mode==="reset"?"SECURE PASSWORD UPDATE":"JAM MEMBER ACCESS"}</p><h2>{titles[mode]}</h2><p>{mode==="signup"?"Create your account and keep your details, favourites and orders together.":mode==="forgot"?"Enter your email and we'll send a secure reset link if an account exists.":mode==="reset"?"Your secure reset link has brought you here.":"Your personal edit, saved favourites and order history are waiting. Sign in to pick up where you left off."}</p>
       </section>
       <form className="account-form" onSubmit={handleSubmit}>
         {mode==="signup"&&<label className="account-field"><span>Full name</span><span className="account-input"><UserRound size={17}/><input autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" required/></span></label>}

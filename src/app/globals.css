@@ -1114,3 +1114,18 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 }
 @media(hover:hover){.discovery-product-image:hover img{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.discovery-product-image img{transition:none}}
+
+/* Product detail image viewer */
+.product-screen .detail-image-open{position:absolute;z-index:4;right:16px;bottom:22px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff75;border-radius:50%;background:#17232c66;color:#fff;backdrop-filter:blur(10px)}
+.product-screen .detail-image-count{position:absolute;z-index:3;left:17px;bottom:31px;color:#fff;font-size:9px;letter-spacing:1.4px;text-shadow:0 1px 8px #0008}
+.product-zoom-overlay{position:fixed;z-index:100;inset:0;display:grid;place-items:center;background:#101719f5;padding:5vw;overscroll-behavior:contain}
+.product-zoom-stage{position:relative;width:min(100%,1100px);height:min(82dvh,900px)}
+.product-zoom-image{object-fit:contain}
+.product-zoom-close,.product-zoom-arrow{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;backdrop-filter:blur(12px)}
+.product-zoom-close{top:max(18px,env(safe-area-inset-top));right:18px;width:44px;height:44px}
+.product-zoom-arrow{top:50%;width:44px;height:44px;transform:translateY(-50%)}
+.product-zoom-prev{left:18px}.product-zoom-next{right:18px}
+.product-zoom-count{position:absolute;top:max(32px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:1.5px}
+.product-screen .detail-image-open:focus-visible,.product-screen .gallery-arrow:focus-visible,.product-screen .product-gallery-thumbnails button:focus-visible,.product-zoom-overlay button:focus-visible{outline:2px solid #a9d8ed;outline-offset:3px}
+@media(max-width:480px){.product-zoom-overlay{padding:0}.product-zoom-stage{height:76dvh}.product-zoom-prev{left:10px}.product-zoom-next{right:10px}}
+@media(prefers-reduced-motion:reduce){.product-zoom-overlay *{scroll-behavior:auto}}

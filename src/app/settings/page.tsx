@@ -1,8 +1,6 @@
 "use client";
 import Link from "next/link";
 import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
-import ScreenHeader from "@/components/screen-header";
-import AppNavigation from "@/components/app-navigation";
 
 const availableOptions = [
   { title: "Personal details", description: "View your JAM account information", icon: UserRound, href: "/profile/" },
@@ -18,7 +16,7 @@ const upcomingOptions = [
 export default function SettingsPage() {
   return (
     <main className="app-shell inner-screen settings-screen">
-      <ScreenHeader title="Settings" back backHref="/profile/" />
+      <header className="settings-page-heading"><p className="eyebrow">JOMI’S AURA & MART</p><h1>Settings</h1></header>
       <div className="settings-intro">
         <p className="eyebrow">MAKE JAM YOURS</p>
         <h2>Your preferences,<br /><em>your way.</em></h2>
@@ -44,7 +42,6 @@ export default function SettingsPage() {
         <span>JOMI’S AURA & MART</span>
         <p>Thoughtful details. A more personal way to shop.</p>
       </div>
-      <AppNavigation />
     </main>
   );
 }

@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
-import { UserRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { UserRound, Camera } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import Link from "next/link";
 import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight } from "lucide-react";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
-import { readCustomerIdentity, saveCustomerIdentity, type CustomerIdentity } from "@/lib/customer-identity";
+import { saveCustomerIdentity } from "@/lib/customer-identity";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -24,14 +24,9 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
-  const [localAvatar, setLocalAvatar] = useState("");
-  const [cachedIdentity, setCachedIdentity] = useState<CustomerIdentity | null>(null);
-
-  useLayoutEffect(() => {
-    const identity = readCustomerIdentity();
-    if (identity) setCachedIdentity(identity);
-    try { setLocalAvatar(identity?.avatar || localStorage.getItem("jam-profile-avatar") || ""); } catch {}
-  }, []);
+  const [avatarBusy, setAvatarBusy] = useState(false);
+  const avatarInput = useRef<HTMLInputElement>(null);
+  const avatarUrl = typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "";
 
   useEffect(() => {
     let alive = true;
@@ -43,7 +38,9 @@ export default function ProfilePage() {
         if (error) setAccountError(error.message);
         setUser(data.session?.user ?? null);
         saveCustomerIdentity(data.session?.user ?? null);
-        if (data.session?.user) setCachedIdentity(readCustomerIdentity());
+        if (!data.session?.user) {
+          try { localStorage.removeItem("jam-profile-avatar"); } catch {}
+        }
         if (data.session?.user) {
           const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", data.session.user.id).maybeSingle();
           if (alive) setIsAdmin(!!membership);
@@ -55,7 +52,7 @@ export default function ProfilePage() {
         setLoading(false);
       });
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); setCachedIdentity(session?.user ? readCustomerIdentity() : null); if (!session?.user) setIsAdmin(false); }
+        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) { setIsAdmin(false); try { localStorage.removeItem("jam-profile-avatar"); } catch {} } }
       });
       return () => {
         alive = false;
@@ -76,7 +73,7 @@ export default function ProfilePage() {
       if (error) throw error;
       setUser(null);
       saveCustomerIdentity(null);
-      setCachedIdentity(null);
+      try { localStorage.removeItem("jam-profile-avatar"); } catch {}
     } catch (cause) {
       setAccountError(cause instanceof Error ? cause.message : "Unable to sign out. Please try again.");
     } finally {
@@ -84,17 +81,38 @@ export default function ProfilePage() {
     }
   }
 
-  const displayName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || cachedIdentity?.name || "JAM customer";
-  const accountEmail = user?.email || cachedIdentity?.email || "";
+  const displayName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || "JAM customer";
+  const accountEmail = user?.email || "";
+
+  async function uploadAvatar(file?: File) {
+    if (!file || !user) return;
+    if (!file.type.startsWith("image/")) { setAccountError("Choose a valid image file."); return; }
+    if (file.size > 5 * 1024 * 1024) { setAccountError("Choose an image smaller than 5 MB."); return; }
+    setAvatarBusy(true); setAccountError("");
+    try {
+      const supabase = getSupabaseBrowserClient();
+      const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = user.id + "/profile." + extension;
+      const { error: uploadError } = await supabase.storage.from("jam-customer-media").upload(path, file, { upsert: true, contentType: file.type, cacheControl: "3600" });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("jam-customer-media").getPublicUrl(path);
+      const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
+      if (updateError) throw updateError;
+      setUser(updated.user);
+      saveCustomerIdentity(updated.user);
+    } catch (cause) {
+      setAccountError(cause instanceof Error ? cause.message : "Unable to save your profile photo.");
+    } finally { setAvatarBusy(false); if (avatarInput.current) avatarInput.current.value = ""; }
+  }
 
   return (
     <main className="app-shell inner-screen profile-screen">
       <section className="profile-card">
-        <div className="profile-avatar-large">{user?.user_metadata?.avatar_url || localAvatar ? <img src={String(user?.user_metadata?.avatar_url || localAvatar)} alt="" />  : <UserRound size={31}/>}</div>
+        <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/*" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
         <div>
-          <p className="eyebrow">{user || cachedIdentity ? "YOUR JAM ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
-          <h2>{user || cachedIdentity ? displayName : loading ? "" : "Your personal space."}</h2>
-          <p>{user || cachedIdentity ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
+          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
+          <h2>{user ? displayName : loading ? "" : "Your personal space."}</h2>
+          <p>{user ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
         </div>
         <Link href="/bag/" className="profile-card-bag" aria-label="Open shopping bag" title="Shopping bag"><ShoppingBag size={19}/><span>Bag</span></Link>
       </section>

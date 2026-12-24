@@ -43,9 +43,11 @@ export function PwaProvider({ children }: { children: ReactNode }) {
 
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-      navigator.serviceWorker.register(`${basePath}/sw.js`, { scope: `${basePath}/` }).catch((error) => {
-        console.error("JAM offline support could not be registered:", error);
-      });
+      navigator.serviceWorker.register(`${basePath}/sw.js`, { scope: `${basePath}/` })
+        .then((registration) => registration.update())
+        .catch((error) => {
+          console.error("JAM offline support could not be registered:", error);
+        });
     }
 
     return () => {

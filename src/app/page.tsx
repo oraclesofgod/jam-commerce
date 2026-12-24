@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { ArrowUpRight, Heart, ShoppingBag, UserRound } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
+import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
 
 type Campaign = {
   title: string;
@@ -45,17 +46,21 @@ export default function HomePage() {
   const [announcement, setAnnouncement] = useState("");
   const [campaign, setCampaign] = useState<Campaign>(DEFAULT_CAMPAIGN);
 
-  useEffect(() => {
-    // Browser-owned preferences are read after hydration, never during SSR.
+  useLayoutEffect(() => {
+    const identity = readCustomerIdentity();
+    if (identity) {
+      setCustomerName(identity.name.split(/\\s+/)[0]);
+      setAvatar(identity.avatar || localStorage.getItem("jam-profile-avatar") || "");
+      setIdentityReady(true);
+    }
     try {
       const storedFavorites = JSON.parse(localStorage.getItem("jam-favorites") || "[]");
       setSaved(Array.isArray(storedFavorites) ? storedFavorites : []);
-      setAvatar(localStorage.getItem("jam-profile-avatar") || "");
-    } catch {
-      setSaved([]);
-      setAvatar("");
-    }
+      if (!identity) setAvatar(localStorage.getItem("jam-profile-avatar") || "");
+    } catch { setSaved([]); }
+  }, []);
 
+  useEffect(() => {
     let active = true;
 
     async function loadCurrentStorefront() {
@@ -73,7 +78,10 @@ export default function HomePage() {
 
         if (!active) return;
 
-        setCustomerName(firstName(sessionResult.data.session?.user.user_metadata?.full_name));
+        const sessionUser = sessionResult.data.session?.user ?? null;
+        saveCustomerIdentity(sessionUser);
+        setCustomerName(firstName(sessionUser?.user_metadata?.full_name || sessionUser?.user_metadata?.name || sessionUser?.email));
+        if (sessionUser?.user_metadata?.avatar_url) setAvatar(String(sessionUser.user_metadata.avatar_url));
 
         const settings = settingsResult.data ?? [];
         const announcementSetting = settings.find((item) => item.setting_key === "announcement_bar")?.setting_value as
@@ -99,7 +107,6 @@ export default function HomePage() {
       } catch {
         // A failed settings request uses the single local default, not a second page.
         if (active) {
-          setCustomerName("");
           setAnnouncement("");
           setCampaign(DEFAULT_CAMPAIGN);
         }

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronUp,ChevronLeft,ChevronRight} from "lucide-react";
+import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronUp,ChevronLeft,ChevronRight,Maximize2,X} from "lucide-react";
 import {useEffect,useState} from "react";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";
@@ -17,6 +17,8 @@ export default function ProductDetail({slug}:{slug:string}){
  const [detailsOpen,setDetailsOpen]=useState(false);
  const [remaining,setRemaining]=useState(0);
  const [activeImage,setActiveImage]=useState(0);
+ const [zoomOpen,setZoomOpen]=useState(false);
+ const [touchStart,setTouchStart]=useState<number|null>(null);
  const gallery=product?.images?.length?product.images:[product?.image].filter((image):image is string=>!!image);
  const stockLimit=Math.min(10,Math.max(0,Number(product?.stockQuantity??10)));
  useEffect(()=>{
@@ -53,15 +55,18 @@ export default function ProductDetail({slug}:{slug:string}){
   return <main className="app-shell inner-screen"><div className="product-not-found"><p className="eyebrow">JAM COLLECTION</p><h1>{loading?"Finding your piece…":"This piece isn’t available."}</h1><p>{loading?"Please wait while the collection loads.":"It may have moved or is no longer listed."}</p><Link href="/catalog/">Return to the collection <ChevronRight size={16}/></Link></div><AppNavigation/></main>;
  }
  const selectedImage=gallery[Math.min(activeImage,gallery.length-1)]||product.image;
+ const showPrevious=()=>setActiveImage(index=>(index-1+gallery.length)%gallery.length);
+ const showNext=()=>setActiveImage(index=>(index+1)%gallery.length);
+ useEffect(()=>{if(!zoomOpen)return;const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape")setZoomOpen(false);if(event.key==="ArrowLeft")showPrevious();if(event.key==="ArrowRight")showNext();};window.addEventListener("keydown",onKeyDown);return()=>window.removeEventListener("keydown",onKeyDown);},[zoomOpen,gallery.length]);
  return <main className="product-screen">
   <section className="detail-visual">
    <Image src={selectedImage} alt={product.name} fill priority sizes="(max-width:899px) 100vw, 52vw" className="detail-image"/>
-   <Link href="/catalog/" className="detail-back" aria-label="Back to collection"><ArrowLeft/></Link>
+   <button type="button" className="detail-image-open" onClick={()=>setZoomOpen(true)} aria-label="Open product image full screen"><Maximize2 size={17}/></button>\n   <span className="detail-image-count">{String(activeImage+1).padStart(2,"0")} / {String(gallery.length).padStart(2,"0")}</span>\n   <Link href="/catalog/" className="detail-back" aria-label="Back to collection"><ArrowLeft/></Link>
    <button className="detail-heart" onClick={toggleLike} aria-label={liked?"Remove from favourites":"Add to favourites"}><Heart fill={liked?"#252525":"none"}/></button>
-   {gallery.length>1&&<><button type="button" className="gallery-arrow gallery-prev" onClick={()=>setActiveImage(index=>(index-1+gallery.length)%gallery.length)} aria-label="Previous product image"><ChevronLeft size={19}/></button><button type="button" className="gallery-arrow gallery-next" onClick={()=>setActiveImage(index=>(index+1)%gallery.length)} aria-label="Next product image"><ChevronRight size={19}/></button></>}
+   {gallery.length>1&&<><button type="button" className="gallery-arrow gallery-prev" onClick={showPrevious} aria-label="Previous product image"><ChevronLeft size={19}/></button><button type="button" className="gallery-arrow gallery-next" onClick={showNext} aria-label="Next product image"><ChevronRight size={19}/></button></>}
    {gallery.length>1&&<div className="product-gallery-thumbnails" aria-label="Choose product image">{gallery.map((image,index)=><button type="button" key={image+index} className={activeImage===index?"active":""} onClick={()=>setActiveImage(index)} aria-label={`View product image ${index+1}`} aria-pressed={activeImage===index}><Image src={image} alt="" fill sizes="64px"/></button>)}</div>}
   </section>
-  <section className="detail-content">
+  {zoomOpen&&<div className="product-zoom-overlay" role="dialog" aria-modal="true" aria-label={`${product.name} image viewer`} onClick={()=>setZoomOpen(false)}><button type="button" className="product-zoom-close" onClick={()=>setZoomOpen(false)} aria-label="Close image viewer"><X size={22}/></button><span className="product-zoom-count">{activeImage+1} / {gallery.length}</span><div className="product-zoom-stage" onClick={event=>event.stopPropagation()}><Image src={selectedImage} alt={product.name} fill priority sizes="100vw" className="product-zoom-image"/></div>{gallery.length>1&&<><button type="button" className="product-zoom-arrow product-zoom-prev" onClick={event=>{event.stopPropagation();showPrevious();}} aria-label="Previous image"><ChevronLeft/></button><button type="button" className="product-zoom-arrow product-zoom-next" onClick={event=>{event.stopPropagation();showNext();}} aria-label="Next image"><ChevronRight/></button></>}</div>}\n  <section className="detail-content">
    <div className="detail-tags"><span>{product.tag.toUpperCase()}</span><span>JAM COLLECTION</span></div>
    <div className="detail-title-row"><div><p className="eyebrow">{product.type.toUpperCase()}</p><h1>{product.name}</h1></div><strong>{money(product.price)}</strong></div>
    <p className="detail-description">{product.description}</p>

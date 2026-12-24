@@ -11,8 +11,6 @@ npm run dev
 
 ## Deployment
 
-The GitHub repository is connected to Vercel. Pushes to the active development branch are deployed as Vercel previews; the production domain remains controlled by the Vercel production-branch configuration.
-
-The application is built from the repository root.
+The active JAM deployment project is `jam-commerce-v2` on Vercel. The application root is the repository root. GitHub is the source of truth; the production branch and release promotion remain deliberate release decisions.
 
 The interface follows the supplied two-screen mobile commerce reference: a profile-led home screen, campaign card, category rail, product arrivals, persistent app navigation and an immersive product detail screen.

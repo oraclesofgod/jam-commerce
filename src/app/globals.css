@@ -1140,3 +1140,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .detail-sku strong{color:#52666d;font-size:10px;font-weight:700}
 .product-screen-pending{min-height:100dvh;background:#fffefa}
 @media(min-width:700px){.product-screen-pending{min-height:calc(100dvh - 68px)}}
+
+/* Settings: unavailable controls are visible but intentionally non-interactive */
+.settings-row-disabled{cursor:default;opacity:.72}
+.settings-row-disabled .settings-coming-soon{flex:0 0 auto;color:#829096;font-size:8px;font-weight:700;letter-spacing:.08em;white-space:nowrap}

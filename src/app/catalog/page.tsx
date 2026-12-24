@@ -62,8 +62,21 @@ export default function CatalogPage(){
   return filtered;
  },[products,category,query,sort,inStockOnly,maxPrice]);
 
+ useEffect(()=>{
+  const syncFavorites=()=>{
+   try{const parsed:unknown=JSON.parse(localStorage.getItem("jam-favorites")||"[]");setSaved(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==="string"):[]);}catch{setSaved([]);}
+  };
+  window.addEventListener("jam:favorites-updated",syncFavorites);
+  window.addEventListener("storage",syncFavorites);
+  return ()=>{window.removeEventListener("jam:favorites-updated",syncFavorites);window.removeEventListener("storage",syncFavorites);};
+ },[]);
  function toggle(slug:string){
-  setSaved(old=>{const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];localStorage.setItem("jam-favorites",JSON.stringify(next));return next;});
+  setSaved(old=>{
+   const next=old.includes(slug)?old.filter(x=>x!==slug):[...old,slug];
+   localStorage.setItem("jam-favorites",JSON.stringify(next));
+   window.dispatchEvent(new Event("jam:favorites-updated"));
+   return next;
+  });
  }
  function clearFilters(){setCategory("All");setQuery("");setSort("featured");setInStockOnly(false);setMaxPrice(0);}
  function openSuggestion(slug:string){setSearchFocused(false);router.push(`/item/?slug=${encodeURIComponent(slug)}`);}

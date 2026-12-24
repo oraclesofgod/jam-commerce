@@ -1,9 +1,10 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowUpRight, Check, Crown, ShoppingBag } from "lucide-react";
 
-const KEY = "jam-visitor-onboarding-v1";
+const KEY = "jam-visitor-onboarding-v2";
 
 export default function FirstVisitWelcome() {
   const router = useRouter();
@@ -38,20 +39,39 @@ export default function FirstVisitWelcome() {
   }
 
   if (!visible) return null;
-  return <div className="jam-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="jam-welcome-title">
-    <section className="jam-welcome-panel">
-      <div className="jam-welcome-brand"><span><UserRound size={22}/></span><div><small>WELCOME TO</small><strong>JOMI’S AURA & MART</strong></div></div>
-      <p className="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-      <h2 id="jam-welcome-title">How would you like to shop with us?</h2>
-      <p className="jam-welcome-copy">Whether this is a quick find or the beginning of a favourite ritual, there’s a place for you at JAM.</p>
-      <button className="jam-welcome-option jam-welcome-primary" onClick={continueAsGuest}>
-        <span><strong>Just shopping today</strong><small>I'm here for a one-time purchase. Let me explore.</small></span><ArrowUpRight size={19}/>
-      </button>
-      <button className="jam-welcome-option" onClick={becomeCustomer}>
-        <span><strong>Make JAM my regular store</strong><small>Create your personal space and keep your details, orders and favourites together.</small></span><ArrowUpRight size={19}/>
-      </button>
-      <button className="jam-welcome-signin" onClick={signIn}>Already a JAM customer? <strong>Sign in</strong></button>
-      <div className="jam-welcome-foot"><ShoppingBag size={14}/> Your shopping journey. Your choice.</div>
-    </section>
-  </div>;
+  return (
+    <div className="jam-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="jam-welcome-title">
+      <section className="jam-welcome-panel">
+        <div className="jam-welcome-topline">
+          <span className="jam-welcome-monogram">J</span>
+          <span className="jam-welcome-wordmark">JAM <i> / </i> JOMI’S AURA & MART</span>
+          <span className="jam-welcome-edition">THE EXPERIENCE</span>
+        </div>
+
+        <div className="jam-welcome-editorial">
+          <p className="eyebrow">GOOD TASTE STARTS HERE</p>
+          <h2 id="jam-welcome-title">Make room for<br/><em>the things you love.</em></h2>
+          <p className="jam-welcome-copy">Discover your next favourite. Shop your way, and make every visit feel considered.</p>
+        </div>
+
+        <div className="jam-welcome-choices">
+          <button className="jam-welcome-option jam-welcome-primary" onClick={continueAsGuest}>
+            <span className="jam-welcome-option-icon"><ShoppingBag size={19}/></span>
+            <span className="jam-welcome-option-copy"><small>NO ACCOUNT NEEDED</small><strong>Explore as a guest</strong><span>Just browsing or making a one-time purchase.</span></span>
+            <ArrowUpRight size={19} className="jam-welcome-arrow"/>
+          </button>
+          <button className="jam-welcome-option" onClick={becomeCustomer}>
+            <span className="jam-welcome-option-icon"><Crown size={19}/></span>
+            <span className="jam-welcome-option-copy"><small>THE JAM MEMBER EXPERIENCE</small><strong>Make JAM your regular store</strong><span>Save favourites, track orders and keep your details in one place.</span></span>
+            <ArrowUpRight size={19} className="jam-welcome-arrow"/>
+          </button>
+        </div>
+
+        <div className="jam-welcome-bottom">
+          <span>Already part of JAM? <button onClick={signIn}>Sign in <ArrowUpRight size={13}/></button></span>
+          <span className="jam-welcome-note"><Check size={13}/> Your choice. Your pace.</span>
+        </div>
+      </section>
+    </div>
+  );
 }

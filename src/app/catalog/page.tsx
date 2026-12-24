@@ -3,14 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useLayoutEffect,useMemo,useState} from "react";
 import {useRouter} from "next/navigation";
-import {Heart,Search,X,ArrowUpRight,SlidersHorizontal,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
+import {Heart,Search,X,ArrowUpRight,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";
 
-type SortMode="featured"|"price-low"|"price-high"|"name"|"name-desc";
+type SortMode="shuffle"|"featured"|"price-low"|"price-high"|"name"|"name-desc";
 const sortOptions:{value:SortMode;label:string;hint:string}[]=[
+ {value:"shuffle",label:"Fresh mix",hint:"A new arrangement every visit"},
  {value:"featured",label:"Featured",hint:"Our considered edit"},
  {value:"price-low",label:"Price: low to high",hint:"Find a piece within reach"},
  {value:"price-high",label:"Price: high to low",hint:"Explore premium picks"},
@@ -23,7 +24,8 @@ export default function CatalogPage(){
  const {products,categories,loading,error}=useCatalogProducts();
  const [category,setCategory]=useState("All");
  const [query,setQuery]=useState("");
- const [sort,setSort]=useState<SortMode>("featured");
+ const [sort,setSort]=useState<SortMode>("shuffle");
+ const [shuffleOrder,setShuffleOrder]=useState<string[]>([]);
  const [sortOpen,setSortOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [searchFocused,setSearchFocused]=useState(false);
@@ -39,6 +41,12 @@ export default function CatalogPage(){
  useLayoutEffect(()=>{
   try{const parsed:unknown=JSON.parse(localStorage.getItem("jam-favorites")||"[]");setSaved(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==="string"):[]);}catch{setSaved([]);}
  },[]);
+ useLayoutEffect(()=>{
+  if(!products.length)return;
+  const nextOrder=products.map(p=>p.slug);
+  for(let i=nextOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nextOrder[i],nextOrder[j]]=[nextOrder[j],nextOrder[i]];}
+  setShuffleOrder(nextOrder);
+ },[products]);
 
  const catalogueMax=Math.max(1000,...products.map(p=>p.price));
  const activeFilterCount=(inStockOnly?1:0)+(maxPrice>0&&maxPrice<catalogueMax?1:0);
@@ -55,12 +63,13 @@ export default function CatalogPage(){
    const matchesPrice=maxPrice===0||p.price<=maxPrice;
    return matchesCategory&&matchesSearch&&matchesStock&&matchesPrice;
   });
+  if(sort==="shuffle"&&shuffleOrder.length){const rank=new Map(shuffleOrder.map((slug,index)=>[slug,index]));return [...filtered].sort((a,b)=>(rank.get(a.slug)??0)-(rank.get(b.slug)??0));}
   if(sort==="price-low")return [...filtered].sort((a,b)=>a.price-b.price);
   if(sort==="price-high")return [...filtered].sort((a,b)=>b.price-a.price);
   if(sort==="name")return [...filtered].sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==="name-desc")return [...filtered].sort((a,b)=>b.name.localeCompare(a.name));
   return filtered;
- },[products,category,query,sort,inStockOnly,maxPrice]);
+ },[products,category,query,sort,inStockOnly,maxPrice,shuffleOrder]);
 
  useEffect(()=>{
   const syncFavorites=()=>{
@@ -78,7 +87,7 @@ export default function CatalogPage(){
    return next;
   });
  }
- function clearFilters(){setCategory("All");setQuery("");setSort("featured");setInStockOnly(false);setMaxPrice(0);}
+ function clearFilters(){setCategory("All");setQuery("");setSort("shuffle");setInStockOnly(false);setMaxPrice(0);}
  function openSuggestion(slug:string){setSearchFocused(false);router.push(`/item/?slug=${encodeURIComponent(slug)}`);}
  const formatCompact=(value:number)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0,notation:"compact"}).format(value);
 

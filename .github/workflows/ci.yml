@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [design/neo-luxury-mobile-first]
+    branches: [design/neo-luxury-mobile-first, enhancement/premium-storefront-experience]
 permissions:
   contents: read
 jobs:

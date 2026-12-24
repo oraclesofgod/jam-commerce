@@ -45,7 +45,7 @@ export default function CatalogPage(){
  const suggestions=useMemo(()=>{
   const term=query.trim().toLowerCase();
   if(!term)return [];
-  return products.filter(p=>`${p.name} ${p.type} ${p.category}`.toLowerCase().includes(term)).slice(0,5);
+  return products.filter(p=>`${p.name} ${p.type} ${p.category} ${p.tag} ${p.description} ${p.slug}`.toLowerCase().includes(term)).slice(0,5);
  },[products,query]);
  const visible=useMemo(()=>{
   const filtered=products.filter(p=>{

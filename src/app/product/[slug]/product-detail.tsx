@@ -6,7 +6,7 @@ import {useEffect,useState} from "react";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";
 import AppNavigation from "@/components/app-navigation";
-import ProductDiscoveryRail, { recordRecentlyViewed } from "@/components/product-discovery-rail";
+import ProductDiscoveryRail, { recordRecentlyViewed, saveFavorites } from "@/components/product-discovery-rail";
 
 export default function ProductDetail({slug}:{slug:string}){
  const {products,loading}=useCatalogProducts();
@@ -39,7 +39,7 @@ export default function ProductDetail({slug}:{slug:string}){
   if(!product)return;
   const current=JSON.parse(localStorage.getItem("jam-favorites")||"[]") as string[];
   const next=current.includes(product.slug)?current.filter(x=>x!==product.slug):[...current,product.slug];
-  localStorage.setItem("jam-favorites",JSON.stringify(next));setLiked(next.includes(product.slug));
+  saveFavorites(next);setLiked(next.includes(product.slug));
  }
  function addToBag(){
   if(!product)return;

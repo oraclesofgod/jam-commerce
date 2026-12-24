@@ -17,6 +17,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Probe exact published URL across IP families and HTTP versions
+        shell: bash
+        run: |
+          set +e
+          URL="https://oraclesofgod.github.io/jam-commerce/"
+          for family in 4 6; do
+            for version in 1.1 2; do
+              echo "=== IPv${family} HTTP/${version} ==="
+              curl -${family} --http${version} -sS -o /tmp/jam-body-${family}-${version} -D /tmp/jam-head-${family}-${version} --connect-timeout 12 --max-time 25 -w "HTTP=%{http_code} IP=%{remote_ip} TLS=%{ssl_verify_result} TIME=%{time_total}\n" "$URL"
+              echo "CURL_EXIT=$?"
+              head -n 8 /tmp/jam-head-${family}-${version} 2>/dev/null
+            done
+          done
+          echo "=== DNS ==="
+          getent ahosts oraclesofgod.github.io || true
+          if command -v dig >/dev/null; then
+            dig +short A oraclesofgod.github.io
+            dig +short AAAA oraclesofgod.github.io
+          fi
       - name: Install WebKit browser test runner
         run: |
           npm init -y

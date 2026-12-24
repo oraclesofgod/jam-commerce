@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Check, Crown, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowUpRight, Check, Crown, ShoppingBag } from "lucide-react";
 
 const KEY = "jam-visitor-onboarding-v2";
 

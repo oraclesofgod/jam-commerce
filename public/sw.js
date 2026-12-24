@@ -69,7 +69,7 @@ self.addEventListener("fetch", (event) => {
 
   if (
     url.pathname.includes("/_next/static/") ||
-    /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)
+    /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i
   ) {
     event.respondWith(caches.open(CACHE_NAME).then(async (cache) =>
       (await cache.match(request)) || (await updateCachedResponse(request, cache)) || Response.error()

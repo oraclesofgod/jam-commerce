@@ -164,13 +164,7 @@ export default function HomePage() {
         <div className="profile-left">
           {signedIn ? <Link href="/profile/" className="avatar profile-avatar-link" aria-label="Your account">
             {avatar ? (
-              <Image
-                src={avatar}
-                alt="Your profile"
-                fill
-                sizes="44px"
-                className="avatar-image"
-              />
+              <img src={avatar} alt="Your profile" className="avatar-image" />
             ) : (
               <UserRound size={20} />
             )}

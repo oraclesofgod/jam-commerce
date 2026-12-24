@@ -9,6 +9,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
+import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -36,23 +37,27 @@ export default function ProfilePage() {
       supabase.auth.getSession().then(async ({ data, error }) => {
         if (!alive) return;
         if (error) setAccountError(error.message);
-        setUser(data.session?.user ?? null);
-        saveCustomerIdentity(data.session?.user ?? null);
-        if (!data.session?.user) {
-          try { localStorage.removeItem("jam-profile-avatar"); } catch {}
-        }
-        if (data.session?.user) {
-          const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", data.session.user.id).maybeSingle();
+        const currentUser = data.session?.user ?? null;
+        if (!alive) return;
+        setUser(currentUser);
+        saveCustomerIdentity(currentUser);
+        setLoading(false);
+        if (currentUser) {
+          void migrateLegacyProfileAvatar(currentUser).then((updatedUser) => {
+            if (!alive) return;
+            setUser(updatedUser);
+            saveCustomerIdentity(updatedUser);
+          });
+          const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", currentUser.id).maybeSingle();
           if (alive) setIsAdmin(!!membership);
         }
-        setLoading(false);
       }).catch((cause: unknown) => {
         if (!alive) return;
         setAccountError(cause instanceof Error ? cause.message : "Unable to load your account.");
         setLoading(false);
       });
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) { setIsAdmin(false); try { localStorage.removeItem("jam-profile-avatar"); } catch {} } }
+        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) setIsAdmin(false); }
       });
       return () => {
         alive = false;
@@ -73,7 +78,6 @@ export default function ProfilePage() {
       if (error) throw error;
       setUser(null);
       saveCustomerIdentity(null);
-      try { localStorage.removeItem("jam-profile-avatar"); } catch {}
     } catch (cause) {
       setAccountError(cause instanceof Error ? cause.message : "Unable to sign out. Please try again.");
     } finally {

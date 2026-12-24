@@ -9,8 +9,12 @@ export default function ScreenHeader({ title, back = false, backHref = "/" }: { 
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
     let alive = true;
+    let supabase: ReturnType<typeof getSupabaseBrowserClient>;
+    try { supabase = getSupabaseBrowserClient(); } catch {
+      setSignedIn(false); setAvatar("");
+      return () => { alive = false; };
+    }
     supabase.auth.getSession().then(({ data }) => {
       if (!alive) return;
       const user = data.session?.user ?? null;

@@ -6,6 +6,7 @@ import {useEffect,useState} from "react";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";
 import AppNavigation from "@/components/app-navigation";
+import ProductDiscoveryRail, { recordRecentlyViewed } from "@/components/product-discovery-rail";
 
 export default function ProductDetail({slug}:{slug:string}){
  const {products,loading}=useCatalogProducts();
@@ -21,6 +22,7 @@ export default function ProductDetail({slug}:{slug:string}){
  useEffect(()=>{
   setActiveImage(0);setQty(1);setAdded(false);
   if(!product)return;
+  recordRecentlyViewed(product.slug);
   try{
    setLiked((JSON.parse(localStorage.getItem("jam-favorites")||"[]") as string[]).includes(product.slug));
    const bag=JSON.parse(localStorage.getItem("jam-bag")||"[]") as {slug:string;qty:number}[];
@@ -70,6 +72,7 @@ export default function ProductDetail({slug}:{slug:string}){
    {remaining===0&&<p className="detail-description">{stockLimit===0?"Currently out of stock.":"You have reached the available quantity for this product in your bag."}</p>}
    <div className="product-assurance"><Check size={15}/> Thoughtfully selected by JAM</div>
   </section>
+  <div className="detail-discovery-wrap"><ProductDiscoveryRail mode="related" currentSlug={product.slug}/><ProductDiscoveryRail mode="recent" currentSlug={product.slug}/></div>
   <div className="purchase-bar"><button className="bag-add" onClick={addToBag} disabled={remaining===0}><ShoppingBag size={18}/>{added?"Added to your bag":"Add to bag"} · {money(product.price*qty)}</button>{added&&<Link className="added-view-bag" href="/bag/">View your bag <ChevronDown size={14}/></Link>}</div>
   <AppNavigation/>
  </main>;

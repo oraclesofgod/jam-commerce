@@ -44,7 +44,6 @@ export default function HomePage() {
   const [identityReady, setIdentityReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [campaign, setCampaign] = useState<Campaign>(DEFAULT_CAMPAIGN);
-  const [campaignReady, setCampaignReady] = useState(false);
 
   useEffect(() => {
     // Browser-owned preferences are read after hydration, never during SSR.
@@ -107,7 +106,6 @@ export default function HomePage() {
       } finally {
         if (active) {
           setIdentityReady(true);
-          setCampaignReady(true);
         }
       }
     }
@@ -149,18 +147,10 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="profile-identity" aria-live="polite" aria-busy={!identityReady}>
-            {identityReady ? (
-              <>
-                <p className="eyebrow">{customerName ? "WELCOME BACK" : "WELCOME TO JAM"}</p>
-                <p className="profile-name">
-                  {customerName ? `Hello, ${customerName}` : "Welcome to JAM"}
-                </p>
-                <p className="profile-location">What would you love to find today?</p>
-              </>
-            ) : (
-              <div className="profile-identity-space" aria-hidden="true" />
-            )}
+          <div className="profile-identity" aria-live="polite">
+            <p className="eyebrow">{identityReady && customerName ? "WELCOME BACK" : "WELCOME TO JAM"}</p>
+            <p className="profile-name">{identityReady && customerName ? `Hello, ${customerName}` : "Welcome to JAM"}</p>
+            <p className="profile-location">What would you love to find today?</p>
           </div>
         </div>
 
@@ -171,8 +161,7 @@ export default function HomePage() {
 
       {announcement ? <div className="jam-announcement">{announcement}</div> : null}
 
-      {campaignReady ? (
-        <section className="campaign">
+      <section className="campaign">
           <div className="campaign-copy">
             <span className="campaign-kicker">THE ART OF PRESENCE</span>
             <h1>
@@ -198,10 +187,7 @@ export default function HomePage() {
               className="campaign-image"
             />
           </div>
-        </section>
-      ) : (
-        <section className="campaign campaign-reserved" aria-hidden="true" />
-      )}
+      </section>
 
       <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections">
         <span>THE JAM COLLECTIONS</span>

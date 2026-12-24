@@ -31,7 +31,6 @@ export function saveCustomerIdentity(user: { email?: string; user_metadata?: Rec
   try {
     if (!user) {
       localStorage.removeItem(KEY);
-      localStorage.removeItem("jam-profile-avatar");
       return;
     }
     const metadata = user.user_metadata || {};

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useLayoutEffect,useMemo,useState} from "react";
 import {useRouter} from "next/navigation";
-import {Heart,Search,X,ArrowUpRight,SlidersHorizontal,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
+import {Heart,Search,X,ArrowUpRight,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 import {money} from "@/lib/products";

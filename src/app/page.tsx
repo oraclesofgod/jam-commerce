@@ -136,11 +136,8 @@ export default function HomePage() {
           }));
         } catch {}
       } catch {
-        // A failed settings request uses the single local default, not a second page.
-        if (active) {
-          setAnnouncement("");
-          setCampaign(DEFAULT_CAMPAIGN);
-        }
+        // Preserve the last rendered/cached storefront content on network or
+        // client errors; never replace it with a fallback during refresh.
       } finally {
         if (active) {
           setIdentityReady(true);

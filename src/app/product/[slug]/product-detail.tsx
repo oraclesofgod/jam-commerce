@@ -55,7 +55,8 @@ export default function ProductDetail({slug}:{slug:string}){
   }catch{localStorage.setItem("jam-bag",JSON.stringify([{slug:product.slug,qty}]));setRemaining(Math.max(0,stockLimit-qty));setAdded(true);}
  }
  if(!product){
-  return <main className="app-shell inner-screen"><div className="product-not-found"><p className="eyebrow">JAM COLLECTION</p><h1>{loading?"Finding your piece…":"This piece isn’t available."}</h1><p>{loading?"Please wait while the collection loads.":"It may have moved or is no longer listed."}</p><Link href="/catalog/">Return to the collection <ChevronRight size={16}/></Link></div><AppNavigation/></main>;
+  if(loading) return <main className="product-screen product-screen-pending" aria-busy="true"><AppNavigation/></main>;
+  return <main className="app-shell inner-screen"><div className="product-not-found"><p className="eyebrow">JAM COLLECTION</p><h1>This piece isn’t available.</h1><p>It may have moved or is no longer listed.</p><Link href="/catalog/">Return to the collection <ChevronRight size={16}/></Link></div><AppNavigation/></main>;
  }
  const selectedImage=gallery[Math.min(activeImage,gallery.length-1)]||product.image;
  return <main className="product-screen">
@@ -69,9 +70,10 @@ export default function ProductDetail({slug}:{slug:string}){
    {gallery.length>1&&<div className="product-gallery-thumbnails" aria-label="Choose product image">{gallery.map((image,index)=><button type="button" key={image+index} className={activeImage===index?"active":""} onClick={()=>setActiveImage(index)} aria-label={`View product image ${index+1}`} aria-pressed={activeImage===index}><Image src={image} alt="" fill sizes="64px"/></button>)}</div>}
   </section>
   {zoomOpen&&<div className="product-zoom-overlay" role="dialog" aria-modal="true" aria-label={`${product.name} image viewer`} onClick={()=>setZoomOpen(false)}><button type="button" className="product-zoom-close" onClick={()=>setZoomOpen(false)} aria-label="Close image viewer"><X size={22}/></button><span className="product-zoom-count">{activeImage+1} / {gallery.length}</span><div className="product-zoom-stage" onClick={event=>event.stopPropagation()}><Image src={selectedImage} alt={product.name} fill priority sizes="100vw" className="product-zoom-image"/></div>{gallery.length>1&&<><button type="button" className="product-zoom-arrow product-zoom-prev" onClick={event=>{event.stopPropagation();showPrevious();}} aria-label="Previous image"><ChevronLeft/></button><button type="button" className="product-zoom-arrow product-zoom-next" onClick={event=>{event.stopPropagation();showNext();}} aria-label="Next image"><ChevronRight/></button></>}</div>}\n  <section className="detail-content">
-   <div className="detail-tags"><span>{product.tag.toUpperCase()}</span><span>JAM COLLECTION</span></div>
+   <div className="detail-tags"><span>{product.tag.toUpperCase()}</span><span>JAM COLLECTION</span>{typeof product.stockQuantity==="number"&&<span className={product.stockQuantity>0?"detail-stock-in":"detail-stock-out"}>{product.stockQuantity>0?"IN STOCK":"SOLD OUT"}</span>}</div>
    <div className="detail-title-row"><div><p className="eyebrow">{product.type.toUpperCase()}</p><h1>{product.name}</h1></div><strong>{money(product.price)}</strong></div>
-   <p className="detail-description">{product.description}</p>
+   {product.description&&<p className="detail-description">{product.description}</p>}
+   {product.sku&&<p className="detail-sku">Product code <strong>{product.sku}</strong></p>}
    <div className="detail-divider"/>
    <div className="detail-option"><div><span className="eyebrow">COLLECTION</span><strong>{product.category}</strong></div><button onClick={()=>setDetailsOpen(v=>!v)} aria-expanded={detailsOpen}>Product details {detailsOpen?<ChevronUp size={17}/>:<ChevronDown size={17}/>}</button></div>
    {detailsOpen&&<div className="product-details-panel"><p>{product.description}</p><span>{product.type}</span><small>Product information is based on the current JAM catalogue listing.</small></div>}

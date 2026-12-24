@@ -1169,3 +1169,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .control-category-hint{color:#9aa3a2;font-size:9px}
 @media(max-width:620px){.control-category-create{grid-template-columns:1fr}.control-category-create button{width:100%}.control-category-manager{margin-left:14px;margin-right:14px;padding:14px}.control-category-row small{max-width:48vw}}
 @media(min-width:900px){.control-category-manager{max-width:820px}.control-room:has(.control-product-summary) .control-category-manager{max-width:calc(100% - 56px)}}
+
+/* Clearly distinguish illustrative catalogue concepts from real inventory. */
+.product-tag{background:#e8f0f2;color:#385967}
+.detail-tags .detail-demo-tag{background:#fff1df;color:#8a5a24;letter-spacing:.45px}

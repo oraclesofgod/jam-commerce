@@ -76,11 +76,21 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    let authSubscription: { unsubscribe: () => void } | null = null;
 
     async function loadCurrentStorefront() {
       try {
         const { getSupabaseBrowserClient } = await import("@/lib/supabase/client");
         const supabase = getSupabaseBrowserClient();
+        const { data: authState } = supabase.auth.onAuthStateChange((_event, session) => {
+          if (!active) return;
+          const sessionUser = session?.user ?? null;
+          saveCustomerIdentity(sessionUser);
+          setSignedIn(Boolean(sessionUser));
+          setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
+          setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
+        });
+        authSubscription = authState.subscription;
 
         const [sessionResult, settingsResult] = await Promise.all([
           supabase.auth.getSession(),
@@ -142,6 +152,7 @@ export default function HomePage() {
     void loadCurrentStorefront();
     return () => {
       active = false;
+      authSubscription?.unsubscribe();
     };
   }, []);
 

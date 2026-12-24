@@ -1144,3 +1144,28 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 /* Settings: unavailable controls are visible but intentionally non-interactive */
 .settings-row-disabled{cursor:default;opacity:.72}
 .settings-row-disabled .settings-coming-soon{flex:0 0 auto;color:#829096;font-size:8px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+
+/* JAM category management — add and maintain departments without code changes */
+.control-category-manager{max-width:820px;margin:0 auto 14px;padding:18px;border:1px solid #e5e8e3;border-radius:17px;background:#fffefa}
+.control-category-manager .control-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+.control-category-manager .control-section-head h2{margin:3px 0 0;font:500 22px/1.15 'Playfair Display',serif;color:#17232c}
+.control-category-count{padding:6px 9px;border-radius:20px;background:#edf4f2;color:#527f8e;font-size:10px;font-weight:700;white-space:nowrap}
+.control-category-intro{max-width:620px;margin:0 0 15px;color:#7d898d;font-size:11px;line-height:1.6}
+.control-category-create{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:9px;padding:13px;border:1px solid #e8ece8;border-radius:13px;background:#fafbf8}
+.control-category-create label{display:grid;gap:6px;color:#52636a;font-size:10px;font-weight:700}
+.control-category-create label span{color:#9aa3a2;font-weight:400}
+.control-category-create input{width:100%;min-width:0;min-height:42px;padding:0 10px;border:1px solid #dfe6e2;border-radius:9px;background:white;color:#17232c;font:inherit;font-size:11px}
+.control-category-create button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border:0;border-radius:10px;background:#17232c;color:#fffefa;font:inherit;font-size:10px;font-weight:700;white-space:nowrap}
+.control-category-create button:disabled{opacity:.55}
+.control-category-list{display:grid;gap:0;margin-top:10px}
+.control-category-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf0ed}
+.control-category-row>div{display:grid;gap:4px;flex:1;min-width:0}
+.control-category-row strong{color:#273943;font-size:11px}
+.control-category-row small{overflow:hidden;color:#899397;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.control-category-row button{min-width:35px;min-height:34px;padding:0 9px;display:grid;place-items:center;border:1px solid #e2e8e4;border-radius:9px;background:#fff;color:#61777d;font:inherit;font-size:9px;font-weight:700}
+.control-category-row button:last-child{display:flex;min-width:62px}
+.control-category-row button.category-reactivate{border-color:#b9d6ca;background:#eff7f2;color:#43775f}
+.control-category-row button:disabled{opacity:.5}
+.control-category-hint{color:#9aa3a2;font-size:9px}
+@media(max-width:620px){.control-category-create{grid-template-columns:1fr}.control-category-create button{width:100%}.control-category-manager{margin-left:14px;margin-right:14px;padding:14px}.control-category-row small{max-width:48vw}}
+@media(min-width:900px){.control-category-manager{max-width:820px}.control-room:has(.control-product-summary) .control-category-manager{max-width:calc(100% - 56px)}}

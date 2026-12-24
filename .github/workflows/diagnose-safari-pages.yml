@@ -1,0 +1,47 @@
+name: Diagnose JAM GitHub Pages from Nigeria
+
+on:
+  push:
+    branches:
+      - diagnostics/safari-pages-connectivity
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe exact JAM URL from Lagos using Globalping
+        shell: bash
+        run: |
+          set -euo pipefail
+          payload='{"type":"http","target":"oraclesofgod.github.io","locations":[{"city":"Lagos","country":"NG","limit":1}],"measurementOptions":{"request":{"method":"GET","path":"/jam-commerce/"}}}'
+          echo "Submitting an HTTP probe for https://oraclesofgod.github.io/jam-commerce/ from Lagos, Nigeria."
+          created="$(curl --fail-with-body --silent --show-error --connect-timeout 15 --max-time 45 \
+            -H 'Content-Type: application/json' \
+            -H 'User-Agent: JAM-GitHub-Pages-Diagnostic/1.0' \
+            --data "$payload" \
+            https://api.globalping.io/v1/measurements)"
+          id="$(printf '%s' "$created" | jq -r '.id // empty')"
+          if [ -z "$id" ]; then
+            echo "Globalping did not return a measurement ID:"
+            printf '%s\n' "$created"
+            exit 1
+          fi
+          echo "Measurement ID: $id"
+          for attempt in $(seq 1 20); do
+            result="$(curl --fail-with-body --silent --show-error --connect-timeout 15 --max-time 30 \
+              "https://api.globalping.io/v1/measurements/$id")"
+            status="$(printf '%s' "$result" | jq -r '.status // empty')"
+            if [ "$status" != "in-progress" ]; then
+              echo "Final measurement status: $status"
+              printf '%s\n' "$result" | jq .
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Measurement still in progress after polling window:"
+          printf '%s\n' "$result" | jq .
+          exit 1

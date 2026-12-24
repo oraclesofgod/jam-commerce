@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useLayoutEffect,useMemo,useState} from "react";
 import {useRouter} from "next/navigation";
 import {Heart,Search,X,ArrowUpRight,SlidersHorizontal,Check,ChevronDown,Filter,ArrowUpDown} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
@@ -36,8 +36,8 @@ export default function CatalogPage(){
   const requested=new URLSearchParams(window.location.search).get("category");
   if(requested&&categories.includes(requested))setCategory(requested);
  },[categories]);
- useEffect(()=>{
-  try{const parsed=JSON.parse(localStorage.getItem("jam-favorites")||"[]");setSaved(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==="string"):[]);}catch{setSaved([]);}
+ useLayoutEffect(()=>{
+  try{const parsed:unknown=JSON.parse(localStorage.getItem("jam-favorites")||"[]");setSaved(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==="string"):[]);}catch{setSaved([]);}
  },[]);
 
  const catalogueMax=Math.max(1000,...products.map(p=>p.price));

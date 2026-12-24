@@ -1130,3 +1130,13 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .product-screen .detail-image-open:focus-visible,.product-screen .gallery-arrow:focus-visible,.product-screen .product-gallery-thumbnails button:focus-visible,.product-zoom-overlay button:focus-visible{outline:2px solid #a9d8ed;outline-offset:3px}
 @media(max-width:480px){.product-zoom-overlay{padding:0}.product-zoom-stage{height:76dvh}.product-zoom-prev{left:10px}.product-zoom-next{right:10px}}
 @media(prefers-reduced-motion:reduce){.product-zoom-overlay *{scroll-behavior:auto}}
+
+
+/* Product detail refinement — catalogue-backed availability and quieter metadata */
+.detail-tags{flex-wrap:wrap;align-items:center}
+.detail-tags .detail-stock-in{background:#eaf3ee;color:#477b61}
+.detail-tags .detail-stock-out{background:#f5ece9;color:#a25f50}
+.detail-sku{display:flex;align-items:center;gap:7px;margin:-7px 0 17px;color:#899397;font-size:10px;letter-spacing:.02em}
+.detail-sku strong{color:#52666d;font-size:10px;font-weight:700}
+.product-screen-pending{min-height:100dvh;background:#fffefa}
+@media(min-width:700px){.product-screen-pending{min-height:calc(100dvh - 68px)}}

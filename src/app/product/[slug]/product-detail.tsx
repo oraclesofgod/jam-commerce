@@ -59,7 +59,7 @@ export default function ProductDetail({slug}:{slug:string}){
  }
  const selectedImage=gallery[Math.min(activeImage,gallery.length-1)]||product.image;
  return <main className="product-screen">
-  <section className="detail-visual" onTouchStart={event=>setTouchStart(event.touches[0]?.clientX??null)} onTouchEnd={event=>{if(touchStart===null)return;const delta=event.changedTouches[0]?.clientX-touchStart;if(Math.abs(delta)>48&&gallery.length>1)(delta<0?showNext:showPrevious)();setTouchStart(null);}}>
+  <section className="detail-visual" onTouchStart={event=>setTouchStart(event.touches[0]?.clientX??null)} onTouchEnd={event=>{if(touchStart===null)return;const endX=event.changedTouches[0]?.clientX;setTouchStart(null);if(endX===undefined)return;const delta=endX-touchStart;if(Math.abs(delta)>48&&gallery.length>1)(delta<0?showNext:showPrevious)();}}>
    <Image src={selectedImage} alt={product.name} fill priority sizes="(max-width:899px) 100vw, 52vw" className="detail-image"/>
    <button type="button" className="detail-image-open" onClick={()=>setZoomOpen(true)} aria-label="Open product image full screen"><Maximize2 size={17}/></button>
    <span className="detail-image-count">{String(activeImage+1).padStart(2,"0")} / {String(gallery.length).padStart(2,"0")}</span>

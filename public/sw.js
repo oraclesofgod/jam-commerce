@@ -1,5 +1,5 @@
-const CACHE_NAME = "jam-shell-v3";
-const BASE_PATH = "/jam-commerce";
+const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
+const CACHE_NAME = `jam-shell-v4${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,
@@ -38,10 +38,8 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(`${BASE_PATH}/`)) return;
 
-  // HTML must always be current when online. Never paint an old cached page
-  // and replace it after hydration; use cache only as an offline fallback.
   if (request.mode === "navigate") {
     const cachePromise = caches.open(CACHE_NAME);
     const networkPromise = cachePromise.then((cache) => updateCachedResponse(request, cache));
@@ -54,8 +52,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Next.js assets are content-hashed, so cache-first is safe for immutable
-  // build assets. The catalogue snapshot is refreshed network-first.
   if (url.pathname.endsWith("/catalog-snapshot.json")) {
     const cachePromise = caches.open(CACHE_NAME);
     const networkPromise = cachePromise.then((cache) => updateCachedResponse(request, cache));
@@ -67,10 +63,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (
-    url.pathname.includes("/_next/static/") ||
-    /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i
-  ) {
+  if (url.pathname.includes("/_next/static/") || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
     event.respondWith(caches.open(CACHE_NAME).then(async (cache) =>
       (await cache.match(request)) || (await updateCachedResponse(request, cache)) || Response.error()
     ));

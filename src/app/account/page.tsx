@@ -8,7 +8,7 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 type Mode = "signin" | "signup" | "forgot" | "reset";
 const AVATAR_KEY = "jam-profile-avatar";
 function accountRedirect(mode?: string) {
-  const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return `${window.location.origin}${basePath}${mode ? `/account/?mode=${mode}` : "/"}`;
 }
 function resizeAvatar(file: File): Promise<string> {
@@ -22,7 +22,7 @@ export default function AccountPage() {
   async function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");setError("");try{const supabase=getSupabaseBrowserClient();
     if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;if(avatar){try{localStorage.setItem(AVATAR_KEY,avatar);}catch{}}
       if(data.session){try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}window.location.assign(accountRedirect());return;}setMessage("Your account is ready. Confirm your email, then sign in on this device to finish setting up your profile photo.");
-    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;if(avatar)try{localStorage.setItem(AVATAR_KEY,avatar);}catch{};const basePath=process.env.NODE_ENV==="production"?"/jam-commerce":"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
+    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;if(avatar)try{localStorage.setItem(AVATAR_KEY,avatar);}catch{};const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
     }else if(mode==="forgot"){const {error:authError}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:accountRedirect("reset")});if(authError)throw authError;setMessage("If an account exists for that email, a password reset link will arrive shortly.");
     }else{const {error:authError}=await supabase.auth.updateUser({password});if(authError)throw authError;setMessage("Your password has been updated.");setPassword("");setMode("signin");}
   }catch(cause){setError(cause instanceof Error?cause.message:"We couldn't complete that request. Please try again.");}finally{setBusy(false);}}

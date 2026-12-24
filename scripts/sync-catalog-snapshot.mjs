@@ -18,7 +18,7 @@ const headers = {
 };
 
 const productQuery = new URLSearchParams({
-  select: "id,sku,slug,name,short_description,description,price_kobo,stock_quantity,is_published,is_featured,archived_at,categories(name),product_images(external_url,storage_path,alt_text,sort_order,is_primary)",
+  select: "id,sku,slug,name,short_description,description,price_kobo,stock_quantity,is_published,is_featured,archived_at,attributes,categories(name),product_images(external_url,storage_path,alt_text,sort_order,is_primary)",
   is_published: "eq.true",
   archived_at: "is.null",
   order: "is_featured.desc,created_at.desc",
@@ -71,12 +71,13 @@ const products = rows.map((row) => {
     price: Number(row.price_kobo) / 100,
     image: images[0] ?? "",
     images,
-    tag: row.is_featured ? "Featured" : "JAM selection",
+    tag: row.attributes?.demo_listing ? "Preview listing" : row.is_featured ? "Featured" : "JAM selection",
     category: category ?? "JAM collection",
     description: row.description ?? row.short_description ?? "",
     stockQuantity: Number(row.stock_quantity ?? 0),
     isPublished: !!row.is_published,
     isFeatured: !!row.is_featured,
+    demoListing: row.attributes?.demo_listing === true,
   };
 });
 

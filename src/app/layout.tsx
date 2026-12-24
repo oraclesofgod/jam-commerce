@@ -4,7 +4,7 @@ import FirstVisitWelcome from "@/components/first-visit-welcome";
 import PostSignupInstallPrompt from "@/components/post-signup-install-prompt";
 import "./globals.css";
 
-const basePath = process.env.NODE_ENV === "production" ? "/jam-commerce" : "";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const metadata: Metadata = {
   title: "JAM — Jomi's Aura & Mart",
   description: "Discover your signature scent and everyday essentials.",

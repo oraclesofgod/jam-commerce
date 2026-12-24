@@ -74,8 +74,10 @@ jobs:
             exit 1
           fi
 
-          asset_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --output /dev/null --write-out '%{http_code}' "${PUBLISHED_URL%/}$css_path" 2>&1)" || asset_status="000"
-          echo "Stylesheet URL: ${PUBLISHED_URL%/}$css_path"
+          origin="$(printf '%s' "$PUBLISHED_URL" | sed -E 's#^(https?://[^/]+).*#\1#')"
+          asset_url="${origin}$css_path"
+          asset_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --output /dev/null --write-out '%{http_code}' "$asset_url" 2>&1)" || asset_status="000"
+          echo "Stylesheet URL: $asset_url"
           echo "Stylesheet HTTP status: $asset_status"
           if [ "$asset_status" != "200" ]; then
             echo "::error::GitHub Pages returned the homepage but its referenced stylesheet failed."

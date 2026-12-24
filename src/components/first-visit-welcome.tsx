@@ -43,7 +43,6 @@ export default function FirstVisitWelcome() {
     <div className="jam-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="jam-welcome-title">
       <section className="jam-welcome-panel">
         <div className="jam-welcome-topline">
-          <span className="jam-welcome-monogram">J</span>
           <span className="jam-welcome-wordmark">JAM <i> / </i> JOMI’S AURA & MART</span>
           <span className="jam-welcome-edition">THE EXPERIENCE</span>
         </div>

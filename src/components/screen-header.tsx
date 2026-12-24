@@ -1,33 +1,37 @@
 "use client";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, ShoppingBag, UserRound } from "lucide-react";
-import { readCustomerIdentity } from "@/lib/customer-identity";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function ScreenHeader({ title, back = false, backHref = "/" }: { title: string; back?: boolean; backHref?: string }) {
   const [avatar, setAvatar] = useState("");
-
-  useLayoutEffect(() => {
-    const identity = readCustomerIdentity();
-    try {
-      setAvatar(identity?.avatar || localStorage.getItem("jam-profile-avatar") || "");
-    } catch {
-      setAvatar(identity?.avatar || "");
-    }
-  }, []);
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    import("@/lib/supabase/client")
-      .then(async ({ getSupabaseBrowserClient }) => {
-        const { data } = await getSupabaseBrowserClient().auth.getSession();
-        const remote = data.session?.user?.user_metadata?.avatar_url;
-        if (alive && remote) setAvatar(String(remote));
-      })
-      .catch(() => {});
+    let supabase: ReturnType<typeof getSupabaseBrowserClient>;
+    try { supabase = getSupabaseBrowserClient(); } catch {
+      setSignedIn(false); setAvatar("");
+      return () => { alive = false; };
+    }
+    supabase.auth.getSession().then(({ data }) => {
+      if (!alive) return;
+      const user = data.session?.user ?? null;
+      setSignedIn(Boolean(user));
+      setAvatar(typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
+    }).catch(() => {
+      if (alive) { setSignedIn(false); setAvatar(""); }
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!alive) return;
+      const user = session?.user ?? null;
+      setSignedIn(Boolean(user));
+      setAvatar(typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
+    });
     return () => {
       alive = false;
+      listener.subscription.unsubscribe();
     };
   }, []);
 
@@ -36,9 +40,13 @@ export default function ScreenHeader({ title, back = false, backHref = "/" }: { 
       {back ? (
         <Link href={backHref} className="screen-back" aria-label="Back"><ArrowLeft size={19} /></Link>
       ) : (
-        <div className="screen-mark">
-          {avatar ? <Image src={avatar} alt="Your profile" fill sizes="42px" className="screen-avatar-image" /> : <UserRound size={20} />}
-        </div>
+        signedIn ? (
+          <Link href="/profile/" className="screen-mark screen-account-link" aria-label="Your account">
+            {avatar ? <img src={avatar} alt="Your profile" className="screen-avatar-image" /> : <UserRound size={20} />}
+          </Link>
+        ) : (
+          <Link href="/account/" className="screen-account-signin"><UserRound size={17}/><span>Sign in</span></Link>
+        )
       )}
       <div><p className="eyebrow">JOMI’S AURA & MART</p><h1>{title}</h1></div>
       <Link href="/bag/" className="screen-action" aria-label="Shopping bag" title="Shopping bag"><ShoppingBag size={18} /></Link>

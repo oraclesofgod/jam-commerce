@@ -1525,3 +1525,62 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
     pointer-events:none;
   }
 }
+
+
+/* Shared customer dock: one viewport-anchored layout on every storefront route. */
+@media(max-width:899px){
+  .bottom-nav{
+    position:fixed!important;
+    z-index:100!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(calc(100vw - 32px),430px)!important;
+    max-width:calc(100vw - 32px)!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;
+    height:68px!important;
+    padding:7px 10px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-around!important;
+    gap:4px!important;
+    border:1px solid #E3E9E7!important;
+    border-radius:23px!important;
+    background:rgba(255,254,250,.97)!important;
+    box-shadow:0 12px 34px rgba(23,35,44,.16)!important;
+    backdrop-filter:blur(20px)!important;
+    -webkit-backdrop-filter:blur(20px)!important;
+  }
+  .bottom-nav .nav-item{
+    min-width:0!important;
+    flex:1 1 0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    padding:3px 2px!important;
+    font-size:10px!important;
+    font-weight:650!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+  .bottom-nav .nav-icon-wrap{
+    width:38px!important;
+    height:31px!important;
+    flex:0 0 auto;
+    border-radius:13px!important;
+  }
+  .bottom-nav .nav-item svg{width:21px!important;height:21px!important}
+}
+@media(max-width:360px){
+  .bottom-nav{width:calc(100vw - 24px)!important;padding-inline:6px!important}
+  .bottom-nav .nav-item{font-size:9px!important;gap:3px!important}
+  .bottom-nav .nav-icon-wrap{width:34px!important;height:29px!important}
+}
+@media(min-width:600px) and (max-width:899px){
+  .bottom-nav{width:min(calc(100vw - 40px),560px)!important}
+}
+/* Every route gets scroll clearance for the fixed dock, including nested account pages. */
+@media(max-width:899px){
+  .app-shell{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+}

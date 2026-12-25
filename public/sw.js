@@ -73,4 +73,5 @@ self.addEventListener("fetch", (event) => {
       if (response) return response;
       return (await (await cachePromise).match(request)) || Response.error();
     }));
-  }});
+  }
+});

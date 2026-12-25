@@ -1584,3 +1584,217 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 @media(max-width:899px){
   .app-shell{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
+
+
+/* JAM visual QA — seamless campaign colour transition and true circular account avatars. */
+@media (max-width: 899px) {
+  .app-shell:has(>.campaign) .campaign {
+    background: linear-gradient(108deg,
+      #1D2B34 0%,
+      #1D2B34 34%,
+      #243A47 48%,
+      #456F86 65%,
+      #8FB9D0 83%,
+      #B7D2E2 100%) !important;
+    border-color: #344D5A !important;
+    isolation: isolate;
+  }
+  .app-shell:has(>.campaign) .campaign-art {
+    width: 53% !important;
+    border: 0 !important;
+    background: transparent !important;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 12%, #000 38%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 12%, #000 38%);
+  }
+  .app-shell:has(>.campaign) .campaign-image {
+    object-fit: cover !important;
+    object-position: 52% center !important;
+    mix-blend-mode: normal !important;
+    filter: saturate(.96) contrast(1.08) brightness(1.01) !important;
+  }
+  .app-shell:has(>.campaign) .campaign-art:after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 auto 0 0 !important;
+    width: 58% !important;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(29,43,52,.98) 0%,
+      rgba(36,58,71,.82) 28%,
+      rgba(69,111,134,.42) 68%,
+      rgba(143,185,208,0) 100%) !important;
+  }
+  .app-shell:has(>.campaign) .campaign-glow {
+    display: block !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    opacity: .28 !important;
+    filter: blur(34px) !important;
+    background: linear-gradient(105deg, #1D2B34 0%, #456F86 58%, #B7D2E2 100%) !important;
+    pointer-events: none;
+  }
+  .app-shell:has(>.campaign) .campaign-copy {
+    z-index: 3;
+  }
+}
+
+/* Account photo: preserve the source ratio, crop once inside a fixed circular viewport. */
+.profile-screen .profile-avatar-wrap {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+  overflow: visible;
+}
+.profile-screen .profile-avatar-wrap .profile-avatar-large {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background: #E4EFF0;
+  box-shadow: 0 0 0 4px #F8FBFA;
+}
+.profile-screen .profile-avatar-wrap .profile-avatar-large > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center center;
+  border: 0;
+  border-radius: 50%;
+  transform: none;
+}
+.profile-screen .profile-avatar-edit {
+  z-index: 2;
+  right: -2px;
+  bottom: -2px;
+}
+.profile-header .avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
+  padding: 0;
+  line-height: 1;
+}
+.profile-header .avatar svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  flex: 0 0 auto;
+  transform: none;
+}
+@media (max-width: 390px) {
+  .profile-screen .profile-avatar-wrap,
+  .profile-screen .profile-avatar-wrap .profile-avatar-large {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    min-height: 68px;
+    flex-basis: 68px;
+  }
+}
+
+
+/* Shared avatar system — consistent account-photo rendering on every route. */
+.avatar,
+.profile-avatar-large,
+.screen-account-link,
+.control-customer-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 50%;
+  padding: 0;
+  isolation: isolate;
+}
+.avatar { width: 43px; height: 43px; }
+.profile-avatar-large { width: 76px; height: 76px; }
+.screen-account-link.screen-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+}
+.avatar-image,
+.screen-avatar-image,
+.profile-avatar-large > img,
+.control-customer-avatar img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center center;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  margin: 0;
+  transform: none;
+}
+.avatar > svg,
+.profile-avatar-large > svg,
+.screen-account-link > svg {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  transform: none;
+}
+.profile-avatar-wrap {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+}
+.profile-avatar-wrap .profile-avatar-large {
+  width: 100%;
+  height: 100%;
+}
+.profile-avatar-edit {
+  z-index: 3;
+}
+.control-customer-avatar {
+  width: 42px;
+  height: 42px;
+}
+@media (max-width: 390px) {
+  .profile-avatar-wrap,
+  .profile-avatar-large {
+    width: 68px;
+    height: 68px;
+  }
+  .profile-avatar-wrap {
+    flex-basis: 68px;
+    min-width: 68px;
+    min-height: 68px;
+  }
+}

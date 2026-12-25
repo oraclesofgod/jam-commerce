@@ -41,13 +41,36 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
 
-    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+    // iOS Safari has shown inconsistent rendering when the installed PWA's
+    // service worker serves a stale app shell. Keep Safari on the network path:
+    // unregister any older JAM worker and remove its shell caches. Native Safari
+    // still loads the fully styled storefront; only offline caching is disabled.
+    const iosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      && !(window as Window & { MSStream?: unknown }).MSStream;
+    if (iosSafari && "serviceWorker" in navigator) {
+      void (async () => {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations
+          .filter((registration) => new URL(registration.scope).pathname.startsWith("/jam-commerce/"))
+          .map((registration) => registration.unregister()));
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys
+            .filter((key) => key.startsWith("jam-shell-"))
+            .map((key) => caches.delete(key)));
+        }
+        // Reload once after releasing an already-controlling legacy worker.
+        const reloadKey = "jam-ios-worker-released-v1";
+        if (navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
+          sessionStorage.setItem(reloadKey, "1");
+          window.location.reload();
+        }
+      })().catch((error) => console.error("JAM Safari cache cleanup failed:", error));
+    } else if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
       navigator.serviceWorker.register(`${basePath}/sw.js`, { scope: `${basePath}/` })
         .then((registration) => registration.update())
-        .catch((error) => {
-          console.error("JAM offline support could not be registered:", error);
-        });
+        .catch((error) => console.error("JAM offline support could not be registered:", error));
     }
 
     return () => {

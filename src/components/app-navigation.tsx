@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LayoutGrid, Heart, CircleUserRound } from "lucide-react";
+import { House, Compass, Heart, UserRound } from "lucide-react";
 
 const items = [
   { href: "/", label: "Home", Icon: House },
-  { href: "/catalog/", label: "Discover", Icon: LayoutGrid },
+  { href: "/catalog/", label: "Discover", Icon: Compass },
   { href: "/favorites/", label: "Saved", Icon: Heart },
-  { href: "/profile/", label: "Account", Icon: CircleUserRound },
+  { href: "/profile/", label: "Account", Icon: UserRound },
 ];
 
 export default function AppNavigation() {
@@ -20,7 +20,7 @@ export default function AppNavigation() {
     <nav className="bottom-nav" aria-label="Main navigation">
       {items.map(({ href, label, Icon }) => (
         <Link key={href} className={activeHref === href ? "nav-item selected" : "nav-item"} href={href} aria-current={activeHref === href ? "page" : undefined}>
-          <span className="nav-icon-wrap"><Icon size={20} strokeWidth={1.8}/></span>
+          <span className="nav-icon-wrap"><Icon size={21} strokeWidth={1.75}/></span>
           <span>{label}</span>
         </Link>
       ))}

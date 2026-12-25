@@ -1363,3 +1363,62 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .control-customer-avatar{overflow:hidden}.control-customer-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 
 .settings-page-heading{padding:8px 3px 25px}.settings-page-heading h1{margin:4px 0 0;font-size:27px;letter-spacing:-.7px;color:#17232C}
+
+
+/* Final mobile storefront art direction: restore the hero as the visual anchor. */
+.app-shell:has(>.campaign) .campaign{
+  background:#202D35;border-color:#344650;color:#F8F7F4;
+  box-shadow:0 16px 38px #17232c20;
+}
+.app-shell:has(>.campaign) .campaign-copy{max-width:62%;width:62%}
+.app-shell:has(>.campaign) .campaign-kicker{color:#B9D2DC}
+.app-shell:has(>.campaign) .campaign h1{color:#F8F7F4}
+.app-shell:has(>.campaign) .campaign h1 em{color:#A9D8ED}
+.app-shell:has(>.campaign) .campaign-copy>p{color:#D1DDE0}
+.app-shell:has(>.campaign) .campaign-cta{background:#F8F7F4;color:#17232C;box-shadow:0 8px 22px #07151d45}
+.app-shell:has(>.campaign) .campaign-art{width:53%;border-radius:0 25px 25px 0}
+.app-shell:has(>.campaign) .campaign-art:after{
+  background:linear-gradient(90deg,#202D35 0%,#202D35D9 12%,#202D3552 42%,#202D3500 78%);
+}
+.app-shell:has(>.campaign) .campaign-image{
+  object-fit:cover;object-position:52% center;mix-blend-mode:normal;filter:saturate(1.08) contrast(1.1);
+}
+.app-shell:has(>.campaign) .campaign-glow{background:#5A8290;opacity:.16;filter:blur(28px)}
+
+/* The moving collections label must never squeeze or clip its heading. */
+.app-shell:has(>.campaign) .collection-ribbon{gap:10px;padding-inline:13px}
+.app-shell:has(>.campaign) .collection-ribbon>span{flex:0 0 auto;white-space:nowrap;font-size:8px;letter-spacing:1px}
+.app-shell:has(>.campaign) .collection-ribbon-window{flex:1 1 auto;width:0;min-width:0}
+.app-shell:has(>.campaign) .collection-ribbon-track{gap:24px}
+.app-shell:has(>.campaign) .collection-ribbon-track>span{gap:11px;font-size:9px}
+
+/* Product badges show useful merchandising context, never internal demo status. */
+.app-shell:has(>.campaign) .arrivals .product-tag{
+  border:1px solid #FFFFFFB8;background:#FFFEFAF2;color:#34434A;
+  font-size:9px;font-weight:750;letter-spacing:.45px;text-transform:uppercase;box-shadow:0 3px 12px #17232c12;
+}
+.app-shell:has(>.campaign) .arrivals .product-photo{aspect-ratio:.82;background:#E9E8E3}
+.app-shell:has(>.campaign) .arrivals .product-meta{min-height:66px;align-items:flex-start}
+.app-shell:has(>.campaign) .arrivals .product-name{font-size:13px}
+.app-shell:has(>.campaign) .arrivals .product-meta p{font-size:10px;line-height:1.45}
+.app-shell:has(>.campaign) .arrivals .product-meta>strong{font-size:12px}
+
+/* Keep the floating dock from masking the final rows of the storefront. */
+.app-shell:has(>.campaign){padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+.app-shell:has(>.campaign) .bottom-nav{
+  height:66px;bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 36px),410px);
+  padding:6px 10px;border-radius:23px;background:rgba(255,254,250,.97);box-shadow:0 10px 30px #17232c1c;
+}
+.app-shell:has(>.campaign) .bottom-nav .nav-item{gap:4px;font-size:9px}
+.app-shell:has(>.campaign) .bottom-nav .nav-item svg{width:20px;height:20px}
+
+@media(max-width:390px){
+  .app-shell:has(>.campaign) .campaign-copy{width:65%;max-width:65%}
+  .app-shell:has(>.campaign) .campaign-art{width:49%}
+  .app-shell:has(>.campaign) .campaign h1{font-size:33px}
+  .app-shell:has(>.campaign) .collection-ribbon>span{font-size:7px;letter-spacing:.75px}
+  .app-shell:has(>.campaign) .collection-ribbon-track>span{font-size:8px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-shell:has(>.campaign) .campaign-image,.app-shell:has(>.campaign) .arrivals .product-photo img{transition:none}
+}

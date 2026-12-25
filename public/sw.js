@@ -63,7 +63,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.includes("/_next/static/") || /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
+  if (url.pathname.includes("/_next/static/") || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
     // Prefer current deployed assets; use cached files only when offline.
     // The v6 cache invalidates older iOS service-worker asset caches.
     const cachePromise = caches.open(CACHE_NAME);

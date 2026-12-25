@@ -101,7 +101,7 @@ async function fetchCatalog(): Promise<CatalogSnapshot> {
       price: Number(row.price_kobo) / 100,
       image: images[0] ?? "",
       images,
-      tag: row.attributes?.demo_listing ? "Preview listing" : row.is_featured ? "Featured" : "JAM selection",
+      tag: row.attributes?.demo_listing ? (category ?? "JAM selection") : row.is_featured ? "Featured" : "JAM selection",
       category: category ?? "JAM collection",
       description: row.description ?? row.short_description ?? "",
       stockQuantity: Number(row.stock_quantity ?? 0),

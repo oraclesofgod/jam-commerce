@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
-const CACHE_NAME = `jam-shell-v5${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `jam-shell-v6${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,
@@ -63,9 +63,14 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.includes("/_next/static/") || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(caches.open(CACHE_NAME).then(async (cache) =>
-      (await cache.match(request)) || (await updateCachedResponse(request, cache)) || Response.error()
-    ));
-  }
-});
+  if (url.pathname.includes("/_next/static/") || /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname)) {
+    // Prefer current deployed assets; use cached files only when offline.
+    // The v6 cache invalidates older iOS service-worker asset caches.
+    const cachePromise = caches.open(CACHE_NAME);
+    const networkPromise = cachePromise.then((cache) => updateCachedResponse(request, cache));
+    event.waitUntil(networkPromise.then(() => undefined));
+    event.respondWith(networkPromise.then(async (response) => {
+      if (response) return response;
+      return (await (await cachePromise).match(request)) || Response.error();
+    }));
+  }});

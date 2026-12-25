@@ -76,16 +76,22 @@ jobs:
 
           origin="$(printf '%s' "$PUBLISHED_URL" | sed -E 's#^(https?://[^/]+).*#\1#')"
           asset_url="${origin}$css_path"
-          asset_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --output /dev/null --write-out '%{http_code}' "$asset_url" 2>&1)" || asset_status="000"
+          asset_headers="$(mktemp)"
+          asset_body="$(mktemp)"
+          asset_status="$(curl --location --silent --show-error --connect-timeout 15 --max-time 45 --dump-header "$asset_headers" --output "$asset_body" --write-out '%{http_code}' "$asset_url" 2>&1)" || asset_status="000"
+          content_type="$(grep -i '^content-type:' "$asset_headers" | tail -n 1 | tr -d '\r' || true)"
           echo "Stylesheet URL: $asset_url"
           echo "Stylesheet HTTP status: $asset_status"
-          if [ "$asset_status" != "200" ]; then
-            echo "::error::GitHub Pages returned the homepage but its referenced stylesheet failed."
-            echo "RESULT=asset_failed (HTTP $asset_status)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Stylesheet content type: $content_type"
+          if [ "$asset_status" != "200" ] || ! printf '%s' "$content_type" | grep -Eqi 'text/css' || grep -Eqi '<!doctype html|<html' "$asset_body" || [ ! -s "$asset_body" ]; then
+            echo "::error::Published stylesheet is missing, empty, HTML, or has an invalid MIME type."
+            echo "Response headers:"
+            cat "$asset_headers" || true
+            echo "RESULT=css_asset_invalid (HTTP $asset_status; $content_type)" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          echo "GitHub Pages homepage and stylesheet both returned HTTP 200."
-          echo "RESULT=homepage_200_and_css_200" >> "$GITHUB_STEP_SUMMARY"
+          echo "GitHub Pages homepage and valid CSS stylesheet both returned successfully."
+          echo "RESULT=homepage_200_and_valid_css" >> "$GITHUB_STEP_SUMMARY"
       - name: Diagnose GitHub Pages DNS and IP-family reachability
         continue-on-error: true
         shell: bash

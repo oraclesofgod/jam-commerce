@@ -1516,3 +1516,12 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
   .app-shell:has(>.campaign) .arrivals .product-meta p{font-size:10px;margin-top:4px}
   .app-shell:has(>.campaign) .arrivals .product-meta>strong{font-size:11px}
 }
+
+@media(max-width:430px){
+  .app-shell:has(>.campaign) .campaign-art:after{
+    content:""!important;display:block!important;position:absolute;inset:0 auto 0 0!important;
+    width:22%!important;
+    background:linear-gradient(90deg,#1D2B34 0%,#1D2B34A8 32%,#1D2B3400 100%)!important;
+    pointer-events:none;
+  }
+}

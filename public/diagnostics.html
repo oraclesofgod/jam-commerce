@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17232c"><title>JAM Diagnostics</title>
+<style>
+:root{color-scheme:light;--ink:#17232c;--muted:#68747b;--line:#e5e9eb;--paper:#f6f7f6;--blue:#dcebf2;--pink:#f7e8ee;--good:#16764b;--bad:#b42318;--warn:#946200}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:24px 14px 48px}
+main{max-width:780px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.mark{font-weight:800;letter-spacing:.16em;font-size:13px}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 9px}
+h1{font-size:clamp(27px,6vw,40px);letter-spacing:-.04em;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 22px;max-width:650px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.btn{appearance:none;border:0;border-radius:13px;padding:12px 16px;background:var(--ink);color:white;font:600 13px inherit;cursor:pointer}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.card h2{font-size:15px;margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #f0f2f3;font-size:13px}.row:first-of-type{border-top:0}.value{font-weight:600;text-align:right;overflow-wrap:anywhere;max-width:65%}.status{display:inline-flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#9aa4aa}.pass .dot{background:var(--good)}.fail .dot{background:var(--bad)}.warn .dot{background:var(--warn)}
+#summary{font-weight:650}.small{font-size:12px;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f8;padding:12px;border-radius:12px;font:12px/1.5 ui-monospace,monospace;max-height:360px;overflow:auto}
+footer{color:var(--muted);font-size:11px;margin-top:20px}
+</style></head>
+<body><main>
+<div class="top"><div class="mark">JAM / SYSTEM CHECK</div><span class="tag">TEMPORARY DIAGNOSTIC MODE</span></div>
+<h1>Storefront diagnostics</h1>
+<p class="intro">This page checks whether GitHub Pages is reachable, whether the published storefront and its local assets respond correctly, and whether browser services may be interfering. It does not change device settings or expose account credentials.</p>
+<div class="actions"><button class="btn" id="run">Run diagnostics</button><button class="btn secondary" id="copy">Copy report</button><button class="btn secondary" id="download">Download report</button></div>
+<section class="card"><h2>Overall result</h2><div id="summary" class="status"><span class="dot"></span>Waiting to run checks</div><p class="small" id="timestamp">No diagnostic run yet.</p></section>
+<section class="card"><h2>Environment</h2><div id="environment"></div></section>
+<section class="card"><h2>Connectivity and published files</h2><div id="checks"></div></section>
+<section class="card"><h2>Browser services</h2><div id="services"></div></section>
+<section class="card"><h2>Detailed report</h2><pre id="details">Run diagnostics to generate a report.</pre></section>
+<footer>JAM temporary diagnostic utility. Diagnostic data stays in this browser unless you choose to copy or download it. No passwords, session tokens, or Supabase keys are collected.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const basePath="/jam-commerce", origin=location.origin, home=origin+basePath+"/";
+let report=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function row(label,value,status){return '<div class="row"><span>'+esc(label)+'</span><span class="value status '+(status||"")+'">'+(status?'<i class="dot"></i>':"")+esc(value)+'</span></div>'}
+function paint(id,items){$(id).innerHTML=items.map(x=>row(x.label,x.value,x.status)).join("")}
+async function timedFetch(url,options={},timeout=12000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{return await fetch(url,{...options,signal:controller.signal,cache:"no-store",credentials:"omit"})}
+ finally{clearTimeout(timer)}
+}
+async function run(){
+ $("run").disabled=true;$("summary").className="status";$("summary").innerHTML='<i class="dot"></i>Running checks…';
+ const started=new Date(), checks=[],services=[],errors=[];
+ const add=(label,value,status)=>checks.push({label,value:String(value),status});
+ const env=[
+ {label:"Browser",value:navigator.userAgent},
+ {label:"Platform",value:navigator.platform||"Not reported"},
+ {label:"Online state",value:navigator.onLine?"Online":"Offline",status:navigator.onLine?"pass":"fail"},
+ {label:"Viewport",value:innerWidth+" × "+innerHeight},
+ {label:"Current address",value:location.href},
+ {label:"Secure context",value:isSecureContext?"Yes":"No",status:isSecureContext?"pass":"warn"}
+ ];
+ try{
+  const r=await timedFetch(home);
+  add("Storefront document", "HTTP "+r.status+" "+r.statusText, r.ok?"pass":"fail");
+  const html=await r.text();
+  add("HTML response",html.trim().toLowerCase().startsWith("<!doctype html")||html.includes("<html")?"HTML document received":"Response is not recognisable HTML",html.includes("<html")?"pass":"fail");
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const assets=[...new Set([...doc.querySelectorAll('script[src],link[rel="stylesheet"][href],img[src]')].map(el=>el.src||el.href).filter(u=>u&&new URL(u,home).origin===origin))];
+  add("Local assets discovered",assets.length,assets.length?"pass":"warn");
+  let ok=0,bad=0;
+  for(const asset of assets){
+   try{const ar=await timedFetch(asset,{method:"HEAD"},10000);if(ar.ok)ok++;else{bad++;errors.push("Asset HTTP "+ar.status+": "+asset)}}
+   catch(e){bad++;errors.push("Asset request failed: "+asset+" ("+e.name+")")}
+  }
+  add("Local assets responding",ok+" passed / "+bad+" failed",bad?"fail":"pass");
+  const pageTitle=doc.title||"Not found";
+  add("Published page title",pageTitle,pageTitle.includes("JAM")?"pass":"warn");
+  const missingBase=[...doc.querySelectorAll('a[href]')].map(a=>a.getAttribute("href")).filter(h=>h&&h.startsWith("/")&&!h.startsWith("//")&&!h.startsWith(basePath+"/")&&h!==basePath);
+  add("Root-relative links missing Pages prefix",missingBase.length,missingBase.length?"fail":"pass");
+ }catch(e){add("Storefront document","Could not fetch: "+e.name+" — "+e.message,"fail");errors.push("Storefront fetch error: "+e.stack)}
+ try{
+  const r=await timedFetch(home+"manifest.webmanifest");
+  add("PWA manifest","HTTP "+r.status,r.ok?"pass":"warn");
+ }catch(e){add("PWA manifest","Request failed: "+e.name,"warn")}
+ try{
+  if("serviceWorker" in navigator){
+   const regs=await navigator.serviceWorker.getRegistrations();
+   services.push({label:"Service worker support",value:"Available",status:"pass"});
+   services.push({label:"Registered workers",value:regs.length+" ("+regs.map(x=>new URL(x.scope).pathname).join(", ")+")",status:regs.length?"warn":"pass"});
+   services.push({label:"Active controller",value:navigator.serviceWorker.controller?"Yes":"No",status:"pass"});
+  }else services.push({label:"Service worker support",value:"Unavailable",status:"warn"});
+ }catch(e){services.push({label:"Service worker inspection",value:"Failed: "+e.message,status:"warn"})}
+ try{
+  if("caches" in window){const keys=await caches.keys();services.push({label:"Cache Storage",value:keys.length?keys.join(", "):"No caches",status:"pass"})}
+  else services.push({label:"Cache Storage",value:"Unavailable",status:"warn"});
+ }catch(e){services.push({label:"Cache Storage",value:"Inspection failed: "+e.message,status:"warn"})}
+ try{localStorage.setItem("__jam_diag_test","1");localStorage.removeItem("__jam_diag_test");services.push({label:"Local storage",value:"Available",status:"pass"})}
+ catch(e){services.push({label:"Local storage",value:"Blocked: "+e.name,status:"warn"})}
+ const failed=checks.filter(x=>x.status==="fail").length;
+ const warnings=checks.filter(x=>x.status==="warn").length+services.filter(x=>x.status==="warn").length;
+ const result={application:"JAM",diagnosticVersion:1,startedAt:started.toISOString(),completedAt:new Date().toISOString(),url:location.href,environment:env,checks,services,errors,summary:{failed,warnings,passed:checks.filter(x=>x.status==="pass").length}};
+ report=result;
+ paint("environment",env);paint("checks",checks);paint("services",services);
+ $("summary").className="status "+(failed?"fail":warnings?"warn":"pass");
+ $("summary").innerHTML='<i class="dot"></i>'+(failed?failed+" failing check(s)":warnings?"Completed with "+warnings+" warning(s)":"All tested checks passed");
+ $("timestamp").textContent="Completed "+new Date().toLocaleString();
+ $("details").textContent=JSON.stringify(result,null,2);
+ $("run").disabled=false;
+}
+$("run").addEventListener("click",run);
+$("copy").addEventListener("click",async()=>{if(!report){await run()}try{await navigator.clipboard.writeText(JSON.stringify(report,null,2));$("copy").textContent="Copied"}catch(e){$("details").textContent+="\n\nClipboard unavailable. Select and copy this report manually."}});
+$("download").addEventListener("click",async()=>{if(!report){await run()}const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="jam-diagnostics-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";a.click();URL.revokeObjectURL(url)});
+run();
+})();
+</script></body></html>

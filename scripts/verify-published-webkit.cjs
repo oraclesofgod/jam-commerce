@@ -16,7 +16,7 @@ if (!publishedUrl) {
 
 const base = new URL(publishedUrl.endsWith("/") ? publishedUrl : publishedUrl + "/");
 const basePath = base.pathname.replace(/\/$/, "");
-const routes = [ "", "catalog/", "account/", "bag/", "favorites/" ];
+const routes = [ "", "catalog/", "account/", "bag/", "favorites/", "diagnostics.html" ];
 const failures = [];
 
 (async () => {
@@ -66,6 +66,16 @@ const failures = [];
 
         const bodyText = await page.locator("body").innerText().catch(() => "");
         if (bodyText.trim().length < 20) routeFailures.push("page body is empty or unexpectedly short");
+        if (route === "diagnostics.html") {
+          await page.waitForFunction(() => {
+            const summary = document.querySelector("#summary")?.textContent || "";
+            return !summary.includes("Waiting to run") && !summary.includes("Running checks");
+          }, { timeout: 20000 });
+          const reportText = await page.locator("#details").innerText().catch(() => "");
+          if (!reportText.includes("diagnosticVersion") || !reportText.includes("environment")) {
+            routeFailures.push("diagnostic page did not generate its structured report");
+          }
+        }
 
         const badLinks = await page.locator("a[href]").evaluateAll((anchors, prefix) => {
           return anchors.map((a) => a.getAttribute("href")).filter((href) => {

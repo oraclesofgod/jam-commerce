@@ -49,10 +49,19 @@ export function PwaProvider({ children }: { children: ReactNode }) {
       && !(window as Window & { MSStream?: unknown }).MSStream;
     if (iosSafari && "serviceWorker" in navigator) {
       void (async () => {
+        const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+        // Match the actual deployment scope: GitHub Pages uses /jam-commerce/,
+        // while Vercel uses /. The old hard-coded Pages-only check left a
+        // root-scoped Vercel worker active in iOS Safari.
+        const expectedScopePath = `${basePath}/`;
         const registrations = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(registrations
-          .filter((registration) => new URL(registration.scope).pathname.startsWith("/jam-commerce/"))
-          .map((registration) => registration.unregister()));
+        const jamRegistrations = registrations.filter(
+          (registration) => new URL(registration.scope).pathname === expectedScopePath
+        );
+        const unregisterResults = await Promise.all(
+          jamRegistrations.map((registration) => registration.unregister())
+        );
+        const releasedJamWorker = unregisterResults.some(Boolean);
         if ("caches" in window) {
           const keys = await caches.keys();
           await Promise.all(keys
@@ -61,7 +70,7 @@ export function PwaProvider({ children }: { children: ReactNode }) {
         }
         // Reload once after releasing an already-controlling legacy worker.
         const reloadKey = "jam-ios-worker-released-v1";
-        if (navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
+        if (releasedJamWorker && navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
           sessionStorage.setItem(reloadKey, "1");
           window.location.reload();
         }

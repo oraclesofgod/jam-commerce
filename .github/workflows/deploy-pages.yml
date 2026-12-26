@@ -37,7 +37,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    # Playwright 1.58 WebKit binaries do not support Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - id: deployment

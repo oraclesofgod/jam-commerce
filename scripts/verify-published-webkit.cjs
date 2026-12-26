@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 "use strict";
 
-const { chromium } = require("node:process");
 const path = require("node:path");
 
 if (!process.env.PLAYWRIGHT_MODULE_PATH) {

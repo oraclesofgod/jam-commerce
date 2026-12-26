@@ -178,7 +178,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className="app-shell">
+    <main className="app-shell is-home-storefront">
       <header className="profile-header">
         <div className="profile-left">
           {signedIn ? <Link href="/profile/" className="avatar profile-avatar-link" aria-label="Your account">

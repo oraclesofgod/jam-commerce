@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import BrandMark from "@/components/brand-mark";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -22,7 +23,7 @@ export default function AccountPage() {
   }catch(cause){setError(cause instanceof Error?cause.message:"We couldn't complete that request. Please try again.");}finally{setBusy(false);}}
   const titles:Record<Mode,string>={signin:"Welcome back.",signup:"Make it yours.",forgot:"Reset your password.",reset:"Choose a new password."};
   return <main className="app-shell inner-screen account-screen">
-    <header className="screen-header"><Link href="/" className="screen-back" aria-label="Back to shopping"><ArrowLeft size={19}/></Link><div><img className="screen-brand-logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/jam-mark-black.svg`} alt="JAM" width="64" height="44" /><h1>Your JAM account</h1></div></header>
+    <header className="screen-header"><Link href="/" className="screen-back" aria-label="Back to shopping"><ArrowLeft size={19}/></Link><div><BrandMark className="screen-brand-logo" /><h1>Your JAM account</h1></div></header>
     <>
       <section className="account-intro">
         <p className="eyebrow">{mode==="signup"?"YOUR PERSONAL SPACE":mode==="forgot"?"ACCOUNT RECOVERY":mode==="reset"?"SECURE PASSWORD UPDATE":"JAM MEMBER ACCESS"}</p><h2>{titles[mode]}</h2><p>{mode==="signup"?"Create your account and keep your details, favourites and orders together.":mode==="forgot"?"Enter your email and we'll send a secure reset link if an account exists.":mode==="reset"?"Your secure reset link has brought you here.":"Your personal edit, saved favourites and order history are waiting. Sign in to pick up where you left off."}</p>

@@ -2012,3 +2012,13 @@ html[data-theme="dark"] select{color:var(--ink)}
  .theme-preference{gap:8px;padding:12px 10px}
  .theme-switch button{padding:8px 7px}
 }
+
+
+/* Adaptive JAM identity assets */
+.jam-brand-mark{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.jam-brand-mark img{display:block;width:100%;height:auto;object-fit:contain}
+.jam-brand-mark-dark{display:none!important}
+html[data-theme="dark"] .jam-brand-mark-light{display:none!important}
+html[data-theme="dark"] .jam-brand-mark-dark{display:block!important}
+.home-brand-logo .jam-brand-mark{width:72px;height:49px}
+.control-top-brand .jam-brand-mark{width:48px;height:33px}

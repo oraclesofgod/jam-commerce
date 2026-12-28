@@ -1869,3 +1869,146 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
     height:38px;
   }
 }
+
+
+/* JAM appearance system — persistent light and dark themes */
+:root{
+  color-scheme:light;
+  --paper:#F8F7F4;
+  --ink:#17232C;
+  --muted:#858D91;
+  --line:#E7E9E7;
+  --jam-surface:#F1F3F2;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#151B20;
+  --ink:#F1F3F2;
+  --muted:#A2ADB2;
+  --line:#303A40;
+  --espresso:#10171C;
+  --jam-surface:#202A30;
+  --jam-blue-deep:#83BDD5;
+}
+html[data-theme="dark"],html[data-theme="dark"] body{
+  background:#0D1317;
+  color:var(--ink);
+}
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .product-screen{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .profile-name,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .product-name,
+html[data-theme="dark"] .product-meta strong,
+html[data-theme="dark"] .screen-header h1,
+html[data-theme="dark"] .settings-page-heading h1,
+html[data-theme="dark"] .settings-copy strong,
+html[data-theme="dark"] .catalog-intro h2,
+html[data-theme="dark"] .detail-title-row h1,
+html[data-theme="dark"] .detail-title-row>strong,
+html[data-theme="dark"] .profile-menu-row,
+html[data-theme="dark"] .checkout-section,
+html[data-theme="dark"] .checkout-section-title h2,
+html[data-theme="dark"] .checkout-summary,
+html[data-theme="dark"] .bag-total{color:var(--ink)}
+html[data-theme="dark"] .icon-button,
+html[data-theme="dark"] .screen-action,
+html[data-theme="dark"] .screen-back,
+html[data-theme="dark"] .checkout-back,
+html[data-theme="dark"] .category-pill,
+html[data-theme="dark"] .search-field,
+html[data-theme="dark"] .detail-tags span,
+html[data-theme="dark"] .detail-option>button,
+html[data-theme="dark"] .quantity button,
+html[data-theme="dark"] .empty-icon,
+html[data-theme="dark"] .profile-menu-icon,
+html[data-theme="dark"] .settings-icon{
+  background:#263138;color:#E8EEF0;
+}
+html[data-theme="dark"] .category-pill.active{background:#A9D8ED;color:#17232C}
+html[data-theme="dark"] .product-photo{background:#263138}
+html[data-theme="dark"] .favorite{background:#17232C;color:#F1F3F2}
+html[data-theme="dark"] .product-tag{background:#17232C;color:#F1F3F2}
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .bag-total,
+html[data-theme="dark"] .checkout-summary,
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .theme-preference,
+html[data-theme="dark"] .profile-brand{
+  background:#202A30;color:var(--ink);
+}
+html[data-theme="dark"] .profile-menu-row,
+html[data-theme="dark"] .settings-row{border-color:var(--line)}
+html[data-theme="dark"] .bottom-nav{
+  background:#182127;border-color:#303A40;box-shadow:0 12px 40px #0005;
+}
+html[data-theme="dark"] .nav-item.selected{color:#A9D8ED}
+html[data-theme="dark"] .nav-item.selected svg{fill:#A9D8ED;stroke:#A9D8ED}
+html[data-theme="dark"] .nav-item.selected svg path:not(:first-child){stroke:#17232C}
+html[data-theme="dark"] .detail-back,
+html[data-theme="dark"] .detail-heart{background:#202A30;color:#F1F3F2}
+html[data-theme="dark"] .brand-note{background:#24343C;color:#F1F3F2}
+html[data-theme="dark"] .brand-note>span,
+html[data-theme="dark"] .brand-note p em,
+html[data-theme="dark"] .catalog-intro h2 em{color:#A9D8ED}
+html[data-theme="dark"] .brand-note a,
+html[data-theme="dark"] .empty-state a{color:#F1F3F2}
+html[data-theme="dark"] .checkout-section{background:#1B242A;border-color:var(--line)}
+html[data-theme="dark"] .checkout-summary{background:#202A30}
+html[data-theme="dark"] .delivery-form input,
+html[data-theme="dark"] .delivery-form textarea,
+html[data-theme="dark"] .delivery-form select,
+html[data-theme="dark"] .search-field input{
+  background:#202A30;color:#F1F3F2;border-color:#3A474E;
+}
+html[data-theme="dark"] .delivery-form input::placeholder,
+html[data-theme="dark"] .delivery-form textarea::placeholder,
+html[data-theme="dark"] .search-field input::placeholder{color:#9BA8AE}
+html[data-theme="dark"] .checkout-item{border-color:var(--line)}
+html[data-theme="dark"] .checkout-button{background:#A9D8ED;color:#17232C}
+html[data-theme="dark"] .bag-add{background:#263138;color:#F1F3F2}
+html[data-theme="dark"] .settings-note,
+html[data-theme="dark"] .settings-intro p:last-child,
+html[data-theme="dark"] .settings-copy small{color:#A2ADB2}
+html[data-theme="dark"] .settings-coming-soon{color:#A9D8ED}
+html[data-theme="dark"] .settings-row-disabled{opacity:.72}
+html[data-theme="dark"] .theme-switch{background:#12191E}
+html[data-theme="dark"] .theme-switch button{color:#A2ADB2}
+html[data-theme="dark"] .theme-switch button.active{background:#A9D8ED;color:#17232C}
+html[data-theme="dark"] .screen-mark{background:#263138;color:#A9D8ED}
+html[data-theme="dark"] .profile-avatar-large{background:#3B3038;color:#F0C5D0}
+html[data-theme="dark"] .account-submit{background:#A9D8ED;color:#17232C}
+html[data-theme="dark"] .detail-divider,
+html[data-theme="dark"] .detail-option,
+html[data-theme="dark"] .product-details-panel{border-color:var(--line)}
+html[data-theme="dark"] .purchase-bar{background:#151D22E8;border-top:1px solid #303A40}
+html[data-theme="dark"] .review-card{background:#202A30;color:#F1F3F2}
+html[data-theme="dark"] .review-address{background:#263138}
+html[data-theme="dark"] .review-address span{color:#A2ADB2}
+html[data-theme="dark"] .profile-menu-row>svg{color:#89979E}
+html[data-theme="dark"] .control-room,
+html[data-theme="dark"] [class*="control-"]{color:var(--ink)}
+html[data-theme="dark"] [class*="control-card"],
+html[data-theme="dark"] [class*="control-panel"],
+html[data-theme="dark"] [class*="control-section"]{background:#202A30;border-color:var(--line)}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{color:var(--ink)}
+.theme-preference{
+  display:flex;align-items:center;gap:12px;padding:15px 14px;
+  border-radius:17px;background:#F0EEEA;margin:0 0 10px;
+}
+.theme-preference .settings-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.theme-preference .settings-copy strong{font-size:12px}
+.theme-preference .settings-copy small{font-size:10px;color:var(--muted)}
+.theme-switch{display:flex;align-items:center;gap:3px;padding:3px;border-radius:22px;background:#E3E6E5}
+.theme-switch button{
+  display:flex;align-items:center;gap:5px;border:0;border-radius:18px;
+  padding:8px 10px;background:transparent;color:#58666D;font:inherit;
+  font-size:10px;font-weight:600;cursor:pointer;
+}
+.theme-switch button.active{background:#17232C;color:#FFFEFA;box-shadow:0 2px 7px #17232C22}
+@media(max-width:370px){
+ .theme-preference{gap:8px;padding:12px 10px}
+ .theme-switch button{padding:8px 7px}
+}

@@ -2167,3 +2167,14 @@ html[data-theme="dark"] .control-top-brand {
 html[data-theme="dark"] .control-top-brand > span:last-child {
   color: #A2ADB2;
 }
+
+
+.settings-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.settings-page-heading > div { min-width: 0; }
+.settings-page-heading .screen-brand-logo { flex: 0 0 58px; }
+html[data-theme="dark"] .settings-page-heading h1 { color: #F1F3F2; }
+html[data-theme="dark"] .settings-page-heading .eyebrow { color: #A2ADB2; }

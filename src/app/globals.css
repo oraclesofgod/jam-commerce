@@ -2022,3 +2022,100 @@ html[data-theme="dark"] .jam-brand-mark-light{display:none!important}
 html[data-theme="dark"] .jam-brand-mark-dark{display:block!important}
 .home-brand-logo .jam-brand-mark{width:72px;height:49px}
 .control-top-brand .jam-brand-mark{width:48px;height:33px}
+
+
+/* Theme-complete surfaces: cards, nested controls and page-level branding. */
+html[data-theme="dark"] .settings-list,
+html[data-theme="dark"] .settings-note,
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .theme-preference,
+html[data-theme="dark"] .theme-switch,
+html[data-theme="dark"] .settings-icon,
+html[data-theme="dark"] .profile-menu,
+html[data-theme="dark"] .profile-screen .profile-card,
+html[data-theme="dark"] .profile-screen .profile-menu,
+html[data-theme="dark"] .empty-icon,
+html[data-theme="dark"] .search-field,
+html[data-theme="dark"] .catalog-sort-trigger,
+html[data-theme="dark"] .catalog-sort-icon {
+  background-color: #202A30;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .settings-list {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+html[data-theme="dark"] .theme-preference {
+  background: #202A30;
+  border: 1px solid var(--line);
+}
+html[data-theme="dark"] .theme-switch {
+  background: #11191E;
+  border: 1px solid #354149;
+}
+html[data-theme="dark"] .theme-switch button {
+  background: transparent;
+  color: #C2CDD1;
+}
+html[data-theme="dark"] .theme-switch button.active {
+  background: #A9D8ED;
+  color: #17232C;
+}
+html[data-theme="dark"] .settings-intro h2,
+html[data-theme="dark"] .settings-note p,
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .settings-copy strong,
+html[data-theme="dark"] .profile-screen .profile-card h2,
+html[data-theme="dark"] .profile-screen .profile-menu-row,
+html[data-theme="dark"] .catalog-sort-trigger strong,
+html[data-theme="dark"] .search-field input {
+  color: var(--ink);
+}
+html[data-theme="dark"] .settings-intro h2 em,
+html[data-theme="dark"] .settings-note>span {
+  color: #A9D8ED;
+}
+html[data-theme="dark"] .settings-icon,
+html[data-theme="dark"] .profile-menu-icon {
+  background: #26343B;
+  color: #A9D8ED;
+}
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .profile-menu-row {
+  border-color: var(--line);
+}
+html[data-theme="dark"] .screen-action,
+html[data-theme="dark"] .screen-back,
+html[data-theme="dark"] .checkout-back,
+html[data-theme="dark"] .icon-button {
+  background: #26343B;
+  color: #F1F3F2;
+}
+html[data-theme="dark"] .screen-brand-logo .jam-brand-mark-light,
+html[data-theme="dark"] .jam-welcome-logo .jam-brand-mark-light {
+  display: none !important;
+}
+.screen-brand-logo.jam-brand-mark { width: 58px; height: 39px; margin: 0 0 3px; }
+.jam-profile-heading .screen-brand-logo.jam-brand-mark { width: 64px; height: 44px; }
+html[data-theme="dark"] .control-room,
+html[data-theme="dark"] .control-workspace,
+html[data-theme="dark"] .control-top,
+html[data-theme="dark"] .control-dock {
+  background-color: #0D1317;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] [class*="control-card"],
+html[data-theme="dark"] [class*="control-panel"],
+html[data-theme="dark"] [class*="control-section"],
+html[data-theme="dark"] [class*="control-manager"],
+html[data-theme="dark"] [class*="control-table"],
+html[data-theme="dark"] [class*="control-summary"] {
+  background-color: #202A30;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .control-top-brand>span { color: #A2ADB2; }
+html[data-theme="dark"] .control-dock a { color: #A2ADB2; }
+html[data-theme="dark"] .control-dock a.active { color: #A9D8ED; }

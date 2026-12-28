@@ -50,12 +50,17 @@ jobs:
       - name: Install pinned WebKit browser test runtime
         run: |
           npm install --prefix /tmp/jam-playwright --no-save playwright@1.58.2
-          /tmp/jam-playwright/node_modules/.bin/playwright install --with-deps webkit
+          /tmp/jam-playwright/node_modules/.bin/playwright install --with-deps webkit chromium
       - name: Verify published JAM in mobile WebKit
         env:
           PLAYWRIGHT_MODULE_PATH: /tmp/jam-playwright/node_modules/playwright
           PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
         run: node scripts/verify-published-webkit.cjs "$PUBLISHED_URL"
+      - name: Verify published JAM in Android Chrome mobile emulation
+        env:
+          PLAYWRIGHT_MODULE_PATH: /tmp/jam-playwright/node_modules/playwright
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/verify-published-chromium.cjs "$PUBLISHED_URL"
       - name: Diagnose published GitHub Pages endpoint
         id: pages_smoke
         continue-on-error: true

@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { ArrowUpRight, Heart, ShoppingBag, UserRound } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
+import BrandMark from "@/components/brand-mark";
 import ProductDiscoveryRail, { saveFavorites } from "@/components/product-discovery-rail";
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
@@ -201,7 +202,7 @@ export default function HomePage() {
         </div>
 
         <div className="header-actions">
-          <Link href="/" className="home-brand-logo" aria-label="JAM home"><img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/jam-mark-black.svg`} alt="JAM" width="72" height="49" /></Link>
+          <Link href="/" className="home-brand-logo" aria-label="JAM home"><BrandMark /></Link>
 
           <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag">
             <ShoppingBag size={20} />

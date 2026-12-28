@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><head /><body><ThemeProvider><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></ThemeProvider></body></html>;
+  return <html lang="en"><head><script dangerouslySetInnerHTML={{__html: `(()=>{try{const saved=localStorage.getItem("jam-theme");const theme=saved==="dark"||saved==="light"?saved:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";}})();`}} /></head><body><ThemeProvider><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></ThemeProvider></body></html>;
 }

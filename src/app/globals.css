@@ -2276,3 +2276,22 @@ html[data-theme="dark"] .gift-concierge-hero>p:last-of-type{color:#c0cbcd}
 html[data-theme="dark"] .gift-choice-rail button.active{background:#263b43;border-color:#527e8d;color:#c8e8f3}
 @media(min-width:760px){.gift-concierge-hero,.gift-guidance,.gift-results{max-width:760px;margin-left:auto;margin-right:auto}.gift-result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.gift-concierge-hero{margin:14px 14px 16px;padding:24px 20px}.gift-guidance,.gift-results{margin-left:14px;margin-right:14px;padding:16px}.gift-result-copy{padding:10px}.gift-result-copy h3{font-size:16px}}
+
+
+/* JAM Rewards member preview */
+.profile-rewards-card{position:relative;display:flex;align-items:center;gap:13px;margin:18px 18px 20px;padding:17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(115deg,#f3f1eb,#e9f0f0);color:#1b2a30;overflow:hidden}
+.profile-rewards-symbol{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #b8c9c9;border-radius:14px;font:500 23px Georgia,serif;color:#547d89}
+.profile-rewards-copy{min-width:0;flex:1}
+.profile-rewards-copy .eyebrow{margin:0 0 5px;font-size:8px;letter-spacing:.12em;color:#69858c}
+.profile-rewards-copy h3{margin:0 0 4px;font:500 19px Georgia,serif;color:#1b2a30}
+.profile-rewards-copy>p:last-child{margin:0;color:#66767a;font-size:10px;line-height:1.45}
+.profile-rewards-status{align-self:flex-start;padding:5px 7px;border-radius:99px;background:#dce9e8;color:#52747a;font-size:8px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.profile-rewards-card>strong{font-size:17px;color:#1b2a30;white-space:nowrap}
+.profile-rewards-card>strong small{font-size:9px;font-weight:600}
+html[data-theme="dark"] .profile-rewards-card{background:linear-gradient(115deg,#263238,#302e37);border-color:var(--line);color:#f0f3f2}
+html[data-theme="dark"] .profile-rewards-symbol{border-color:#53676d;color:#b4d9e1}
+html[data-theme="dark"] .profile-rewards-copy .eyebrow{color:#a9c9ce}
+html[data-theme="dark"] .profile-rewards-copy h3,html[data-theme="dark"] .profile-rewards-card>strong{color:#f0f3f2}
+html[data-theme="dark"] .profile-rewards-copy>p:last-child{color:#bbc8ca}
+html[data-theme="dark"] .profile-rewards-status{background:#33464b;color:#c3e3e6}
+@media(max-width:430px){.profile-rewards-card{margin-left:14px;margin-right:14px;padding:14px;gap:10px}.profile-rewards-status{font-size:7px}}

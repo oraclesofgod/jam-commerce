@@ -1812,3 +1812,14 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 .control-top-brand img{display:block;width:42px;height:auto;object-fit:contain}
 .control-top-brand>span{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#74858a}
 @media(max-width:390px){.home-brand-logo{flex-basis:52px;width:52px}.screen-brand-logo{width:53px}}
+
+
+/* Keep the home monogram optically centered in the three-part header. */
+.app-shell.is-home-storefront > .profile-header{position:relative}
+.app-shell.is-home-storefront > .profile-header > .home-brand-logo{
+  position:absolute;
+  left:calc(50% - 3px);
+  top:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+}

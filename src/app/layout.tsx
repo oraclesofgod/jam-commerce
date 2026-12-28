@@ -92,12 +92,12 @@ const failureDiagnostics = String.raw`
     details.textContent = JSON.stringify(buildReport(), null, 2);
   }
   function likelyCause(issue) {
-    var s = ((issue && issue.type) + " " + (issue && issue.message) + " " + (issue && issue.detail)).toLowerCase();
-    if (s.indexOf("resource") >= 0 || s.indexOf("script") >= 0 || s.indexOf("stylesheet") >= 0)
-      return "Likely cause: a required app script or stylesheet did not load. Check the failed resource listed below.";
-    if (s.indexOf("promise") >= 0 || s.indexOf("runtime") >= 0 || s.indexOf("exception") >= 0)
-      return "Likely cause: a JavaScript startup/runtime error interrupted the app.";
-    if (s.indexOf("blank") >= 0 || s.indexOf("startup timeout") >= 0)
+    var type = String(issue && issue.type || "").toLowerCase();
+    if (type.indexOf("resource load") >= 0)
+      return "Likely cause: a required app resource failed to load. The report identifies the affected URL.";
+    if (type.indexOf("runtime") >= 0 || type.indexOf("promise") >= 0 || type.indexOf("exception") >= 0)
+      return "Likely cause: a JavaScript startup/runtime error interrupted the app. Review the error message and stack details.";
+    if (type.indexOf("startup timeout") >= 0 || type.indexOf("blank") >= 0)
       return "Likely cause: the page arrived, but the storefront did not finish rendering.";
     return "A storefront startup failure was detected. Review the technical details below.";
   }
@@ -107,7 +107,15 @@ const failureDiagnostics = String.raw`
       addIssue("Resource load failure", target.tagName + " failed to load", target.src || target.href || "URL unavailable");
       return;
     }
-    addIssue("JavaScript runtime error", event.message || "Uncaught browser error", (event.filename || "") + (event.lineno ? ":" + event.lineno : ""));
+    var error = event.error;
+    var detail = [
+      event.filename || "",
+      event.lineno ? "line " + event.lineno : "",
+      event.colno ? "column " + event.colno : "",
+      error && (error.stack || (error.name ? error.name + ": " : "") + (error.message || "")),
+      target && target !== window ? "event target: " + (target.tagName || target.constructor && target.constructor.name || "unknown") : ""
+    ].filter(Boolean).join("\\n");
+    addIssue("JavaScript runtime error", event.message || (error && error.message) || "Uncaught browser error", detail || "The browser did not expose a source location or exception stack.");
   }, true);
   window.addEventListener("unhandledrejection", function (event) {
     var reason = event.reason;

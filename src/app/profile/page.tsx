@@ -120,6 +120,7 @@ export default function ProfilePage() {
 
   return (
     <main className="app-shell inner-screen profile-screen">
+      <header className="screen-header jam-profile-heading"><div><img className="screen-brand-logo" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/jam-mark-black.svg`} alt="JAM" width="64" height="44" /><h1>Your account</h1></div><Link href="/bag/" className="screen-action" aria-label="Shopping bag"><ShoppingBag size={18} /></Link></header>
       <section className="profile-card">
         <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/*" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
         <div>

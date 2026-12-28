@@ -21,6 +21,7 @@ const failureDiagnostics = String.raw`
   if (window.__JAM_DIAGNOSTICS_INSTALLED__) return;
   window.__JAM_DIAGNOSTICS_INSTALLED__ = true;
   var issues = [];
+  var warnings = [];
   var shown = false;
   var firstFailureAt = null;
   function addIssue(type, message, detail) {
@@ -28,6 +29,9 @@ const failureDiagnostics = String.raw`
     issues.push(item);
     if (!firstFailureAt) firstFailureAt = item.at;
     showPopup();
+  }
+  function addWarning(type, message, detail) {
+    warnings.push({ type: type, message: String(message || "Non-fatal issue"), detail: detail || null, at: new Date().toISOString() });
   }
   function environment() {
     var n = navigator;
@@ -72,7 +76,7 @@ const failureDiagnostics = String.raw`
   function buildReport() {
     return { application: "JAM", diagnosticMode: "automatic-startup-failure-popup", version: 1,
       generatedAt: new Date().toISOString(), firstFailureAt: firstFailureAt,
-      environment: environment(), issues: issues.slice(),
+      environment: environment(), issues: issues.slice(), warnings: warnings.slice(),
       browserCapabilities: { serviceWorker: "serviceWorker" in navigator, cacheStorage: "caches" in window,
         localStorage: (function(){ try { var k="__jam_diag"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return "available"; } catch(e) { return "blocked: "+e.name; } })() } };
   }
@@ -103,8 +107,24 @@ const failureDiagnostics = String.raw`
   }
   window.addEventListener("error", function (event) {
     var target = event.target;
+    // Media failures (especially product photography on slow mobile networks) are
+    // non-fatal. Do not mistake a bubbling IMG error for a window JS exception.
+    if (target && target !== window && target.tagName === "IMG") {
+      addWarning("Image load failure", "An image could not be loaded", [
+        target.currentSrc || target.src || "Image URL unavailable",
+        target.alt ? "alt: " + target.alt : "",
+        "complete: " + target.complete,
+        "natural size: " + target.naturalWidth + "x" + target.naturalHeight
+      ].filter(Boolean).join(" | "));
+      return;
+    }
     if (target && target !== window && (target.tagName === "SCRIPT" || target.tagName === "LINK")) {
       addIssue("Resource load failure", target.tagName + " failed to load", target.src || target.href || "URL unavailable");
+      return;
+    }
+    // Other element resource errors do not represent uncaught JS exceptions.
+    if (target && target !== window) {
+      addWarning("Resource load warning", (target.tagName || "Page resource") + " failed to load", target.src || target.href || "Resource URL unavailable");
       return;
     }
     var error = event.error;

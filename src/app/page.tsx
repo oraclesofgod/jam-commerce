@@ -200,11 +200,13 @@ export default function HomePage() {
           </div>
         </div>
 
-        <Link href="/" className="home-brand-logo" aria-label="JAM home"><img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/jam-mark-black.svg`} alt="JAM" width="72" height="49" /></Link>
+        <div className="header-actions">
+          <Link href="/" className="home-brand-logo" aria-label="JAM home"><img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/jam-mark-black.svg`} alt="JAM" width="72" height="49" /></Link>
 
-        <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag">
-          <ShoppingBag size={20} />
-        </Link>
+          <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag">
+            <ShoppingBag size={20} />
+          </Link>
+        </div>
       </header>
 
       {announcement ? <div className="jam-announcement">{announcement}</div> : null}

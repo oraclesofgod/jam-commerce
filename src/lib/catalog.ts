@@ -13,6 +13,7 @@ export type StoreProduct = Product & {
   isFeatured?: boolean;
   images?: string[];
   demoListing?: boolean;
+  fragranceProfile?: { scentFamily:string; topNotes:string[]; heartNotes:string[]; baseNotes:string[]; occasion:string[]; intensity:string };
 };
 
 type CatalogSnapshot = {
@@ -108,6 +109,7 @@ async function fetchCatalog(): Promise<CatalogSnapshot> {
       isPublished: !!row.is_published,
       isFeatured: !!row.is_featured,
       demoListing: row.attributes?.demo_listing === true,
+      fragranceProfile: (() => { const f = row.attributes?.fragrance_profile ?? {}; const list = (v: unknown) => typeof v === "string" ? v.split(",").map((s:string)=>s.trim()).filter(Boolean) : []; return { scentFamily: typeof f.scent_family === "string" ? f.scent_family : "", topNotes:list(f.top_notes), heartNotes:list(f.heart_notes), baseNotes:list(f.base_notes), occasion:list(f.occasion), intensity:typeof f.intensity === "string" ? f.intensity : "" }; })(),
     } as StoreProduct;
   });
 

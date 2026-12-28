@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, ShoppingBag, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function ScreenHeader({ title, back = false, backHref = "/" }: { title: string; back?: boolean; backHref?: string }) {
   const [avatar, setAvatar] = useState("");
   const [signedIn, setSignedIn] = useState(false);
@@ -48,7 +50,7 @@ export default function ScreenHeader({ title, back = false, backHref = "/" }: { 
           <Link href="/account/" className="screen-account-signin"><UserRound size={17}/><span>Sign in</span></Link>
         )
       )}
-      <div><p className="eyebrow">JOMI’S AURA & MART</p><h1>{title}</h1></div>
+      <div><img className="screen-brand-logo" src={`${basePath}/brand/jam-mark-black.svg`} alt="JAM" width="64" height="44" /><h1>{title}</h1></div>
       <Link href="/bag/" className="screen-action" aria-label="Shopping bag" title="Shopping bag"><ShoppingBag size={18} /></Link>
     </header>
   );

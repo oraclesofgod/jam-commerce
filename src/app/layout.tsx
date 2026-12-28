@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><head /></head><body><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></body></html>;
+  return <html lang="en"><head /><body><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></body></html>;
 }

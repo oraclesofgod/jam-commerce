@@ -1798,3 +1798,17 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
     min-height: 68px;
   }
 }
+
+
+/* Approved JAM brand artwork */
+.home-brand-logo{display:flex;flex:0 0 62px;width:62px;height:48px;align-items:center;justify-content:center;text-decoration:none}
+.home-brand-logo img{display:block;width:100%;height:auto;max-height:46px;object-fit:contain}
+.screen-header>div{min-width:0}
+.screen-brand-logo{display:block;width:58px;height:auto;max-height:39px;object-fit:contain;margin:0 0 3px}
+.jam-profile-heading{justify-content:space-between}
+.jam-profile-heading>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.jam-welcome-logo{display:block;width:74px;height:auto;max-height:52px;object-fit:contain}
+.control-top-brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.control-top-brand img{display:block;width:42px;height:auto;object-fit:contain}
+.control-top-brand>span{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#74858a}
+@media(max-width:390px){.home-brand-logo{flex-basis:52px;width:52px}.screen-brand-logo{width:53px}}

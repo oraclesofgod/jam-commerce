@@ -13,7 +13,7 @@ const items = [
 export default function AppNavigation() {
   const path = usePathname();
   const activeHref = path === "/" ? "/" :
-    path.startsWith("/catalog") || path.startsWith("/item") ? "/catalog/" :
+    path.startsWith("/catalog") || path.startsWith("/item") || path.startsWith("/fragrance-discovery") || path.startsWith("/gift-concierge") ? "/catalog/" :
     path.startsWith("/favorites") ? "/favorites/" :
     ["/profile", "/orders", "/addresses", "/settings", "/account"].some(route => path.startsWith(route)) ? "/profile/" : "";
   return (

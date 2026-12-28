@@ -2119,3 +2119,51 @@ html[data-theme="dark"] [class*="control-summary"] {
 html[data-theme="dark"] .control-top-brand>span { color: #A2ADB2; }
 html[data-theme="dark"] .control-dock a { color: #A2ADB2; }
 html[data-theme="dark"] .control-dock a.active { color: #A9D8ED; }
+
+
+/* Cohesive appearance card: the appearance control belongs to the same card,
+   not a second inset surface. Keep this identical in both themes. */
+.settings-list > .theme-preference {
+  margin: 0;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 1px solid #EDF0EE;
+  border-radius: 0;
+  background: transparent;
+}
+.settings-list > .settings-row {
+  background: transparent;
+}
+html[data-theme="dark"] .settings-list {
+  background: #202A30;
+  border-color: #354149;
+}
+html[data-theme="dark"] .settings-list > .theme-preference {
+  background: transparent;
+  border-bottom-color: #354149;
+}
+html[data-theme="dark"] .settings-list > .settings-row {
+  background: transparent;
+  color: #F1F3F2;
+}
+html[data-theme="dark"] .settings-list > .settings-row .settings-icon {
+  background: #26343B;
+}
+html[data-theme="dark"] .settings-screen .settings-note {
+  background: transparent;
+  border-color: #354149;
+}
+html[data-theme="dark"] .settings-screen .settings-intro > p:last-child {
+  color: #A2ADB2;
+}
+html[data-theme="dark"] .settings-screen .settings-row-disabled {
+  opacity: .72;
+}
+html[data-theme="dark"] .control-top-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+html[data-theme="dark"] .control-top-brand > span:last-child {
+  color: #A2ADB2;
+}

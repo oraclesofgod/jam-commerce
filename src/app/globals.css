@@ -1814,12 +1814,58 @@ body{font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLe
 @media(max-width:390px){.home-brand-logo{flex-basis:52px;width:52px}.screen-brand-logo{width:53px}}
 
 
-/* Keep the home monogram optically centered in the three-part header. */
-.app-shell.is-home-storefront > .profile-header{position:relative}
-.app-shell.is-home-storefront > .profile-header > .home-brand-logo{
-  position:absolute;
-  left:calc(50% - 3px);
-  top:50%;
-  transform:translate(-50%,-50%);
-  z-index:1;
+/* Home header: two non-overlapping zones on one shared row. */
+.app-shell.is-home-storefront > .profile-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+}
+.app-shell.is-home-storefront .profile-left{
+  flex:1 1 auto;
+  min-width:0;
+  gap:10px;
+}
+.app-shell.is-home-storefront .profile-identity{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+}
+.app-shell.is-home-storefront .profile-identity .profile-name,
+.app-shell.is-home-storefront .profile-identity .profile-location{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.app-shell.is-home-storefront .header-actions{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+}
+.app-shell.is-home-storefront .home-brand-logo{
+  position:static;
+  inset:auto;
+  transform:none;
+  flex:0 0 62px;
+  width:62px;
+  height:48px;
+}
+.app-shell.is-home-storefront .header-bag{
+  flex:0 0 42px;
+}
+@media(max-width:390px){
+  .app-shell.is-home-storefront .header-actions{gap:6px}
+  .app-shell.is-home-storefront .home-brand-logo{
+    flex-basis:52px;
+    width:52px;
+  }
+  .app-shell.is-home-storefront .header-bag{
+    flex-basis:38px;
+    width:38px;
+    height:38px;
+  }
 }

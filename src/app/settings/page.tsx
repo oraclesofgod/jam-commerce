@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import ThemePreference from "@/components/theme-preference";
 import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
 
 const availableOptions = [
@@ -23,6 +24,7 @@ export default function SettingsPage() {
         <p>Keep your shopping experience feeling just right.</p>
       </div>
       <section className="settings-list" aria-label="Account settings">
+        <ThemePreference />
         {availableOptions.map(({ title, description, icon: Icon, href }) => (
           <Link href={href} className="settings-row" key={title}>
             <span className="settings-icon"><Icon size={19} /></span>

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import ThemePreference from "@/components/theme-preference";
+import BrandMark from "@/components/brand-mark";
 import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
 
 const availableOptions = [
@@ -17,7 +18,7 @@ const upcomingOptions = [
 export default function SettingsPage() {
   return (
     <main className="app-shell inner-screen settings-screen">
-      <header className="settings-page-heading"><p className="eyebrow">JOMI’S AURA & MART</p><h1>Settings</h1></header>
+      <header className="settings-page-heading"><BrandMark className="screen-brand-logo" /><div><p className="eyebrow">JOMI’S AURA & MART</p><h1>Settings</h1></div></header>
       <div className="settings-intro">
         <p className="eyebrow">MAKE JAM YOURS</p>
         <h2>Your preferences,<br /><em>your way.</em></h2>

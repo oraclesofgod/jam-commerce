@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "JAM — Jomi's Aura & Mart",
   description: "Discover your signature scent and everyday essentials.",
   manifest: `${basePath}/manifest.webmanifest`,
-  icons: { icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }], apple: [{ url: `${basePath}/apple-touch-icon.svg`, type: "image/svg+xml" }] },
+  icons: { icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml", sizes: "any" }], shortcut: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }], apple: [{ url: `${basePath}/apple-touch-icon.svg`, type: "image/svg+xml" }] },
   appleWebApp: { capable: true, title: "JAM", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };

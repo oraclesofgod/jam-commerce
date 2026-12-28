@@ -4,9 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ShoppingBag, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import BrandMark from "@/components/brand-mark";
-import BrandMark from "@/components/brand-mark";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function ScreenHeader({ title, back = false, backHref = "/" }: { title: string; back?: boolean; backHref?: string }) {
   const [avatar, setAvatar] = useState("");

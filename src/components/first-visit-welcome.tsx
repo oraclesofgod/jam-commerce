@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { ArrowUpRight, Check, Crown, ShoppingBag } from "lucide-react";
 
 const KEY = "jam-visitor-onboarding-v2";
@@ -11,15 +12,26 @@ export default function FirstVisitWelcome() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let active = true;
     try {
       if (localStorage.getItem(KEY)) return;
-      import("@/lib/supabase/client").then(({ getSupabaseBrowserClient }) =>
-        getSupabaseBrowserClient().auth.getSession()
-      ).then(({ data }) => {
-        if (data.session) localStorage.setItem(KEY, "customer");
-        else setVisible(true);
-      }).catch(() => setVisible(true));
-    } catch { setVisible(true); }
+      // Resolve the already-persisted Supabase session without fetching a
+      // separate dynamic module before showing the first-visit experience.
+      void getSupabaseBrowserClient().auth.getSession().then(({ data, error }) => {
+        if (!active) return;
+        if (!error && data.session) {
+          localStorage.setItem(KEY, "customer");
+          setVisible(false);
+        } else {
+          setVisible(true);
+        }
+      }).catch(() => {
+        if (active) setVisible(true);
+      });
+    } catch {
+      if (active) setVisible(true);
+    }
+    return () => { active = false; };
   }, []);
 
   function continueAsGuest() {

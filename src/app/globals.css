@@ -2178,3 +2178,55 @@ html[data-theme="dark"] .control-top-brand > span:last-child {
 .settings-page-heading .screen-brand-logo { flex: 0 0 58px; }
 html[data-theme="dark"] .settings-page-heading h1 { color: #F1F3F2; }
 html[data-theme="dark"] .settings-page-heading .eyebrow { color: #A2ADB2; }
+
+
+/* JAM fragrance discovery and structured product profile editor */
+.discovery-entry-link{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
+.discovery-entry-link>span{display:grid;gap:4px}.discovery-entry-link strong{font-size:13px}.discovery-entry-link small{font-size:11px;color:var(--muted)}
+.fragrance-discovery-screen{padding-bottom:120px}
+.fragrance-discovery-hero{position:relative;overflow:hidden;margin:18px 18px 20px;padding:28px 24px;border-radius:25px;background:linear-gradient(135deg,#eaf1f0 0%,#f5e9e8 100%);color:#17232c}
+.fragrance-discovery-hero .eyebrow{display:flex;align-items:center;gap:7px;color:#527583}
+.fragrance-discovery-hero h1{position:relative;z-index:1;margin:18px 0 12px;font:500 clamp(37px,9vw,54px)/.98 Georgia,serif;letter-spacing:-.045em}
+.fragrance-discovery-hero h1 em{color:#648fa0;font-weight:400}
+.fragrance-discovery-hero>p:last-of-type{position:relative;z-index:1;max-width:340px;color:#64777c;font-size:13px;line-height:1.65}
+.fragrance-hero-orbit{position:absolute;width:190px;height:190px;right:-72px;bottom:-90px;border:1px solid #7ba3ae66;border-radius:50%;box-shadow:0 0 0 22px #7ba3ae12,0 0 0 46px #7ba3ae0c}
+.fragrance-filters,.fragrance-results{margin:0 18px 18px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.fragrance-filter-heading,.fragrance-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.fragrance-filter-heading h2,.fragrance-results-heading h2{margin:4px 0 0;font:500 23px/1.1 Georgia,serif;color:var(--ink)}
+.fragrance-filter-group{display:grid;gap:10px;margin-top:17px}
+.fragrance-filter-group>span{font-size:12px;font-weight:700;color:var(--ink)}
+.fragrance-choice-rail{display:flex;gap:8px;flex-wrap:wrap}
+.fragrance-choice-rail button{min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);font:600 11px inherit}
+.fragrance-choice-rail button.active{border-color:#8eb7c5;background:#eaf3f5;color:#315e6c}
+.fragrance-results-heading{margin-bottom:14px}
+.fragrance-results-heading>button{border:0;background:transparent;color:var(--muted);font-size:12px;text-decoration:underline}
+.fragrance-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fragrance-result-card{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.fragrance-result-image{position:relative;display:block;aspect-ratio:1/1.08;background:var(--soft)}
+.fragrance-result-image img{object-fit:cover}
+.fragrance-result-copy{padding:12px;display:grid;gap:7px}
+.fragrance-result-copy .eyebrow{font-size:9px;letter-spacing:.1em}
+.fragrance-result-copy h3{margin:0;font:500 18px Georgia,serif;color:var(--ink)}
+.fragrance-result-copy>p:not(.eyebrow){min-height:34px;margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.fragrance-result-copy>strong{font-size:13px;color:var(--ink)}
+.fragrance-result-copy>a{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:11px;font-weight:700;text-decoration:none}
+.fragrance-empty{display:grid;justify-items:center;gap:9px;padding:28px 12px;text-align:center;color:var(--muted)}
+.fragrance-empty h3{margin:0;color:var(--ink);font:500 21px Georgia,serif}
+.fragrance-empty p{max-width:340px;margin:0;font-size:12px;line-height:1.65}
+.fragrance-empty>a,.fragrance-discovery-foot>a{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+.fragrance-discovery-foot{padding:0 22px 20px}
+.control-stock-product+.control-stock-product{border-top:1px solid var(--line)}
+.fragrance-profile-editor{padding:12px 0 15px}
+.fragrance-profile-editor summary{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;color:var(--ink);font-size:12px;font-weight:700;list-style:none}
+.fragrance-profile-editor summary::-webkit-details-marker{display:none}
+.fragrance-profile-editor summary span{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500}
+.fragrance-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+.fragrance-profile-grid label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:650}
+.fragrance-profile-grid input{width:100%;min-width:0;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px}
+.fragrance-profile-hint{margin:10px 0;color:var(--muted);font-size:10px;line-height:1.55}
+html[data-theme="dark"] .fragrance-discovery-hero{background:linear-gradient(135deg,#24343a,#342c35);color:#eef3f3}
+html[data-theme="dark"] .fragrance-discovery-hero .eyebrow,html[data-theme="dark"] .fragrance-discovery-hero h1 em{color:#a9d8ed}
+html[data-theme="dark"] .fragrance-discovery-hero>p:last-of-type{color:#c0cbcd}
+html[data-theme="dark"] .fragrance-choice-rail button.active{background:#263b43;border-color:#527e8d;color:#c8e8f3}
+@media(min-width:760px){.fragrance-discovery-hero,.fragrance-filters,.fragrance-results{max-width:760px;margin-left:auto;margin-right:auto}.fragrance-result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.fragrance-discovery-hero{margin:14px 14px 16px;padding:24px 20px}.fragrance-filters,.fragrance-results{margin-left:14px;margin-right:14px;padding:16px}.fragrance-profile-grid{grid-template-columns:1fr}.fragrance-result-copy{padding:10px}.fragrance-result-copy h3{font-size:16px}}

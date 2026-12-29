@@ -2295,3 +2295,53 @@ html[data-theme="dark"] .profile-rewards-copy h3,html[data-theme="dark"] .profil
 html[data-theme="dark"] .profile-rewards-copy>p:last-child{color:#bbc8ca}
 html[data-theme="dark"] .profile-rewards-status{background:#33464b;color:#c3e3e6}
 @media(max-width:430px){.profile-rewards-card{margin-left:14px;margin-right:14px;padding:14px;gap:10px}.profile-rewards-status{font-size:7px}}
+
+
+/* JAM Rewards Control Room — responsive, read-only administration */
+.rewards-admin-hero{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:19px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(115deg,#f1f2ed,#e7eff0);color:#1b2a30}
+.rewards-admin-mark{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #b8c9c9;border-radius:15px;color:#527d88}
+.rewards-admin-hero>div:nth-child(2){min-width:0;flex:1}
+.rewards-admin-hero .eyebrow{margin:0 0 5px;color:#69858c;font-size:9px;letter-spacing:.12em}
+.rewards-admin-hero h2{margin:0;font:500 23px Georgia,serif}
+.rewards-admin-hero p:last-child{margin:5px 0 0;color:#66767a;font-size:11px;line-height:1.5}
+.rewards-admin-hero>button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid #c8d5d4;border-radius:11px;background:#fff;color:#304e57;font:600 11px inherit;cursor:pointer}
+.rewards-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.rewards-admin-stats article{display:grid;gap:8px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.rewards-admin-stats article>span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px;font-weight:650}
+.rewards-admin-stats article>strong{color:var(--ink);font-size:clamp(16px,2.5vw,23px);overflow-wrap:anywhere}
+.rewards-admin-stats article>small{color:var(--muted);font-size:10px;line-height:1.4}
+.rewards-admin-controls,.rewards-admin-section{margin-top:16px}
+.rewards-lock{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:10px;font-weight:650}
+.rewards-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rewards-switch-row>div{display:grid;gap:4px}
+.rewards-switch-row>div strong{font-size:12px;color:var(--ink)}
+.rewards-switch-row>div small{font-size:10px;color:var(--muted)}
+.rewards-flag{padding:6px 9px;border-radius:99px;background:#ecefed;color:#657276;font-size:9px;font-weight:800;letter-spacing:.06em}
+.rewards-flag.on{background:#e2f0eb;color:#286b55}
+.rewards-admin-note{margin:13px 0 0;padding:12px 14px;border:1px solid #d8e5e8;border-radius:12px;background:#f2f7f7;color:#536b70;font-size:11px;line-height:1.6}
+.rewards-member-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rewards-member-avatar{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:#e9eff0;color:#507681;font:500 16px Georgia,serif}
+.rewards-member-row>div:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.rewards-member-row>div:nth-child(2) strong{color:var(--ink);font-size:12px}
+.rewards-member-row>div:nth-child(2) small{overflow-wrap:anywhere;color:var(--muted);font-size:10px}
+.rewards-member-balance{color:var(--ink);font-size:14px;white-space:nowrap}
+.rewards-member-balance small{font-size:9px;color:var(--muted)}
+.rewards-ledger-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:13px 0;border-top:1px solid var(--line)}
+.rewards-ledger-row>div{display:grid;gap:4px;min-width:0}
+.rewards-ledger-row>div strong{color:var(--ink);font-size:12px}
+.rewards-ledger-row>div small,.rewards-ledger-row>small{color:var(--muted);font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.rewards-ledger-row>span{align-self:center;color:#28745b;font-size:12px;font-weight:750;white-space:nowrap}
+.rewards-ledger-row>span.negative{color:#b35b60}
+.rewards-ledger-row>small{grid-column:1/-1}
+html[data-theme="dark"] .rewards-admin-hero{background:linear-gradient(115deg,#263238,#302e37);border-color:var(--line);color:#f0f3f2}
+html[data-theme="dark"] .rewards-admin-mark{border-color:#53676d;color:#b4d9e1}
+html[data-theme="dark"] .rewards-admin-hero .eyebrow{color:#a9c9ce}
+html[data-theme="dark"] .rewards-admin-hero h2{color:#f0f3f2}
+html[data-theme="dark"] .rewards-admin-hero p:last-child{color:#bbc8ca}
+html[data-theme="dark"] .rewards-admin-hero>button{background:#202a30;border-color:var(--line);color:#dce9eb}
+html[data-theme="dark"] .rewards-admin-note{background:#202e33;border-color:#3a5158;color:#c0d0d3}
+html[data-theme="dark"] .rewards-member-avatar{background:#263b43;color:#b9dce5}
+html[data-theme="dark"] .rewards-flag{background:#303a3e;color:#c0c9cb}
+html[data-theme="dark"] .rewards-flag.on{background:#24473d;color:#b7e5d2}
+@media(max-width:680px){.rewards-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rewards-admin-hero{align-items:flex-start;flex-wrap:wrap}.rewards-admin-hero>button{margin-left:60px}.rewards-admin-hero h2{font-size:21px}}
+@media(max-width:390px){.rewards-admin-stats article{padding:12px}.rewards-admin-stats article>span{font-size:9px}.rewards-switch-row>div small{max-width:210px}.rewards-ledger-row{gap:5px 8px}}

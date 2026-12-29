@@ -8,7 +8,9 @@ import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
 type Order={id:string;order_number:string;customer_name:string;status:string;estimated_delivery_at:string|null;placed_at:string;tracking_number:string|null;tracking_url:string|null;tracking_carrier:string|null;requires_manual_review:boolean};
 type Product={id:string;name:string;sku:string|null;stock_quantity:number;low_stock_threshold:number;archived_at:string|null};
-type OperationsAlert={id:string;alert_type:string;severity:string;title:string;description:string;status:"open"|"acknowledged"|"resolved";last_seen_at:string;entity_type:"order"|"product";entity_id:string};
+type OperationsAlert={id:string;alert_type:string;severity:string;title:string;description:string;status:"open"|"acknowledged"|"resolved";last_seen_at:string;entity_type:"order"|"product";entity_id:string;assigned_to:string|null;escalation_level:number};
+type OperationsAssignee={user_id:string;email:string;role:string};
+type AdminNotification={id:string;title:string;body:string;created_at:string;read_at:string|null};
 
 const terminalStatuses=new Set(["delivered","cancelled","refunded"]);
 const trackedStatuses=new Set(["shipped","out_for_delivery"]);
@@ -17,6 +19,8 @@ export default function ControlRoomOperations(){
  const [orders,setOrders]=useState<Order[]>([]);
  const [products,setProducts]=useState<Product[]>([]);
  const [alerts,setAlerts]=useState<OperationsAlert[]>([]);
+ const [assignees,setAssignees]=useState<OperationsAssignee[]>([]);
+ const [notifications,setNotifications]=useState<AdminNotification[]>([]);
  const [acknowledging,setAcknowledging]=useState<string|null>(null);
  const [loading,setLoading]=useState(true);
  const [refreshing,setRefreshing]=useState(false);
@@ -30,14 +34,22 @@ export default function ControlRoomOperations(){
   const [orderResult,productResult,alertResult]=await Promise.all([
    db.from("orders").select("id,order_number,customer_name,status,estimated_delivery_at,placed_at,tracking_number,tracking_url,tracking_carrier,requires_manual_review").order("placed_at",{ascending:false}),
    db.from("products").select("id,name,sku,stock_quantity,low_stock_threshold,archived_at").is("archived_at",null).order("name"),
-   db.from("operations_alerts").select("id,alert_type,severity,title,description,status,last_seen_at,entity_type,entity_id").neq("status","resolved").order("last_seen_at",{ascending:false}).limit(100)
+   db.from("operations_alerts").select("id,alert_type,severity,title,description,status,last_seen_at,entity_type,entity_id,assigned_to,escalation_level").neq("status","resolved").order("last_seen_at",{ascending:false}).limit(100)
   ]);
+  const [{data:assigneeData,error:assigneeError},{data:notificationData,error:notificationError}]=await Promise.all([
+   db.rpc("admin_list_operations_assignees"),
+   db.from("admin_notifications").select("id,title,body,created_at,read_at").is("read_at",null).order("created_at",{ascending:false}).limit(8)
+  ]);
+  if(assigneeError)throw assigneeError;
+  if(notificationError)throw notificationError;
   if(orderResult.error)throw orderResult.error;
   if(productResult.error)throw productResult.error;
   if(alertResult.error)throw alertResult.error;
   setOrders((orderResult.data??[]) as Order[]);
   setProducts((productResult.data??[]) as Product[]);
   setAlerts((alertResult.data??[]) as OperationsAlert[]);
+  setAssignees((assigneeData??[]) as OperationsAssignee[]);
+  setNotifications((notificationData??[]) as AdminNotification[]);
   setLastUpdated(new Date());
  },[]);
 
@@ -69,6 +81,15 @@ export default function ControlRoomOperations(){
   catch(e){setError(e instanceof Error?e.message:"Unable to acknowledge this alert.");}
   finally{setAcknowledging(null);}
  };
+ const assign=async(alertId:string,assigneeId:string)=>{
+  setError("");
+  try{const {error}=await getSupabaseBrowserClient().rpc("admin_assign_operations_alert",{p_alert_id:alertId,p_assignee:assigneeId||null});if(error)throw error;await load();}
+  catch(e){setError(e instanceof Error?e.message:"Unable to assign this alert.");}
+ };
+ const markNotificationRead=async(notificationId:string)=>{
+  try{const {error}=await getSupabaseBrowserClient().from("admin_notifications").update({read_at:new Date().toISOString()}).eq("id",notificationId);if(error)throw error;setNotifications(current=>current.filter(item=>item.id!==notificationId));}
+  catch(e){setError(e instanceof Error?e.message:"Unable to update notification.");}
+ };
  const refresh=async()=>{setRefreshing(true);setError("");try{await load();}catch(e){setError(e instanceof Error?e.message:"Unable to refresh the operations queue.");}finally{setRefreshing(false);}};
 
  return <ControlRoomFrame title="Operations queue" subtitle="A live view of orders and inventory exceptions that may need team attention.">
@@ -87,11 +108,17 @@ export default function ControlRoomOperations(){
   </div>
   {error&&<p className="control-message error" role="alert">{error}</p>}
   <section className="control-module-card" style={{marginTop:14}}>
+   <div className="control-section-head"><div><p className="eyebrow">TEAM NOTIFICATIONS</p><h2><ShieldAlert size={19}/> Notification centre</h2><small>Private in-app alerts for authorised JAM administrators. No customer messages are sent.</small></div><span className="control-count">{notifications.length} unread</span></div>
+   {loading?<p className="control-empty">Loading notifications…</p>:notifications.length?notifications.map(item=><article className="control-product" key={item.id}><div className="control-product-image"><ShieldAlert size={18}/></div><div className="control-product-copy"><strong>{item.title}</strong><span>{item.body}</span><small>{new Date(item.created_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</small></div><button type="button" className="control-refresh-button" onClick={()=>markNotificationRead(item.id)}>Mark read</button></article>):<p className="control-empty">You are all caught up.</p>}
+  </section>
+  <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">PERSISTENT ALERT REGISTER</p><h2><ShieldAlert size={19}/> Active operational alerts</h2><small>Alerts are recorded in Supabase, retained between visits and re-opened if the underlying issue returns.</small></div><span className="control-count">{alerts.filter(a=>a.status==="open").length} open · {alerts.filter(a=>a.status==="acknowledged").length} acknowledged</span></div>
    {loading?<p className="control-empty">Loading alert register…</p>:alerts.length?alerts.map(alert=><article className="control-product" key={alert.id}>
     <div className="control-product-image">{alert.severity==="critical"?<AlertTriangle size={18}/>:<ClipboardList size={18}/>}</div>
     <div className="control-product-copy"><strong>{alert.title}</strong><span>{alert.description}</span><small>{alert.status==="acknowledged"?"Acknowledged": "Open"} · Last detected {new Date(alert.last_seen_at).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"})}</small></div>
     <div className="control-product-actions">
+     <label className="control-alert-assignee"><span>Assigned to</span><select aria-label={`Assign ${alert.title}`} value={alert.assigned_to??""} onChange={event=>assign(alert.id,event.target.value)}><option value="">Unassigned</option>{assignees.map(person=><option key={person.user_id} value={person.user_id}>{person.email} · {person.role}</option>)}</select></label>
+     {alert.escalation_level>0&&<span className="control-count">Escalated · L{alert.escalation_level}</span>}
      {alert.entity_type==="order"?<Link href="/control-room/orders/" className="control-text-button">Open order <ArrowUpRight size={14}/></Link>:<Link href="/control-room/inventory/" className="control-text-button">Open inventory <ArrowUpRight size={14}/></Link>}
      {alert.status==="open"&&<button type="button" className="control-refresh-button" onClick={()=>acknowledge(alert.id)} disabled={acknowledging===alert.id}>{acknowledging===alert.id?"Saving…":"Acknowledge"}</button>}
     </div>
@@ -117,6 +144,6 @@ export default function ControlRoomOperations(){
    <div className="control-section-head"><div><p className="eyebrow">REPLENISHMENT</p><h2><Boxes size={19}/> Low-stock products</h2><small>Products above zero but at or below their configured threshold.</small></div><Link href="/control-room/inventory/" className="control-text-button">Manage inventory <ArrowUpRight size={14}/></Link></div>
    {loading?<p className="control-empty">Checking stock thresholds…</p>:lowStock.length?lowStock.map(product=><article className="control-product" key={product.id}><div className="control-product-image"><Boxes size={18}/></div><div className="control-product-copy"><strong>{product.name}</strong><span>{product.sku||"No SKU"}</span><small>{product.stock_quantity} in stock · Alert threshold {product.low_stock_threshold}</small></div></article>):<p className="control-empty">No low-stock products detected.</p>}
   </section>
-  <p className="fragrance-profile-hint" style={{marginTop:14}}>The alert register persists exceptions and staff acknowledgements. Scans currently run when an authorised admin opens or refreshes this page; independent scheduled scans and outbound customer notifications remain separate stages.</p>
+  <p className="fragrance-profile-hint" style={{marginTop:14}}>Operational scans run independently every five minutes. Critical alerts escalate after 30 minutes without resolution; warning alerts after two hours. Escalations and assignments appear in the private admin notification centre. External customer messaging is not enabled.</p>
  </ControlRoomFrame>;
 }

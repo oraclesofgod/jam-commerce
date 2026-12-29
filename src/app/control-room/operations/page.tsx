@@ -17,6 +17,7 @@ export default function ControlRoomOperations(){
  const [loading,setLoading]=useState(true);
  const [refreshing,setRefreshing]=useState(false);
  const [error,setError]=useState("");
+ const [lastUpdated,setLastUpdated]=useState<Date|null>(null);
 
  const load=useCallback(async()=>{
   const db=getSupabaseBrowserClient();
@@ -28,9 +29,25 @@ export default function ControlRoomOperations(){
   if(productResult.error)throw productResult.error;
   setOrders((orderResult.data??[]) as Order[]);
   setProducts((productResult.data??[]) as Product[]);
+  setLastUpdated(new Date());
  },[]);
 
- useEffect(()=>{let alive=true;load().catch(e=>{if(alive)setError(e instanceof Error?e.message:"Unable to load the operations queue.");}).finally(()=>{if(alive)setLoading(false);});return()=>{alive=false;};},[load]);
+ useEffect(()=>{
+  let alive=true;
+  let running=false;
+  const run=async()=>{
+   if(running||document.visibilityState!=="visible")return;
+   running=true;
+   try{await load();if(alive)setError("");}
+   catch(e){if(alive)setError(e instanceof Error?e.message:"Unable to refresh the operations queue.");}
+   finally{running=false;if(alive)setLoading(false);}
+  };
+  void run();
+  const timer=window.setInterval(()=>{void run();},60_000);
+  const onVisibility=()=>{if(document.visibilityState==="visible")void run();};
+  document.addEventListener("visibilitychange",onVisibility);
+  return()=>{alive=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisibility);};
+ },[load]);
 
  const overdue=useMemo(()=>orders.filter(order=>order.estimated_delivery_at&&!terminalStatuses.has(order.status)&&new Date(order.estimated_delivery_at).getTime()<Date.now()).sort((a,b)=>new Date(a.estimated_delivery_at!).getTime()-new Date(b.estimated_delivery_at!).getTime()),[orders]);
  const lowStock=useMemo(()=>products.filter(product=>product.stock_quantity<=product.low_stock_threshold).sort((a,b)=>(a.stock_quantity-a.low_stock_threshold)-(b.stock_quantity-b.low_stock_threshold)),[products]);
@@ -45,7 +62,10 @@ export default function ControlRoomOperations(){
   </div>
   <div className="control-section-head" style={{marginTop:22}}>
    <div><p className="eyebrow">QUEUE MONITORING</p><h2>Exceptions requiring review</h2></div>
-   <button type="button" className="control-refresh-button" onClick={refresh} disabled={refreshing}><RefreshCw size={14} className={refreshing?"spin":""}/>{refreshing?"Refreshing":"Refresh"}</button>
+   <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+    {lastUpdated&&<small aria-live="polite">Updated {lastUpdated.toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})} · Auto-refresh 60s</small>}
+    <button type="button" className="control-refresh-button" onClick={refresh} disabled={refreshing}><RefreshCw size={14} className={refreshing?"spin":""}/>{refreshing?"Refreshing":"Refresh"}</button>
+   </div>
   </div>
   {error&&<p className="control-message error" role="alert">{error}</p>}
   <section className="control-module-card" style={{marginTop:14}}>

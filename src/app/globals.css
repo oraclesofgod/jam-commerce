@@ -2345,3 +2345,97 @@ html[data-theme="dark"] .rewards-flag{background:#303a3e;color:#c0c9cb}
 html[data-theme="dark"] .rewards-flag.on{background:#24473d;color:#b7e5d2}
 @media(max-width:680px){.rewards-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rewards-admin-hero{align-items:flex-start;flex-wrap:wrap}.rewards-admin-hero>button{margin-left:60px}.rewards-admin-hero h2{font-size:21px}}
 @media(max-width:390px){.rewards-admin-stats article{padding:12px}.rewards-admin-stats article>span{font-size:9px}.rewards-switch-row>div small{max-width:210px}.rewards-ledger-row{gap:5px 8px}}
+
+
+/* Control Room responsive operations pass */
+.control-ecosystem{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.control-ecosystem .control-top{position:sticky;top:0;z-index:70;min-width:0}
+.control-ecosystem .control-workspace{width:min(100%,1440px);margin:0 auto;padding:34px clamp(16px,4vw,54px) 24px}
+.control-ecosystem .control-module-heading{align-items:flex-end;gap:18px}
+.control-ecosystem .control-module-heading>div{min-width:0}
+.control-ecosystem .control-module-heading>div>p:last-child{max-width:680px;font-size:12px;line-height:1.6}
+.control-ecosystem .control-live{flex:0 0 auto;padding:9px 12px;font-size:10px}
+.control-ecosystem .control-module-card{min-width:0;padding:20px;border-radius:18px}
+.control-ecosystem .control-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.control-ecosystem .control-stat{min-width:0;padding:15px;border-radius:14px}
+.control-ecosystem .control-stat span{font-size:9px;line-height:1.4}
+.control-ecosystem .control-stat strong{margin-top:7px;font-size:clamp(18px,2.5vw,25px);overflow-wrap:anywhere}
+.control-ecosystem .control-dock{max-width:min(900px,calc(100% - 24px));}
+.control-ecosystem .control-dock a{flex:1 0 70px;min-width:64px;max-width:104px;min-height:58px;font-size:10px}
+.control-ecosystem .control-section-head{flex-wrap:wrap}
+.control-ecosystem .control-search{flex:0 1 250px;min-width:0}
+.control-ecosystem .control-search input{width:100%;min-width:0}
+.control-ecosystem .control-stock-row{grid-template-columns:minmax(0,1.5fr) minmax(70px,.55fr) minmax(110px,.7fr) auto;gap:10px}
+.control-ecosystem .control-stock-row>div{min-width:0}
+.control-ecosystem .control-stock-row>div strong{line-height:1.45;overflow-wrap:anywhere}
+.control-ecosystem .control-stock-row input{min-height:42px;font-size:12px}
+.control-ecosystem .control-stock-row button{min-height:42px;justify-content:center;padding:0 13px;font-size:11px}
+.control-ecosystem .control-stock-movement{grid-template-columns:minmax(0,1fr) auto auto;gap:8px 14px}
+.control-ecosystem .control-stock-movement>div{min-width:0}
+.control-ecosystem .control-stock-movement>div strong{overflow-wrap:anywhere}
+.control-ecosystem .control-stock-movement>small{grid-column:1/-1}
+.control-ecosystem button,.control-ecosystem input,.control-ecosystem select,.control-ecosystem textarea{font-family:inherit}
+.control-ecosystem button:focus-visible,.control-ecosystem a:focus-visible,.control-ecosystem input:focus-visible,.control-ecosystem summary:focus-visible{outline:3px solid #78b8cf;outline-offset:3px}
+.control-ecosystem button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){
+ .control-ecosystem .control-workspace{padding:25px 18px 30px}
+ .control-ecosystem .control-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .control-ecosystem .control-stock-row{grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}
+ .control-ecosystem .control-stock-row input{grid-column:1;grid-row:2}
+ .control-ecosystem .control-stock-row button{grid-column:2;grid-row:2}
+ .control-ecosystem .control-stock-movement{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}
+}
+@media(max-width:600px){
+ .control-ecosystem{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .control-ecosystem .control-top{height:58px;padding:0 14px;gap:8px}
+ .control-ecosystem .control-top>a{font-size:11px;white-space:nowrap}
+ .control-ecosystem .control-top-brand{gap:6px;font-size:8px;letter-spacing:1px}
+ .control-ecosystem .control-top-brand .jam-brand-mark{width:38px;height:27px}
+ .control-ecosystem .control-user{display:none}
+ .control-ecosystem .control-workspace{padding:22px 13px 26px}
+ .control-ecosystem .control-module-heading{margin-bottom:20px;align-items:flex-start;gap:10px}
+ .control-ecosystem .control-module-heading h1{font-size:34px}
+ .control-ecosystem .control-module-heading>div>p:last-child{font-size:11px}
+ .control-ecosystem .control-live{padding:7px 9px;font-size:9px}
+ .control-ecosystem .control-module-card{padding:15px;border-radius:16px}
+ .control-ecosystem .control-stat-grid{gap:8px;margin-bottom:12px}
+ .control-ecosystem .control-stat{padding:12px;border-radius:12px}
+ .control-ecosystem .control-stat span{font-size:8px;letter-spacing:.05em}
+ .control-ecosystem .control-stat strong{font-size:20px}
+ .control-ecosystem .control-section-head{align-items:flex-start;gap:10px}
+ .control-ecosystem .control-section-head h2{font-size:20px}
+ .control-ecosystem .control-search{flex:1 1 100%;width:100%;height:42px}
+ .control-ecosystem .control-stock-row{padding:14px 0}
+ .control-ecosystem .control-stock-row>div strong{font-size:13px}
+ .control-ecosystem .control-stock-row>div small{font-size:10px}
+ .control-ecosystem .control-stock-row input{min-height:44px;font-size:13px}
+ .control-ecosystem .control-stock-row button{min-height:44px;padding:0 13px;font-size:11px}
+ .control-ecosystem .control-stock-movement{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
+ .control-ecosystem .control-stock-movement>span{font-size:11px}
+ .control-ecosystem .control-dock{bottom:max(7px,env(safe-area-inset-bottom));width:calc(100% - 14px);min-height:68px;padding:6px 7px;border-radius:23px;gap:2px}
+ .control-ecosystem .control-dock a{flex:0 0 65px;min-width:65px;min-height:54px;gap:4px;border-radius:16px;font-size:9px}
+ .control-ecosystem .control-dock a svg{width:20px;height:20px}
+ .control-ecosystem .control-dock a.active{background:#edf4f4}
+ .control-ecosystem .control-module-heading h1{overflow-wrap:anywhere}
+ .control-ecosystem .control-message{margin-top:12px;padding:12px;border-radius:12px;font-size:11px;line-height:1.5}
+}
+@media(max-width:360px){
+ .control-ecosystem .control-top-brand>span:last-child{display:none}
+ .control-ecosystem .control-workspace{padding-inline:10px}
+ .control-ecosystem .control-module-card{padding:12px}
+ .control-ecosystem .control-dock a{flex-basis:60px;min-width:60px}
+ .control-ecosystem .control-stat{padding:10px}
+ .control-ecosystem .control-stat strong{font-size:18px}
+}
+html[data-theme="dark"] .control-ecosystem .control-stat,
+html[data-theme="dark"] .control-ecosystem .control-module-card{background:#202a30;border-color:#354149}
+html[data-theme="dark"] .control-ecosystem .control-stock-row input,
+html[data-theme="dark"] .control-ecosystem .control-search{background:#172127;border-color:#3b4a51;color:#f1f3f2}
+html[data-theme="dark"] .control-ecosystem .control-stock-row input::placeholder,
+html[data-theme="dark"] .control-ecosystem .control-search input::placeholder{color:#91a0a6}
+html[data-theme="dark"] .control-ecosystem .control-stock-row button{background:#a9d8ed;color:#17232c}
+html[data-theme="dark"] .control-ecosystem .control-dock{background:rgba(25,34,40,.96);border-color:#354149}
+html[data-theme="dark"] .control-ecosystem .control-dock a.active{background:#263b43;color:#c8e8f3}
+html[data-theme="dark"] .control-ecosystem .control-stock-product+.control-stock-product,
+html[data-theme="dark"] .control-ecosystem .control-stock-row,
+html[data-theme="dark"] .control-ecosystem .control-stock-movement{border-color:#354149}

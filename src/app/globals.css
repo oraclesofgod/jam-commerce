@@ -2446,3 +2446,58 @@ html[data-theme="dark"] .control-ecosystem .control-stock-movement{border-color:
 .stock-alert-label{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:9px;font-weight:650}
 @media(max-width:600px){.control-inventory-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:stretch}.control-refresh-button{min-height:42px}.control-inventory-actions .control-search{width:100%;min-width:0}.stock-alert-label{font-size:9px}}
 html[data-theme="dark"] .control-refresh-button{background:#26343b;border-color:#43545c;color:#e7eff1}
+
+/* Contrast and customer rewards destination refinements */
+html[data-theme="dark"] .profile-menu-copy strong,
+html[data-theme="dark"] .profile-menu-copy small,
+html[data-theme="dark"] .profile-menu-row>svg{color:#F1F3F2}
+html[data-theme="dark"] .profile-menu-copy small{color:#AEBBC0}
+html[data-theme="dark"] .fragrance-filter-heading h2,
+html[data-theme="dark"] .fragrance-filter-group>span,
+html[data-theme="dark"] .fragrance-results-heading h2,
+html[data-theme="dark"] .fragrance-result-copy h3,
+html[data-theme="dark"] .fragrance-result-copy>strong,
+html[data-theme="dark"] .fragrance-result-copy>a{color:#F1F3F2}
+html[data-theme="dark"] .fragrance-result-copy>p:not(.eyebrow){color:#B7C2C6}
+html[data-theme="dark"] .fragrance-choice-rail button{color:#D5DEE1;border-color:#435159}
+html[data-theme="dark"] .fragrance-choice-rail button.active{background:#29414A;border-color:#6D9BAA;color:#EAF7FA}
+.rewards-member-hero{position:relative;overflow:hidden;margin:8px 0 17px;padding:26px 22px;border-radius:24px;background:linear-gradient(135deg,#e8f0ef,#f2e9ec);color:#17232c}
+.rewards-member-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:22px;border:1px solid #b7c9ca;border-radius:15px;color:#527d88}
+.rewards-member-hero .eyebrow{font-size:9px;letter-spacing:.13em;color:#64818a}
+.rewards-member-hero h1{margin:12px 0;font:500 clamp(30px,8vw,43px)/1.06 Georgia,serif;letter-spacing:-.04em}
+.rewards-member-hero h1 em{color:#6b9aab;font-weight:400}
+.rewards-member-hero>p:not(.eyebrow){max-width:330px;color:#5e7076;font-size:12px;line-height:1.6}
+.rewards-member-state{display:inline-flex;margin-top:10px;padding:7px 10px;border-radius:99px;background:#dce8e7;color:#4c747d;font-size:9px;font-weight:800;letter-spacing:.1em}
+.rewards-member-state.active{background:#dcefe5;color:#28644b}
+.rewards-balance-panel,.rewards-history{padding:19px;border:1px solid var(--line);border-radius:19px;background:var(--paper);margin-bottom:14px}
+.rewards-balance-panel>div:first-child{display:grid;gap:5px}
+.rewards-balance-panel .eyebrow,.rewards-history-heading .eyebrow{color:var(--muted);font-size:9px;letter-spacing:.12em}
+.rewards-balance-panel strong{font-size:38px;letter-spacing:-.04em;color:var(--ink)}
+.rewards-balance-panel small{color:var(--muted);font-size:11px}
+.rewards-balance-panel>span{float:right;color:#8eb9c8}
+.rewards-balance-panel>p{margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.rewards-benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.rewards-benefit-grid article{display:grid;align-content:start;gap:8px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--jam-surface);color:var(--ink)}
+.rewards-benefit-grid article>svg{color:#83b7c8}
+.rewards-benefit-grid strong{font-size:12px}
+.rewards-benefit-grid p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+.rewards-history-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rewards-history-heading h2{margin:4px 0 0;font:500 23px Georgia,serif;color:var(--ink)}
+.rewards-history-heading>svg{color:var(--muted)}
+.rewards-history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.rewards-history-row>div{display:grid;gap:4px;min-width:0}
+.rewards-history-row strong{font-size:11px;color:var(--ink)}
+.rewards-history-row small{font-size:9px;color:var(--muted)}
+.rewards-history-row>b{white-space:nowrap;color:#43866a;font-size:12px}
+.rewards-history-row>b.negative{color:#b86c72}
+.rewards-empty,.rewards-policy-note{color:var(--muted);font-size:11px;line-height:1.6}
+.rewards-policy-note{padding:0 4px}
+.rewards-back-link{padding:8px 3px 20px}
+.rewards-back-link a{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-size:11px;font-weight:650;text-decoration:none}
+html[data-theme="dark"] .rewards-member-hero{background:linear-gradient(135deg,#24343a,#342c35);color:#F1F3F2}
+html[data-theme="dark"] .rewards-member-hero .eyebrow,html[data-theme="dark"] .rewards-member-hero h1 em{color:#A9D8ED}
+html[data-theme="dark"] .rewards-member-hero>p:not(.eyebrow){color:#C0CBCE}
+html[data-theme="dark"] .rewards-member-icon{border-color:#53676d;color:#B4D9E1}
+html[data-theme="dark"] .rewards-benefit-grid article{background:#202A30}
+html[data-theme="dark"] .rewards-history-row strong,html[data-theme="dark"] .rewards-history-heading h2{color:#F1F3F2}
+@media(max-width:430px){.rewards-member-hero{padding:23px 19px}.rewards-benefit-grid{gap:8px}.rewards-benefit-grid article{padding:12px}}

@@ -2439,3 +2439,10 @@ html[data-theme="dark"] .control-ecosystem .control-dock a.active{background:#26
 html[data-theme="dark"] .control-ecosystem .control-stock-product+.control-stock-product,
 html[data-theme="dark"] .control-ecosystem .control-stock-row,
 html[data-theme="dark"] .control-ecosystem .control-stock-movement{border-color:#354149}
+
+.control-inventory-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.control-refresh-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+.control-refresh-button:disabled{opacity:.55;cursor:wait}
+.stock-alert-label{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:9px;font-weight:650}
+@media(max-width:600px){.control-inventory-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:stretch}.control-refresh-button{min-height:42px}.control-inventory-actions .control-search{width:100%;min-width:0}.stock-alert-label{font-size:9px}}
+html[data-theme="dark"] .control-refresh-button{background:#26343b;border-color:#43545c;color:#e7eff1}

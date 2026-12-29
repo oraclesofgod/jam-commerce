@@ -11,6 +11,23 @@ import AppNavigation from "@/components/app-navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Line = { slug: string; qty: number };
+type CheckoutProduct = { slug: string; stockQuantity?: number; demoListing?: boolean };
+
+function normalizeCheckoutLines(value: Line[], products: CheckoutProduct[]): Line[] {
+  const merged = new Map<string, number>();
+  for (const line of value) {
+    if (!line || typeof line.slug !== "string" || !Number.isFinite(Number(line.qty))) continue;
+    const product = products.find(item => item.slug === line.slug);
+    if (!product || product.demoListing) continue;
+    const stockLimit = Math.min(10, Math.max(0, Number(product.stockQuantity ?? 10)));
+    if (stockLimit < 1) continue;
+    const quantity = Math.floor(Number(line.qty));
+    if (quantity < 1) continue;
+    merged.set(line.slug, Math.min(stockLimit, (merged.get(line.slug) ?? 0) + quantity));
+  }
+  return Array.from(merged, ([slug, qty]) => ({ slug, qty }));
+}
+
 type SavedAddress = {
   id: string; label: string; recipient_name: string; phone: string;
   address_line1: string; address_line2: string | null; city: string;
@@ -30,6 +47,7 @@ export default function CheckoutPage() {
   const [selectedAddressId, setSelectedAddressId] = useState("");
   const [review, setReview] = useState(false);
   const [deliveryPolicy, setDeliveryPolicy] = useState({ fee: 0, threshold: 0, processing: "" });
+  const [bagNotice, setBagNotice] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -69,6 +87,16 @@ export default function CheckoutPage() {
     });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (catalogueLoading) return;
+    const normalized = normalizeCheckoutLines(lines, catalogue);
+    if (JSON.stringify(normalized) !== JSON.stringify(lines)) {
+      setLines(normalized);
+      setBagNotice("Your bag was refreshed against current catalogue availability. Unavailable items were removed and quantities were adjusted to available stock.");
+      try { localStorage.setItem("jam-bag", JSON.stringify(normalized)); } catch {}
+    }
+  }, [catalogue, catalogueLoading, lines]);
 
   function applySavedAddress(item: SavedAddress) {
     setSelectedAddressId(item.id);

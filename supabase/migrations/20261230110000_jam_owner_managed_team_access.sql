@@ -14,7 +14,7 @@ as $$
 declare v_actor uuid:=auth.uid();v_target uuid;v_old_role text;
 begin
  if not exists(select 1 from public.admin_users where user_id=v_actor and role='owner') then raise exception 'JAM owner access required' using errcode='42501'; end if;
- if p_role is null or p_role not in ('admin','manager','fulfillment','support','marketing') then raise exception 'Choose a valid non-owner team role' using errcode='22023'; end if;
+ if p_role is distinct from 'admin' then raise exception 'Choose a valid non-owner team role' using errcode='22023'; end if;
  if p_email is null or length(trim(p_email))<3 then raise exception 'Enter a valid existing JAM account email' using errcode='22023'; end if;
  select id into v_target from auth.users where lower(email)=lower(trim(p_email)) limit 1;
  if v_target is null then raise exception 'No existing JAM account found for that email. The person must create an account before access can be granted.' using errcode='P0002'; end if;

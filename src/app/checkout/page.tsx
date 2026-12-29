@@ -89,14 +89,14 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
-    if (catalogueLoading) return;
+    if (catalogueLoading || catalogueError) return;
     const normalized = normalizeCheckoutLines(lines, catalogue);
     if (JSON.stringify(normalized) !== JSON.stringify(lines)) {
       setLines(normalized);
       setBagNotice("Your bag was refreshed against current catalogue availability. Unavailable items were removed and quantities were adjusted to available stock.");
       try { localStorage.setItem("jam-bag", JSON.stringify(normalized)); } catch {}
     }
-  }, [catalogue, catalogueLoading, lines]);
+  }, [catalogue, catalogueError, catalogueLoading, lines]);
 
   function applySavedAddress(item: SavedAddress) {
     setSelectedAddressId(item.id);

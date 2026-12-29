@@ -51,31 +51,62 @@ export default function OrdersPage() {
 
   useEffect(() => {
     let alive = true;
-    async function load() {
-      try {
-        const db = getSupabaseBrowserClient();
-        const { data: session, error: sessionError } = await db.auth.getSession();
-        if (sessionError) throw sessionError;
-        const current = session.session?.user ?? null;
-        if (!alive) return;
-        setUser(current);
-        if (!current) return;
+    let orderRequest = 0;
+    const db = getSupabaseBrowserClient();
 
+    async function loadOrders(current: User | null) {
+      const sequence = ++orderRequest;
+      setUser(current);
+      setError("");
+      setOrders([]);
+      setSelected(null);
+      setEvents([]);
+      setTimelineLoading(false);
+      requestSequence.current += 1;
+
+      if (!current) {
+        if (alive) setLoading(false);
+        return;
+      }
+
+      if (alive) setLoading(true);
+      try {
         const { data, error: ordersError } = await db
           .from("orders")
           .select("id,order_number,total_kobo,status,payment_status,placed_at,estimated_delivery_at,tracking_carrier,tracking_number,tracking_url,order_items(id,product_name,sku,quantity,unit_price_kobo,line_total_kobo)")
           .eq("customer_id", current.id)
           .order("placed_at", { ascending: false });
         if (ordersError) throw ordersError;
-        if (alive) setOrders((data ?? []) as Order[]);
+        if (alive && sequence === orderRequest) setOrders((data ?? []) as Order[]);
       } catch (cause) {
-        if (alive) setError(cause instanceof Error ? cause.message : "We couldn't load your orders.");
+        if (alive && sequence === orderRequest) {
+          setError(cause instanceof Error ? cause.message : "We couldn't load your orders.");
+        }
       } finally {
-        if (alive) setLoading(false);
+        if (alive && sequence === orderRequest) setLoading(false);
       }
     }
-    void load();
-    return () => { alive = false; requestSequence.current += 1; };
+
+    const { data: authListener } = db.auth.onAuthStateChange((_event, session) => {
+      void loadOrders(session?.user ?? null);
+    });
+
+    void db.auth.getSession().then(({ data, error: sessionError }) => {
+      if (sessionError) throw sessionError;
+      if (alive) void loadOrders(data.session?.user ?? null);
+    }).catch((cause: unknown) => {
+      if (alive) {
+        setError(cause instanceof Error ? cause.message : "We couldn't verify your account session.");
+        setLoading(false);
+      }
+    });
+
+    return () => {
+      alive = false;
+      orderRequest += 1;
+      requestSequence.current += 1;
+      authListener.subscription.unsubscribe();
+    };
   }, []);
 
   async function toggle(order: Order) {

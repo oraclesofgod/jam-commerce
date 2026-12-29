@@ -2565,3 +2565,10 @@ html[data-theme="dark"] .profile-menu-row .profile-menu-copy{color:#F1F3F2}
 .control-import-preview .control-import-cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
 html[data-theme="dark"] .control-tracking-import h3,html[data-theme="dark"] .control-import-preview strong{color:#F1F3F2}
 html[data-theme="dark"] .control-import-file{background:#202a30;color:#F1F3F2}
+
+.control-import-sample{grid-column:1/-1;display:grid;gap:4px;padding:7px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.control-import-sample p{display:flex;justify-content:space-between;gap:8px;margin:0;color:var(--muted);font-size:9px}
+.control-import-sample p strong{color:var(--ink);font-size:9px}
+.control-import-sample p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.control-import-sample>small{color:var(--muted);font-size:8px}
+html[data-theme="dark"] .control-import-sample p strong{color:#F1F3F2}

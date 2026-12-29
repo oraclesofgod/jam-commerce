@@ -63,7 +63,13 @@ export default function ControlRoomOperations(){
  const manualReview=useMemo(()=>orders.filter(order=>order.requires_manual_review&&!terminalStatuses.has(order.status)),[orders]);
  const outOfStock=useMemo(()=>products.filter(product=>product.stock_quantity===0),[products]);
  const lowStock=useMemo(()=>products.filter(product=>product.stock_quantity>0&&product.stock_quantity<=product.low_stock_threshold).sort((a,b)=>(a.stock_quantity-a.low_stock_threshold)-(b.stock_quantity-b.low_stock_threshold)),[products]);
- const acknowledge=async(alertId:string)=>{\n  setAcknowledging(alertId);setError("");\n  try{const {error}=await getSupabaseBrowserClient().rpc("admin_acknowledge_operations_alert",{p_alert_id:alertId});if(error)throw error;await load();}\n  catch(e){setError(e instanceof Error?e.message:"Unable to acknowledge this alert.");}\n  finally{setAcknowledging(null);}\n };\n const refresh=async()=>{setRefreshing(true);setError("");try{await load();}catch(e){setError(e instanceof Error?e.message:"Unable to refresh the operations queue.");}finally{setRefreshing(false);}};
+ const acknowledge=async(alertId:string)=>{
+  setAcknowledging(alertId);setError("");
+  try{const {error}=await getSupabaseBrowserClient().rpc("admin_acknowledge_operations_alert",{p_alert_id:alertId});if(error)throw error;await load();}
+  catch(e){setError(e instanceof Error?e.message:"Unable to acknowledge this alert.");}
+  finally{setAcknowledging(null);}
+ };
+ const refresh=async()=>{setRefreshing(true);setError("");try{await load();}catch(e){setError(e instanceof Error?e.message:"Unable to refresh the operations queue.");}finally{setRefreshing(false);}};
 
  return <ControlRoomFrame title="Operations queue" subtitle="A live view of orders and inventory exceptions that may need team attention.">
   <div className="control-stat-grid">

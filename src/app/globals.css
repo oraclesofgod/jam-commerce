@@ -2516,3 +2516,23 @@ html[data-theme="dark"] .rewards-history-row strong,html[data-theme="dark"] .rew
 .control-bulk-panel>small{color:var(--muted);font-size:9px;line-height:1.5}
 html[data-theme="dark"] .control-bulk-panel h3{color:#F1F3F2}
 @media(max-width:620px){.control-order-select-row{grid-template-columns:18px minmax(0,1fr);gap:5px}.control-order-select-row .control-customer-row{padding-left:9px;padding-right:7px}.control-bulk-panel{padding:12px}}
+
+/* JAM Discover: guided full-catalogue recommendation interface */
+.jam-discover-objective,.jam-discover-form-grid label{display:grid;gap:7px;color:var(--muted);font-size:11px;font-weight:650}
+.jam-discover-objective>div{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--jam-surface);color:var(--muted)}
+.jam-discover-objective input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.jam-discover-objective input::placeholder{color:var(--muted)}
+.jam-discover-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.jam-discover-form-grid select,.jam-discover-form-grid input{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--jam-surface);color:var(--ink);font:inherit;font-size:11px}
+.jam-discover-reset{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:7px 0;border:0;background:transparent;color:var(--muted);font:inherit;font-size:10px;font-weight:650}
+.jam-discover-live{display:inline-flex;align-items:center;gap:5px;color:#77b79a;font-size:9px;font-weight:700;white-space:nowrap}
+.jam-discover-reasons{display:grid;gap:4px;margin:8px 0;padding-left:14px;color:var(--muted);font-size:9px;line-height:1.4}
+.jam-discover-more{display:block;margin:18px auto 0;padding:11px 17px;border:1px solid var(--line);border-radius:99px;background:var(--jam-surface);color:var(--ink);font:inherit;font-size:11px;font-weight:650}
+.jam-discover-disclaimer{margin:12px 3px;color:var(--muted);font-size:9px;line-height:1.6}
+.jam-discover-hero{background:linear-gradient(125deg,#263b40,#34303b)}
+html[data-theme="dark"] .jam-discover-controls .fragrance-filter-heading h2{color:#F1F3F2}
+html[data-theme="dark"] .jam-discover-objective>div,html[data-theme="dark"] .jam-discover-form-grid select,html[data-theme="dark"] .jam-discover-form-grid input{background:#202a30;color:#F1F3F2;border-color:#435159}
+html[data-theme="dark"] .jam-discover-objective input{color:#F1F3F2}
+html[data-theme="dark"] .jam-discover-objective input::placeholder{color:#9EADB2}
+html[data-theme="dark"] .jam-discover-reasons{color:#B7C2C6}
+@media(max-width:390px){.jam-discover-form-grid{grid-template-columns:1fr}.jam-discover-hero h1{font-size:clamp(34px,10vw,45px)}}

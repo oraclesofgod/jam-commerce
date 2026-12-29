@@ -2,12 +2,10 @@
 import {ReactNode,useEffect,useState} from "react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {ArrowLeft,LayoutDashboard,Package,Users,ClipboardList,Boxes,Megaphone,Store,Settings,ShieldCheck,LoaderCircle,Award} from "lucide-react";
+import {ArrowLeft,LayoutDashboard,Package,Users,ClipboardList,Boxes,Megaphone,Store,Settings,ShieldCheck,LoaderCircle,Award,AlertTriangle} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 import BrandMark from "@/components/brand-mark";
 import type {User} from "@supabase/supabase-js";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nav=[
  {label:"Overview",href:"/control-room/overview/",Icon:LayoutDashboard},
@@ -15,6 +13,7 @@ const nav=[
  {label:"Customers",href:"/control-room/customers/",Icon:Users},
  {label:"Orders",href:"/control-room/orders/",Icon:ClipboardList},
  {label:"Inventory",href:"/control-room/inventory/",Icon:Boxes},
+ {label:"Operations",href:"/control-room/operations/",Icon:AlertTriangle},
  {label:"Marketing",href:"/control-room/marketing/",Icon:Megaphone},
  {label:"Rewards",href:"/control-room/rewards/",Icon:Award},
  {label:"Storefront",href:"/control-room/storefront/",Icon:Store},

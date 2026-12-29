@@ -2550,3 +2550,18 @@ html[data-theme="dark"] .discovery-product-image>span{color:#A9D8ED}
 html[data-theme="dark"] .profile-menu-row,
 html[data-theme="dark"] .profile-menu-row strong,
 html[data-theme="dark"] .profile-menu-row .profile-menu-copy{color:#F1F3F2}
+
+/* Control Room carrier tracking import */
+.control-tracking-import{display:grid;gap:9px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--jam-surface)}
+.control-tracking-import h3{margin:2px 0 4px;color:var(--ink);font-size:14px}
+.control-tracking-import>div>small,.control-tracking-import>small{display:block;color:var(--muted);font-size:9px;line-height:1.55}
+.control-import-file{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:30px;background:var(--paper);color:var(--ink);font-size:10px;font-weight:700;cursor:pointer}
+.control-import-file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.control-import-preview{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px}
+.control-import-preview strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:10px}
+.control-import-preview span{grid-column:1/-1;color:var(--muted);font-size:9px}
+.control-import-preview button{padding:8px 10px;border:0;border-radius:20px;background:var(--ink);color:var(--paper);font:inherit;font-size:9px;font-weight:700}
+.control-import-preview button:disabled{opacity:.5}
+.control-import-preview .control-import-cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
+html[data-theme="dark"] .control-tracking-import h3,html[data-theme="dark"] .control-import-preview strong{color:#F1F3F2}
+html[data-theme="dark"] .control-import-file{background:#202a30;color:#F1F3F2}

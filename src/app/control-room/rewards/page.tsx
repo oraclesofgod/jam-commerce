@@ -6,7 +6,8 @@ import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
 type Settings={program_name:string;program_active:boolean;earning_enabled:boolean;redemption_enabled:boolean;terms_version:string|null;updated_at:string|null};
 type Customer={id:string;display_name:string|null;email:string|null};
-type Entry={id:string;customer_id:string;points_delta:number;event_type:string;description:string;created_at:string};\ntype BalanceRow={customer_id:string;points_balance:number|string};
+type Entry={id:string;customer_id:string;points_delta:number;event_type:string;description:string;created_at:string};
+type BalanceRow={customer_id:string;points_balance:number|string};
 export default function ControlRoomRewards(){
  const [settings,setSettings]=useState<Settings|null>(null),[customers,setCustomers]=useState<Customer[]>([]),[entries,setEntries]=useState<Entry[]>([]),[balanceRows,setBalanceRows]=useState<BalanceRow[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refreshing,setRefreshing]=useState(false);
  const load=useCallback(async()=>{const db=getSupabaseBrowserClient();const [s,c,l,b]=await Promise.all([db.from("rewards_program_settings").select("program_name,program_active,earning_enabled,redemption_enabled,terms_version,updated_at").eq("id",true).maybeSingle(),db.from("customer_profiles").select("id,display_name,email").order("created_at",{ascending:false}),db.from("rewards_ledger").select("id,customer_id,points_delta,event_type,description,created_at").order("created_at",{ascending:false}).limit(100),db.rpc("get_rewards_balance_summary")]);for(const result of [s,c,l,b])if(result.error)throw result.error;setSettings((s.data??null) as Settings|null);setCustomers((c.data??[]) as Customer[]);setEntries((l.data??[]) as Entry[]);setBalanceRows((b.data??[]) as BalanceRow[]);},[]);

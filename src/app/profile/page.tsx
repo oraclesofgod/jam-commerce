@@ -5,7 +5,7 @@ import { UserRound, Camera } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import BrandMark from "@/components/brand-mark";
 import Link from "next/link";
-import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight } from "lucide-react";
+import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight, Award } from "lucide-react";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
@@ -14,6 +14,7 @@ import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
+  { label: "JAM Rewards", sub: "Your loyalty experience and points", href: "/rewards/", Icon: Award },
   { label: "Saved favourites", sub: "Your personal edit", href: "/favorites/", Icon: Heart },
   { label: "Delivery details", sub: "Addresses and preferences", href: "/addresses/", Icon: MapPin },
   { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
@@ -26,8 +27,6 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
-  const [rewardsActive, setRewardsActive] = useState(false);
-  const [rewardsBalance, setRewardsBalance] = useState<number | null>(null);
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
   const avatarUrl = typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "";
@@ -53,14 +52,6 @@ export default function ProfilePage() {
           });
           const { data: membership } = await supabase.from("admin_users").select("role").eq("user_id", currentUser.id).maybeSingle();
           if (alive) setIsAdmin(!!membership);
-          const [{ data: rewardsSettings }, { data: balanceData }] = await Promise.all([
-            supabase.from("rewards_program_settings").select("program_active, earning_enabled, redemption_enabled").eq("id", true).maybeSingle(),
-            supabase.rpc("get_my_rewards_balance"),
-          ]);
-          if (alive) {
-            setRewardsActive(!!rewardsSettings?.program_active && !!(rewardsSettings?.earning_enabled || rewardsSettings?.redemption_enabled));
-            setRewardsBalance(typeof balanceData === "number" ? balanceData : Number(balanceData ?? 0));
-          }
         }
       }).catch((cause: unknown) => {
         if (!alive) return;
@@ -149,7 +140,6 @@ export default function ProfilePage() {
         </div>
       )}
       {accountError && <p className="account-feedback error" role="alert">{accountError}</p>}
-      {user && <section className="profile-rewards-card" aria-label="JAM Rewards"><div className="profile-rewards-symbol">J</div><div className="profile-rewards-copy"><p className="eyebrow">THE JAM LOYALTY EXPERIENCE</p><h3>JAM Rewards</h3><p>{rewardsActive ? "Your rewards balance" : "A little something for every return. Your rewards experience is being prepared."}</p></div>{rewardsActive && <strong>{(rewardsBalance ?? 0).toLocaleString("en-NG")} <small>pts</small></strong>}<span className="profile-rewards-status">{rewardsActive ? "ACTIVE" : "COMING SOON"}</span></section>}
 
       <div className="profile-menu">
         {rows.map(({ label, sub, href, Icon }) => (

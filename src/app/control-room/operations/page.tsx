@@ -29,12 +29,15 @@ export default function ControlRoomOperations(){
   if(scanError)throw scanError;
   const [orderResult,productResult,alertResult]=await Promise.all([
    db.from("orders").select("id,order_number,customer_name,status,estimated_delivery_at,placed_at,tracking_number,tracking_url,tracking_carrier,requires_manual_review").order("placed_at",{ascending:false}),
-   db.from("products").select("id,name,sku,stock_quantity,low_stock_threshold,archived_at").is("archived_at",null).order("name")
+   db.from("products").select("id,name,sku,stock_quantity,low_stock_threshold,archived_at").is("archived_at",null).order("name"),
+   db.from("operations_alerts").select("id,alert_type,severity,title,description,status,last_seen_at,entity_type,entity_id").neq("status","resolved").order("last_seen_at",{ascending:false}).limit(100)
   ]);
   if(orderResult.error)throw orderResult.error;
-  if(productResult.error)throw productResult.error;\n  if(alertResult.error)throw alertResult.error;
+  if(productResult.error)throw productResult.error;
+  if(alertResult.error)throw alertResult.error;
   setOrders((orderResult.data??[]) as Order[]);
-  setProducts((productResult.data??[]) as Product[]);\n  setAlerts((alertResult.data??[]) as OperationsAlert[]);
+  setProducts((productResult.data??[]) as Product[]);
+  setAlerts((alertResult.data??[]) as OperationsAlert[]);
   setLastUpdated(new Date());
  },[]);
 

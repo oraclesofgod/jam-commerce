@@ -88,7 +88,10 @@ export default function OrdersPage() {
     }
 
     const { data: authListener } = db.auth.onAuthStateChange((_event, session) => {
-      void loadOrders(session?.user ?? null);
+      // Defer database reads until Supabase has finished its auth callback lock.
+      Promise.resolve().then(() => {
+        if (alive) void loadOrders(session?.user ?? null);
+      });
     });
 
     void db.auth.getSession().then(({ data, error: sessionError }) => {

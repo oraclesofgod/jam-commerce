@@ -19,6 +19,7 @@ const nav=[
  {label:"Storefront",href:"/control-room/storefront/",Icon:Store},
  {label:"Settings",href:"/control-room/settings/",Icon:Settings},
  {label:"Team",href:"/control-room/team/",Icon:UserCog,ownerOnly:true},
+ {label:"Team",href:"/control-room/team/",Icon:UserCog,ownerOnly:true},
 ];
 export default function ControlRoomFrame({title,subtitle,children}:{title:string;subtitle:string;children:ReactNode}){
  const pathname=usePathname();

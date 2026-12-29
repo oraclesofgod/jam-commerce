@@ -2572,3 +2572,17 @@ html[data-theme="dark"] .control-import-file{background:#202a30;color:#F1F3F2}
 .control-import-sample p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 .control-import-sample>small{color:var(--muted);font-size:8px}
 html[data-theme="dark"] .control-import-sample p strong{color:#F1F3F2}
+
+/* Responsive bulk inventory import module */
+.control-inventory-import{display:grid;gap:10px}
+.control-inventory-import .control-section-head{align-items:center;gap:12px;flex-wrap:wrap}
+.control-inventory-import .control-section-head small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.control-inventory-import .control-import-preview{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px}
+.control-inventory-import .control-import-preview>strong,.control-inventory-import .control-import-preview>span{grid-column:1/-1}
+.control-inventory-import .control-import-preview p{display:flex;justify-content:space-between;gap:8px;margin:0;color:var(--muted);font-size:9px}
+.control-inventory-import .control-import-preview p strong{color:var(--ink)}
+.control-inventory-import .control-import-preview p span{text-align:right}
+.control-inventory-import .control-import-preview button{padding:8px 10px;border:0;border-radius:20px;background:var(--ink);color:var(--paper);font:inherit;font-size:9px;font-weight:700}
+.control-inventory-import .control-import-preview .control-import-cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
+html[data-theme="dark"] .control-inventory-import .control-import-preview p strong{color:#F1F3F2}
+@media(max-width:520px){.control-inventory-import .control-section-head{align-items:flex-start;flex-direction:column}.control-inventory-import .control-import-file{width:100%}}

@@ -101,7 +101,7 @@ export default function ProfilePage() {
 
   async function uploadAvatar(file?: File) {
     if (!file || !user) return;
-    if (!file.type.startsWith("image/")) { setAccountError("Choose a valid image file."); return; }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setAccountError("Choose a JPG, PNG or WebP image."); return; }
     if (file.size > 5 * 1024 * 1024) { setAccountError("Choose an image smaller than 5 MB."); return; }
     setAvatarBusy(true); setAccountError("");
     try {
@@ -133,7 +133,7 @@ export default function ProfilePage() {
     <main className="app-shell inner-screen profile-screen">
       <header className="screen-header jam-profile-heading"><div><BrandMark className="screen-brand-logo" /><h1>Your account</h1></div><Link href="/bag/" className="screen-action" aria-label="Shopping bag"><ShoppingBag size={18} /></Link></header>
       <section className="profile-card">
-        <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/*" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
+        <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
         <div>
           <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
           <h2>{user ? displayName : loading ? "" : "Your personal space."}</h2>

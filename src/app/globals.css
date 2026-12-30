@@ -2874,3 +2874,48 @@ html[data-jam-theme="blush"] .rewards-history-row small,
 html[data-jam-theme="blush"] .rewards-policy-note { color: #75676D !important; }
 html[data-jam-theme="blush"] .rewards-member-hero h1 { color: #352C31 !important; }
 html[data-jam-theme="blush"] .rewards-member-hero p { color: #75676D !important; }
+
+
+/* Account-area contrast corrections: explicit foregrounds on every themed surface. */
+html[data-theme="dark"] .settings-intro h2,
+html[data-theme="dark"] .settings-intro h2 em { color: #F1F3F2 !important; }
+html[data-theme="dark"] .settings-intro > p:last-child { color: #B8C4C9 !important; }
+html[data-theme="dark"] .settings-note,
+html[data-theme="dark"] .settings-note p { color: #D6E0E3 !important; }
+html[data-theme="dark"] .settings-note > span { color: #A9D8ED !important; }
+html[data-theme="dark"] .rewards-member-hero {
+  background: linear-gradient(135deg, #26343B, #30333C) !important;
+  border: 1px solid #46565F;
+}
+html[data-theme="dark"] .rewards-member-icon { color: #A9D8ED; border-color: #52636D; }
+html[data-theme="dark"] .rewards-member-hero h1 em,
+html[data-theme="dark"] .rewards-member-hero .eyebrow { color: #A9D8ED !important; }
+html[data-theme="dark"] .rewards-member-state { background: #35434A; color: #D6EAF2; }
+html[data-jam-theme="blush"] .settings-intro h2 { color: #352C31 !important; }
+html[data-jam-theme="blush"] .settings-intro h2 em { color: #A85F79 !important; }
+html[data-jam-theme="blush"] .settings-intro > p:last-child { color: #75676D !important; }
+html[data-jam-theme="blush"] .settings-note,
+html[data-jam-theme="blush"] .settings-note p { color: #55464D !important; }
+html[data-jam-theme="blush"] .settings-note > span { color: #A85F79 !important; }
+html[data-jam-theme="blush"] .rewards-member-hero {
+  background: linear-gradient(135deg, #F1E0E5, #F8EFF0) !important;
+  border: 1px solid #EAD1D9;
+}
+html[data-jam-theme="blush"] .rewards-member-hero h1 { color: #352C31 !important; }
+html[data-jam-theme="blush"] .rewards-member-hero h1 em,
+html[data-jam-theme="blush"] .rewards-member-hero .eyebrow { color: #A85F79 !important; }
+html[data-jam-theme="blush"] .rewards-member-hero > p:not(.eyebrow) { color: #65545C !important; }
+
+/* Keep the home dock's compact geometry on every account subpage. */
+@media (max-width: 899px) {
+  .bottom-nav .nav-icon-wrap { width: 27px; height: 24px; display: grid; place-items: center; }
+  .bottom-nav .nav-item { min-height: 48px; }
+}
+.profile-screen .profile-card { padding: 17px; }
+.profile-screen .profile-avatar-large { width: 58px; height: 58px; background: var(--jam-surface); color: var(--ink); }
+.profile-screen .profile-card h2 { margin: 2px 0 4px; font-size: clamp(18px, 5vw, 22px); line-height: 1.2; }
+.profile-screen .profile-card p:last-child { color: var(--muted); font-size: 12px; }
+.profile-screen .profile-menu-row { min-height: 70px; padding: 11px 2px; }
+.profile-screen .profile-menu-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; }
+.profile-screen .profile-menu-copy strong { font-size: 13px; }
+.profile-screen .profile-menu-copy small { color: var(--muted); font-size: 11px; }

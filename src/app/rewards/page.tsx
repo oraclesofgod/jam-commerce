@@ -1,6 +1,5 @@
 "use client";
 import {useEffect,useState} from "react";
-import Link from "next/link";
 import {Clock3,Gift,ShieldCheck} from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";

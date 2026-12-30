@@ -1,17 +1,12 @@
 "use client";
 import Link from "next/link";
 import ThemePreference from "@/components/theme-preference";
-import { Bell, ChevronRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ChevronRight, LockKeyhole } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 
 const availableOptions = [
   { title: "Sign-in & password", description: "Manage access to your JAM account", icon: LockKeyhole, href: "/account/" },
-];
-
-const upcomingOptions = [
-  { title: "Notifications", description: "Notification preferences are not available yet.", icon: Bell },
-  { title: "Privacy & security", description: "Additional privacy controls are not available yet.", icon: ShieldCheck },
 ];
 
 export default function SettingsPage() {
@@ -31,13 +26,6 @@ export default function SettingsPage() {
             <span className="settings-copy"><strong>{title}</strong><small>{description}</small></span>
             <ChevronRight size={18} />
           </Link>
-        ))}
-        {upcomingOptions.map(({ title, description, icon: Icon }) => (
-          <div className="settings-row settings-row-disabled" key={title} aria-disabled="true">
-            <span className="settings-icon"><Icon size={19} /></span>
-            <span className="settings-copy"><strong>{title}</strong><small>{description}</small></span>
-            <span className="settings-coming-soon">COMING SOON</span>
-          </div>
         ))}
       </section>
       <div className="settings-note">

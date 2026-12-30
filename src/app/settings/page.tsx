@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import ThemePreference from "@/components/theme-preference";
-import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck } from "lucide-react";
+import { Bell, ChevronRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
 
 const availableOptions = [
-  { title: "Delivery addresses", description: "Manage where your JAM orders arrive", icon: MapPin, href: "/addresses/" },
   { title: "Sign-in & password", description: "Manage access to your JAM account", icon: LockKeyhole, href: "/account/" },
 ];
 

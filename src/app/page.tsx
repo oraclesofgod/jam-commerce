@@ -298,7 +298,7 @@ export default function HomePage() {
                     src={product.image}
                     alt={product.name}
                     fill
-                    priority
+                    loading="lazy"
                     sizes="(max-width:600px) 44vw,260px"
                   />
                 ) : null}

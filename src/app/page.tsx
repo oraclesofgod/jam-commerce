@@ -94,9 +94,11 @@ export default function HomePage() {
       try {
         const { getSupabaseBrowserClient } = await import("@/lib/supabase/client");
         const supabase = getSupabaseBrowserClient();
-        const { data: authState } = supabase.auth.onAuthStateChange((_event, session) => {
+        const cachedIdentity = readCustomerIdentity();
+        const { data: authState } = supabase.auth.onAuthStateChange((event, session) => {
           if (!active) return;
           const sessionUser = session?.user ?? null;
+          if (event === "INITIAL_SESSION" && !sessionUser && cachedIdentity) return;
           saveCustomerIdentity(sessionUser);
           setSignedIn(Boolean(sessionUser));
           setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
@@ -118,6 +120,7 @@ export default function HomePage() {
 
         if (!active) return;
 
+        if (sessionResult.error) throw sessionResult.error;
         const sessionUser = sessionResult.data.session?.user ?? null;
         saveCustomerIdentity(sessionUser);
         setSignedIn(Boolean(sessionUser));

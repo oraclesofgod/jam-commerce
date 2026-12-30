@@ -37,11 +37,13 @@ export default function ProfilePage() {
     let alive = true;
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try {
-      setCachedIdentity(readCustomerIdentity());
+      const initialCachedIdentity = readCustomerIdentity();
+      setCachedIdentity(initialCachedIdentity);
       supabase = getSupabaseBrowserClient();
-      const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
         if (!alive) return;
         const nextUser = session?.user ?? null;
+        if (event === "INITIAL_SESSION" && !nextUser && initialCachedIdentity) return;
         setUser(nextUser);
         saveCustomerIdentity(nextUser);
         if (!nextUser) {
@@ -51,7 +53,7 @@ export default function ProfilePage() {
       });
       supabase.auth.getSession().then(async ({ data, error }) => {
         if (!alive) return;
-        if (error) setAccountError(error.message);
+        if (error) throw error;
         const currentUser = data.session?.user ?? null;
         if (!alive) return;
         setUser(currentUser);
@@ -136,13 +138,13 @@ export default function ProfilePage() {
       <section className="profile-card">
         <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
         <div>
-          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : cachedIdentity && loading ? "RESTORING YOUR ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
-          <h2>{user || (cachedIdentity && loading) ? displayName : loading ? "" : "Your personal space."}</h2>
-          <p>{user || (cachedIdentity && loading) ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
+          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : cachedIdentity ? "RESTORING YOUR ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
+          <h2>{user || cachedIdentity ? displayName : loading ? "" : "Your personal space."}</h2>
+          <p>{user || cachedIdentity ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
         </div>
       </section>
 
-      {!loading && !user && (
+      {!loading && !user && !cachedIdentity && (
         <div className="profile-auth-actions">
           <Link className="account-submit" href="/account/">Sign in to your account</Link>
           <p>New to JAM? <Link href="/account/?mode=signup">Create an account</Link></p>

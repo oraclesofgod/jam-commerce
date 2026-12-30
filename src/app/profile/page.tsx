@@ -10,7 +10,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
-import { createProfileAvatarUrl, migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
+import { createProfileAvatarUrl, migrateLegacyProfileAvatar, profileAvatarPath } from "@/lib/profile-avatar";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -107,7 +107,7 @@ export default function ProfilePage() {
       const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: path }).eq("id", user.id);
       if (profileError) throw profileError;
       if (avatarUrl) {
-        const previousPath = avatarUrl.includes("/storage/v1/object/sign/jam-customer-media/") ? "" : (typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
+        const previousPath = profileAvatarPath(user.user_metadata?.avatar_url);
         if (previousPath && previousPath.startsWith(user.id + "/")) {
           await supabase.storage.from("jam-customer-media").remove([previousPath]);
         }

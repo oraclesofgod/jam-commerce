@@ -10,8 +10,8 @@ import BrandMark from "@/components/brand-mark";
 import ProductDiscoveryRail, { saveFavorites } from "@/components/product-discovery-rail";
 import { money } from "@/lib/products";
 import { useCatalogProducts } from "@/lib/catalog";
-import { saveCustomerIdentity } from "@/lib/customer-identity";
-import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
+import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
+import { createProfileAvatarUrl, migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 type Campaign = {
   title: string;
@@ -74,6 +74,16 @@ export default function HomePage() {
       const storedFavorites = JSON.parse(localStorage.getItem("jam-favorites") || "[]");
       setSaved(Array.isArray(storedFavorites) ? storedFavorites : []);
     } catch { setSaved([]); }
+
+    // Paint the returning customer's cached identity immediately. This is
+    // presentation-only; Supabase still validates the real session below.
+    const cachedIdentity = readCustomerIdentity();
+    if (cachedIdentity) {
+      setSignedIn(true);
+      setCustomerName(firstName(cachedIdentity.name));
+      setAvatar("");
+      setIdentityReady(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -90,7 +100,11 @@ export default function HomePage() {
           saveCustomerIdentity(sessionUser);
           setSignedIn(Boolean(sessionUser));
           setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
-          setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
+          setAvatar("");
+          if (sessionUser) {
+            void Promise.resolve().then(() => createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url))
+              .then(url => { if (active) setAvatar(url); });
+          }
         });
         authSubscription = authState.subscription;
 
@@ -108,12 +122,15 @@ export default function HomePage() {
         saveCustomerIdentity(sessionUser);
         setSignedIn(Boolean(sessionUser));
         setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
-        setAvatar(sessionUser?.user_metadata?.avatar_url ? String(sessionUser.user_metadata.avatar_url) : "");
+        setAvatar("");
         if (sessionUser) {
-          void migrateLegacyProfileAvatar(sessionUser).then((updatedUser) => {
+          void createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url)
+            .then(url => { if (active) setAvatar(url); });
+          void migrateLegacyProfileAvatar(sessionUser).then(async (updatedUser) => {
             if (!active) return;
             saveCustomerIdentity(updatedUser);
-            setAvatar(typeof updatedUser.user_metadata?.avatar_url === "string" ? updatedUser.user_metadata.avatar_url : "");
+            const url = await createProfileAvatarUrl(supabase, updatedUser.user_metadata?.avatar_url);
+            if (active) setAvatar(url);
           });
         }
 

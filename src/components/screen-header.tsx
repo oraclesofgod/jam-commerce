@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, ShoppingBag, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import BrandMark from "@/components/brand-mark";
+import { readCustomerIdentity } from "@/lib/customer-identity";
+import { createProfileAvatarUrl } from "@/lib/profile-avatar";
 
 
 export default function ScreenHeader({ title, back = false, backHref = "/" }: { title: string; back?: boolean; backHref?: string }) {
@@ -12,24 +14,34 @@ export default function ScreenHeader({ title, back = false, backHref = "/" }: { 
 
   useEffect(() => {
     let alive = true;
+    const cachedIdentity = readCustomerIdentity();
+    if (cachedIdentity) {
+      setSignedIn(true);
+      setAvatar("");
+    }
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try { supabase = getSupabaseBrowserClient(); } catch {
-      setSignedIn(false); setAvatar("");
+      if (!cachedIdentity) setSignedIn(false);
+      setAvatar("");
       return () => { alive = false; };
     }
-    supabase.auth.getSession().then(({ data }) => {
+    const applyUser = (user: import("@supabase/supabase-js").User | null) => {
       if (!alive) return;
-      const user = data.session?.user ?? null;
       setSignedIn(Boolean(user));
-      setAvatar(typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
-    }).catch(() => {
-      if (alive) { setSignedIn(false); setAvatar(""); }
-    });
+      setAvatar("");
+      if (user) {
+        void Promise.resolve().then(() => createProfileAvatarUrl(supabase, user.user_metadata?.avatar_url))
+          .then(url => { if (alive) setAvatar(url); });
+      }
+    };
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!alive) return;
-      const user = session?.user ?? null;
-      setSignedIn(Boolean(user));
-      setAvatar(typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
+      applyUser(session?.user ?? null);
+    });
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) throw error;
+      applyUser(data.session?.user ?? null);
+    }).catch(() => {
+      if (alive && !cachedIdentity) setSignedIn(false);
     });
     return () => {
       alive = false;

@@ -262,10 +262,10 @@ export default function HomePage() {
         <div className="collection-ribbon-window">
           <div className="collection-ribbon-track">
             <span>
-              PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i>
+              PERFUMES <i>·</i> BODY MISTS <i>·</i> WATCHES <i>·</i> BAGS <i>·</i> BEAUTY <i>·</i> GIFTING <i>·</i>
             </span>
             <span aria-hidden="true">
-              PERFUMES <i>✦</i> BODY MISTS <i>✦</i> WATCHES <i>✦</i> BAGS <i>✦</i> BEAUTY <i>✦</i> GIFTING <i>✦</i>
+              PERFUMES <i>·</i> BODY MISTS <i>·</i> WATCHES <i>·</i> BAGS <i>·</i> BEAUTY <i>·</i> GIFTING <i>·</i>
             </span>
           </div>
         </div>

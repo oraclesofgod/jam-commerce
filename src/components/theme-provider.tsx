@@ -2,29 +2,36 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-type Theme = "light" | "dark";
-type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) => void };
+export type JamTheme = "signature" | "midnight" | "blush";
+type ThemeContextValue = { theme: JamTheme; setTheme: (theme: JamTheme) => void };
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function readTheme(): Theme {
-  const active = document.documentElement.dataset.theme;
-  if (active === "dark" || active === "light") return active;
-  try {
-    const saved = window.localStorage.getItem("jam-theme");
-    if (saved === "dark" || saved === "light") return saved;
-  } catch {
-    // Storage can be unavailable in private browsing; fall back to the OS preference.
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function normalizeTheme(value: string | null): JamTheme {
+  if (value === "midnight" || value === "dark") return "midnight";
+  if (value === "blush") return "blush";
+  return "signature";
 }
 
-function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.style.colorScheme = theme;
+function applyTheme(theme: JamTheme) {
+  const root = document.documentElement;
+  // Keep the legacy dark selector working while exposing a clean theme-pack name.
+  root.dataset.theme = theme === "midnight" ? "dark" : theme;
+  root.dataset.jamTheme = theme;
+  root.style.colorScheme = theme === "midnight" ? "dark" : "light";
+}
+
+function readTheme(): JamTheme {
+  try {
+    const saved = window.localStorage.getItem("jam-theme");
+    if (saved) return normalizeTheme(saved);
+  } catch {
+    // Storage may be unavailable; Signature remains the safe brand default.
+  }
+  return "signature";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<JamTheme>("signature");
 
   useEffect(() => {
     const initial = readTheme();
@@ -33,7 +40,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const onStorage = (event: StorageEvent) => {
       if (event.key !== "jam-theme") return;
-      const next: Theme = event.newValue === "dark" ? "dark" : "light";
+      const next = normalizeTheme(event.newValue);
       applyTheme(next);
       setThemeState(next);
     };
@@ -41,7 +48,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const setTheme = (next: Theme) => {
+  const setTheme = (next: JamTheme) => {
     applyTheme(next);
     setThemeState(next);
     try {

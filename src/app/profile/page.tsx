@@ -10,7 +10,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
-import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
+import { createProfileAvatarUrl, migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
@@ -29,7 +29,8 @@ export default function ProfilePage() {
   const [accountError, setAccountError] = useState("");
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
-  const avatarUrl = typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "";
+  const [avatarUrl, setAvatarUrl] = useState("");
+  useEffect(() => { let alive = true; if (!user) { setAvatarUrl(""); return; } void createProfileAvatarUrl(getSupabaseBrowserClient(), user.user_metadata?.avatar_url).then(url => { if (alive) setAvatarUrl(url); }); return () => { alive = false; }; }, [user]);
 
   useEffect(() => {
     let alive = true;
@@ -101,19 +102,18 @@ export default function ProfilePage() {
       const path = user.id + "/profile-" + Date.now() + "." + extension;
       const { error: uploadError } = await supabase.storage.from("jam-customer-media").upload(path, file, { contentType: file.type, cacheControl: "3600" });
       if (uploadError) throw uploadError;
-      const { data } = supabase.storage.from("jam-customer-media").getPublicUrl(path);
-      const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
+      const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: path } });
       if (updateError) throw updateError;
-      const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: data.publicUrl }).eq("id", user.id);
+      const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: path }).eq("id", user.id);
       if (profileError) throw profileError;
       if (avatarUrl) {
-        const marker = "/object/public/jam-customer-media/";
-        const previousPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split("?")[0]) : "";
+        const previousPath = avatarUrl.includes("/storage/v1/object/sign/jam-customer-media/") ? "" : (typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "");
         if (previousPath && previousPath.startsWith(user.id + "/")) {
           await supabase.storage.from("jam-customer-media").remove([previousPath]);
         }
       }
       setUser(updated.user);
+      setAvatarUrl(await createProfileAvatarUrl(supabase, path));
       saveCustomerIdentity(updated.user);
     } catch (cause) {
       setAccountError(cause instanceof Error ? cause.message : "Unable to save your profile photo.");

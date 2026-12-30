@@ -34,7 +34,8 @@ export default function ScreenHeader({ title, back = false, backHref = "/" }: { 
           .then(url => { if (alive) setAvatar(url); });
       }
     };
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION" && !session?.user && cachedIdentity) return;
       applyUser(session?.user ?? null);
     });
     supabase.auth.getSession().then(({ data, error }) => {

@@ -2586,3 +2586,122 @@ html[data-theme="dark"] .control-import-sample p strong{color:#F1F3F2}
 .control-inventory-import .control-import-preview .control-import-cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
 html[data-theme="dark"] .control-inventory-import .control-import-preview p strong{color:#F1F3F2}
 @media(max-width:520px){.control-inventory-import .control-section-head{align-items:flex-start;flex-direction:column}.control-inventory-import .control-import-file{width:100%}}
+
+
+/* JAM Signature Theme Packs — token-led soft theme, without OS dark-mode override. */
+:root[data-jam-theme="signature"] { color-scheme: light; }
+:root[data-jam-theme="blush"] {
+  color-scheme: light;
+  --paper: #F8EFF0;
+  --ink: #352C31;
+  --muted: #887B80;
+  --line: #EADDE0;
+  --espresso: #493B42;
+  --blue: #B8D7E5;
+  --pink: #E7AFC0;
+  --jam-surface: #F3E7EA;
+  --jam-blue-deep: #668FA3;
+}
+html[data-jam-theme="blush"], html[data-jam-theme="blush"] body {
+  background: #F1E7E9;
+  color: var(--ink);
+}
+html[data-jam-theme="blush"] .app-shell,
+html[data-jam-theme="blush"] .product-screen { background: var(--paper); color: var(--ink); }
+html[data-jam-theme="blush"] .profile-card,
+html[data-jam-theme="blush"] .settings-row,
+html[data-jam-theme="blush"] .theme-preference,
+html[data-jam-theme="blush"] .profile-brand,
+html[data-jam-theme="blush"] .bag-total,
+html[data-jam-theme="blush"] .checkout-summary,
+html[data-jam-theme="blush"] .fragrance-filters,
+html[data-jam-theme="blush"] .fragrance-results,
+html[data-jam-theme="blush"] .gift-guidance,
+html[data-jam-theme="blush"] .gift-results,
+html[data-jam-theme="blush"] .rewards-balance-panel,
+html[data-jam-theme="blush"] .rewards-history {
+  background: #FFF9FA;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-jam-theme="blush"] .bottom-nav {
+  background: rgba(255, 249, 250, .96);
+  border-color: var(--line);
+}
+html[data-jam-theme="blush"] .nav-item.selected,
+html[data-jam-theme="blush"] .brand-note p em,
+html[data-jam-theme="blush"] .catalog-intro h2 em,
+html[data-jam-theme="blush"] .settings-coming-soon { color: #A85F79; }
+html[data-jam-theme="blush"] .campaign,
+html[data-jam-theme="blush"] .brand-note {
+  background: linear-gradient(135deg, #493B42, #66505A);
+  color: #FFF9FA;
+}
+html[data-jam-theme="blush"] .campaign h1 em { color: #F0BFD0; }
+html[data-jam-theme="blush"] .campaign-cta,
+html[data-jam-theme="blush"] .checkout-button,
+html[data-jam-theme="blush"] .account-submit {
+  background: #493B42;
+  color: #FFF9FA;
+}
+html[data-jam-theme="blush"] .category-pill.active {
+  background: #493B42;
+  color: #FFF9FA;
+}
+html[data-jam-theme="blush"] .icon-button,
+html[data-jam-theme="blush"] .screen-action,
+html[data-jam-theme="blush"] .screen-back,
+html[data-jam-theme="blush"] .checkout-back,
+html[data-jam-theme="blush"] .settings-icon,
+html[data-jam-theme="blush"] .profile-menu-icon,
+html[data-jam-theme="blush"] .empty-icon {
+  background: #F0E1E5;
+  color: #493B42;
+}
+html[data-jam-theme="blush"] .profile-menu-row,
+html[data-jam-theme="blush"] .settings-row { border-color: var(--line); color: var(--ink); }
+html[data-jam-theme="blush"] .profile-menu-copy small,
+html[data-jam-theme="blush"] .settings-copy small,
+html[data-jam-theme="blush"] .settings-note,
+html[data-jam-theme="blush"] .settings-intro p:last-child { color: #887B80; }
+html[data-jam-theme="blush"] .delivery-form input,
+html[data-jam-theme="blush"] .delivery-form textarea,
+html[data-jam-theme="blush"] .delivery-form select,
+html[data-jam-theme="blush"] .search-field,
+html[data-jam-theme="blush"] .search-field input,
+html[data-jam-theme="blush"] .jam-discover-form-grid input,
+html[data-jam-theme="blush"] .jam-discover-form-grid select {
+  background: #FFF9FA;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-jam-theme="blush"] .theme-pack-option.active {
+  border-color: #B97891;
+  box-shadow: 0 0 0 1px #B97891;
+}
+html[data-jam-theme="blush"] .control-room,
+html[data-jam-theme="blush"] [class*="control-"] { color: var(--ink); }
+html[data-jam-theme="blush"] [class*="control-card"],
+html[data-jam-theme="blush"] [class*="control-panel"],
+html[data-jam-theme="blush"] [class*="control-section"] {
+  background: #FFF9FA;
+  border-color: var(--line);
+}
+
+.theme-pack-preference { display: block; padding: 16px; }
+.theme-pack-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.theme-pack-heading .settings-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.theme-pack-heading .settings-copy strong { font-size: 13px; }
+.theme-pack-heading .settings-copy small { color: var(--muted); font-size: 10px; }
+.theme-pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.theme-pack-option {
+  display: flex; min-width: 0; flex-direction: column; gap: 7px; padding: 9px;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--paper);
+  color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+}
+.theme-pack-option.active { border-color: #7399A8; box-shadow: 0 0 0 1px #7399A8; }
+.theme-pack-swatches { display: flex; overflow: hidden; width: 100%; height: 25px; border-radius: 7px; }
+.theme-pack-swatches i { display: block; flex: 1; }
+.theme-pack-label { display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 10px; }
+.theme-pack-option small { min-height: 25px; color: var(--muted); font-size: 8px; line-height: 1.4; }
+@media (max-width: 370px) { .theme-pack-grid { gap: 5px; } .theme-pack-option { padding: 7px; } .theme-pack-option small { font-size: 7px; } }

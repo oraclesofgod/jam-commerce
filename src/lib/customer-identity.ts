@@ -1,31 +1,17 @@
-export type CustomerIdentity = { name: string; email: string; avatar: string };
+export type CustomerIdentity = { name: string; email: string; avatar: string; userId?: string };
 const KEY = "jam-customer-identity-v1";
 
 export function readCustomerIdentity(): CustomerIdentity | null {
   if (typeof window === "undefined") return null;
   try {
-    const projectRef = (() => { try { return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "").hostname.split(".")[0]; } catch { return ""; } })();
-    const raw = projectRef ? localStorage.getItem(`sb-${projectRef}-auth-token`) : null;
-    if (!raw) {
-      localStorage.removeItem(KEY);
-      return null;
-    }
-    const session = JSON.parse(raw) as { user?: { email?: string; user_metadata?: { full_name?: string; name?: string; avatar_url?: string } } };
-    const user = session.user;
-    const name = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || "";
-    if (!name) {
-      localStorage.removeItem(KEY);
-      return null;
-    }
-    const identity = { name: name.trim(), email: user?.email || "", avatar: user?.user_metadata?.avatar_url || "" };
-    localStorage.setItem(KEY, JSON.stringify(identity));
-    return identity;
-  } catch {
-    try { localStorage.removeItem(KEY); } catch {}
-    return null;
-  }
+    // Presentation-only cache, independent of the secure Supabase session token.
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as Partial<CustomerIdentity>;
+    if (typeof value.name !== "string" || !value.name.trim()) return null;
+    return { name: value.name.trim(), email: typeof value.email === "string" ? value.email : "", avatar: typeof value.avatar === "string" ? value.avatar : "", userId: typeof value.userId === "string" ? value.userId : undefined };
+  } catch { return null; }
 }
-
 export function saveCustomerIdentity(user: { email?: string; user_metadata?: Record<string, unknown> } | null) {
   if (typeof window === "undefined") return;
   try {

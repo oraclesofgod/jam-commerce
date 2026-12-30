@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Package, ShoppingBag, Truck, Clock, ChevronDown, ChevronUp } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { readCustomerIdentity } from "@/lib/customer-identity";
 import { money } from "@/lib/products";
 import ScreenHeader from "@/components/screen-header";
 import AppNavigation from "@/components/app-navigation";
@@ -153,7 +154,13 @@ export default function OrdersPage() {
         <p>Every order, together in one place.</p>
       </section>
 
-      {loading ? null : !user ? (
+      {loading ? (
+        <div className="customer-empty customer-session-restoring" role="status">
+          <span><ShoppingBag size={23} /></span>
+          <h3>Restoring your account…</h3>
+          <p>{readCustomerIdentity() ? "Checking your saved JAM session and loading your purchases." : "Checking your JAM account session."}</p>
+        </div>
+      ) : !user ? (
         <div className="customer-empty">
           <span><ShoppingBag size={23} /></span>
           <h3>Your orders live here.</h3>

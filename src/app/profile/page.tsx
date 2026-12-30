@@ -3,18 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { UserRound, Camera } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
-import BrandMark from "@/components/brand-mark";
 import Link from "next/link";
-import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight, Award } from "lucide-react";
+import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings, ArrowUpRight, Gift } from "lucide-react";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
-import { saveCustomerIdentity } from "@/lib/customer-identity";
-import { migrateLegacyProfileAvatar } from "@/lib/profile-avatar";
+import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
+import { createProfileAvatarUrl, migrateLegacyProfileAvatar, profileAvatarPath } from "@/lib/profile-avatar";
+import ScreenHeader from "@/components/screen-header";
 
 const rows = [
   { label: "My orders", sub: "Track and manage your purchases", href: "/orders/", Icon: ShoppingBag },
-  { label: "JAM Rewards", sub: "Your loyalty experience and points", href: "/rewards/", Icon: Award },
+  { label: "JAM Rewards", sub: "Your loyalty experience and points", href: "/rewards/", Icon: Gift },
   { label: "Saved favourites", sub: "Your personal edit", href: "/favorites/", Icon: Heart },
   { label: "Delivery details", sub: "Addresses and preferences", href: "/addresses/", Icon: MapPin },
   { label: "Settings", sub: "Personalise your JAM experience", href: "/settings/", Icon: Settings },
@@ -23,26 +23,42 @@ const rows = [
 
 export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null);
+  const [cachedIdentity, setCachedIdentity] = useState<ReturnType<typeof readCustomerIdentity>>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
-  const avatarUrl = typeof user?.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : "";
+  const [avatarUrl, setAvatarUrl] = useState("");
+  useEffect(() => { let alive = true; if (!user) { setAvatarUrl(""); return; } void createProfileAvatarUrl(getSupabaseBrowserClient(), user.user_metadata?.avatar_url).then(url => { if (alive) setAvatarUrl(url); }); return () => { alive = false; }; }, [user]);
 
   useEffect(() => {
     let alive = true;
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try {
+      const initialCachedIdentity = readCustomerIdentity();
+      setCachedIdentity(initialCachedIdentity);
       supabase = getSupabaseBrowserClient();
+      const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+        if (!alive) return;
+        const nextUser = session?.user ?? null;
+        if (event === "INITIAL_SESSION" && !nextUser && initialCachedIdentity) return;
+        setUser(nextUser);
+        saveCustomerIdentity(nextUser);
+        if (!nextUser) {
+          setIsAdmin(false);
+          setCachedIdentity(null);
+        }
+      });
       supabase.auth.getSession().then(async ({ data, error }) => {
         if (!alive) return;
-        if (error) setAccountError(error.message);
+        if (error) throw error;
         const currentUser = data.session?.user ?? null;
         if (!alive) return;
         setUser(currentUser);
         saveCustomerIdentity(currentUser);
+        if (!currentUser) setCachedIdentity(null);
         setLoading(false);
         if (currentUser) {
           void migrateLegacyProfileAvatar(currentUser).then((updatedUser) => {
@@ -57,9 +73,6 @@ export default function ProfilePage() {
         if (!alive) return;
         setAccountError(cause instanceof Error ? cause.message : "Unable to load your account.");
         setLoading(false);
-      });
-      const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (alive) { setUser(session?.user ?? null); saveCustomerIdentity(session?.user ?? null); if (!session?.user) setIsAdmin(false); }
       });
       return () => {
         alive = false;
@@ -87,8 +100,8 @@ export default function ProfilePage() {
     }
   }
 
-  const displayName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || "JAM customer";
-  const accountEmail = user?.email || "";
+  const displayName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || cachedIdentity?.name || "JAM customer";
+  const accountEmail = user?.email || cachedIdentity?.email || "";
 
   async function uploadAvatar(file?: File) {
     if (!file || !user) return;
@@ -101,19 +114,18 @@ export default function ProfilePage() {
       const path = user.id + "/profile-" + Date.now() + "." + extension;
       const { error: uploadError } = await supabase.storage.from("jam-customer-media").upload(path, file, { contentType: file.type, cacheControl: "3600" });
       if (uploadError) throw uploadError;
-      const { data } = supabase.storage.from("jam-customer-media").getPublicUrl(path);
-      const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
+      const { data: updated, error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: path } });
       if (updateError) throw updateError;
-      const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: data.publicUrl }).eq("id", user.id);
+      const { error: profileError } = await supabase.from("customer_profiles").update({ avatar_path: path }).eq("id", user.id);
       if (profileError) throw profileError;
       if (avatarUrl) {
-        const marker = "/object/public/jam-customer-media/";
-        const previousPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split("?")[0]) : "";
+        const previousPath = profileAvatarPath(user.user_metadata?.avatar_url);
         if (previousPath && previousPath.startsWith(user.id + "/")) {
           await supabase.storage.from("jam-customer-media").remove([previousPath]);
         }
       }
       setUser(updated.user);
+      setAvatarUrl(await createProfileAvatarUrl(supabase, path));
       saveCustomerIdentity(updated.user);
     } catch (cause) {
       setAccountError(cause instanceof Error ? cause.message : "Unable to save your profile photo.");
@@ -122,18 +134,17 @@ export default function ProfilePage() {
 
   return (
     <main className="app-shell inner-screen profile-screen">
-      <header className="screen-header jam-profile-heading"><div><BrandMark className="screen-brand-logo" /><h1>Your account</h1></div><Link href="/bag/" className="screen-action" aria-label="Shopping bag"><ShoppingBag size={18} /></Link></header>
+      <ScreenHeader title="Your account" showAccount={false} />
       <section className="profile-card">
         <div className="profile-avatar-wrap"><div className="profile-avatar-large">{avatarUrl ? <img src={avatarUrl} alt="Your profile photo" /> : <UserRound size={31}/>}</div>{user && <><input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void uploadAvatar(event.target.files?.[0])}/><button type="button" className="profile-avatar-edit" onClick={() => avatarInput.current?.click()} disabled={avatarBusy} aria-label="Change profile photo"><Camera size={15}/></button></>}</div>
         <div>
-          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
-          <h2>{user ? displayName : loading ? "" : "Your personal space."}</h2>
-          <p>{user ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
+          <p className="eyebrow">{user ? "YOUR JAM ACCOUNT" : cachedIdentity ? "RESTORING YOUR ACCOUNT" : loading ? "" : "WELCOME TO JAM"}</p>
+          <h2>{user || cachedIdentity ? displayName : loading ? "" : "Your personal space."}</h2>
+          <p>{user || cachedIdentity ? accountEmail : loading ? "" : "Keep your details and favourites together."}</p>
         </div>
-        <Link href="/bag/" className="profile-card-bag" aria-label="Open shopping bag" title="Shopping bag"><ShoppingBag size={19}/><span>Bag</span></Link>
       </section>
 
-      {!loading && !user && (
+      {!loading && !user && !cachedIdentity && (
         <div className="profile-auth-actions">
           <Link className="account-submit" href="/account/">Sign in to your account</Link>
           <p>New to JAM? <Link href="/account/?mode=signup">Create an account</Link></p>

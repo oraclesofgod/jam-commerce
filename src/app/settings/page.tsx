@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import ThemePreference from "@/components/theme-preference";
-import BrandMark from "@/components/brand-mark";
-import { Bell, ChevronRight, LockKeyhole, MapPin, ShieldCheck, UserRound } from "lucide-react";
+import { Bell, ChevronRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import AppNavigation from "@/components/app-navigation";
+import ScreenHeader from "@/components/screen-header";
 
 const availableOptions = [
-  { title: "Personal details", description: "View your JAM account information", icon: UserRound, href: "/profile/" },
-  { title: "Delivery addresses", description: "Manage where your JAM orders arrive", icon: MapPin, href: "/addresses/" },
   { title: "Sign-in & password", description: "Manage access to your JAM account", icon: LockKeyhole, href: "/account/" },
 ];
 
@@ -18,7 +17,7 @@ const upcomingOptions = [
 export default function SettingsPage() {
   return (
     <main className="app-shell inner-screen settings-screen">
-      <header className="settings-page-heading"><BrandMark className="screen-brand-logo" /><div><p className="eyebrow">JOMI’S AURA & MART</p><h1>Settings</h1></div></header>
+      <ScreenHeader title="Settings" back backHref="/profile/" />
       <div className="settings-intro">
         <p className="eyebrow">MAKE JAM YOURS</p>
         <h2>Your preferences,<br /><em>your way.</em></h2>
@@ -45,6 +44,7 @@ export default function SettingsPage() {
         <span>JOMI’S AURA & MART</span>
         <p>Thoughtful details. A more personal way to shop.</p>
       </div>
+      <AppNavigation />
     </main>
   );
 }

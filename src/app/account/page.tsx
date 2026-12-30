@@ -13,7 +13,22 @@ function accountRedirect(mode?: string) {
 }
 export default function AccountPage() {
   const [mode,setMode]=useState<Mode>("signin"),[name,setName]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[showPassword,setShowPassword]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState("");
-  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("mode");if(requested==="reset"||requested==="signup"||requested==="signin")setMode(requested);},[]);
+  useEffect(()=>{
+    const requested=new URLSearchParams(window.location.search).get("mode");
+    if(requested==="reset"||requested==="signup"||requested==="signin")setMode(requested);
+    let subscription:{unsubscribe:()=>void}|undefined;
+    try {
+      const {data}=getSupabaseBrowserClient().auth.onAuthStateChange((event)=>{
+        if(event==="PASSWORD_RECOVERY"){
+          setMode("reset");
+          setMessage("");
+          setError("");
+        }
+      });
+      subscription=data.subscription;
+    } catch {}
+    return ()=>subscription?.unsubscribe();
+  },[]);
   async function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");setError("");try{const supabase=getSupabaseBrowserClient();
     if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;
       if(data.session){try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;}setMessage("Your account has been created. Please check your email to confirm it, then sign in to continue.");

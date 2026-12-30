@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml", sizes: "any" }], shortcut: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }], apple: [{ url: `${basePath}/apple-touch-icon.svg`, type: "image/svg+xml" }] },
   appleWebApp: { capable: true, title: "JAM", statusBarStyle: "default" },
 };
-export const viewport: Viewport = { themeColor: "#17232C", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#F8F7F4", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><head><script dangerouslySetInnerHTML={{__html: `(()=>{const root=document.documentElement;let theme;try{const saved=localStorage.getItem("jam-theme");if(saved==="dark"||saved==="light")theme=saved;}catch(e){}if(!theme){try{theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){theme="light";}}root.dataset.theme=theme;root.style.colorScheme=theme;})();`}} /></head><body><ThemeProvider><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></ThemeProvider></body></html>;
+  return <html lang="en"><head><script dangerouslySetInnerHTML={{__html: `(()=>{const root=document.documentElement;let theme="signature";try{const saved=localStorage.getItem("jam-theme");if(saved==="midnight"||saved==="dark")theme="midnight";else if(saved==="blush")theme="blush";}catch(e){}root.dataset.jamTheme=theme;root.dataset.theme=theme==="midnight"?"dark":theme;root.style.colorScheme=theme==="midnight"?"dark":"light";})();`}} /></head><body><ThemeProvider><PwaProvider><FirstVisitWelcome />{children}<PostSignupInstallPrompt /></PwaProvider></ThemeProvider></body></html>;
 }

@@ -40,8 +40,11 @@ export default function ScreenHeader({ title, back = false, backHref = "/", show
     });
     supabase.auth.getSession().then(({ data, error }) => {
       if (error) throw error;
-      applyUser(data.session?.user ?? null);
+      const currentUser = data.session?.user ?? null;
+      if (!currentUser && cachedIdentity) return;
+      applyUser(currentUser);
     }).catch(() => {
+      // A temporary refresh/network failure must not flash a signed-out header.
       if (alive && !cachedIdentity) setSignedIn(false);
     });
     return () => {

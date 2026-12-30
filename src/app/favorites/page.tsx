@@ -33,7 +33,7 @@ export default function FavoritesPage() {
 
   return (
     <main className="app-shell inner-screen">
-      <ScreenHeader title="Your favourites" />
+      <ScreenHeader title="Your favourites" back backHref="/profile/" />
       <div className="catalog-intro compact">
         <p className="eyebrow">SAVED FOR LATER</p>
         <h2>Pieces worth<br /><em>coming back to.</em></h2>

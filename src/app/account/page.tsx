@@ -5,6 +5,7 @@ import Link from "next/link";
 import BrandMark from "@/components/brand-mark";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { saveCustomerIdentity } from "@/lib/customer-identity";
 
 type Mode = "signin" | "signup" | "forgot" | "reset";
 function accountRedirect(mode?: string) {
@@ -31,8 +32,8 @@ export default function AccountPage() {
   },[]);
   async function handleSubmit(event:FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");setError("");try{const supabase=getSupabaseBrowserClient();
     if(mode==="signup"){const {data,error:authError}=await supabase.auth.signUp({email:email.trim(),password,options:{data:{full_name:name.trim()},emailRedirectTo:accountRedirect()}});if(authError)throw authError;
-      if(data.session){try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;}setMessage("Your account has been created. Please check your email to confirm it, then sign in to continue.");
-    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
+      if(data.session){saveCustomerIdentity(data.user);try{localStorage.setItem("jam-show-install-after-auth","1");}catch{}const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;}setMessage("Your account has been created. Please check your email to confirm it, then sign in to continue.");
+    }else if(mode==="signin"){const {data,error:authError}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(authError)throw authError;saveCustomerIdentity(data.user);const basePath=process.env.NEXT_PUBLIC_BASE_PATH??"";window.location.assign(`${window.location.origin}${basePath}/profile/`);return;
     }else if(mode==="forgot"){const {error:authError}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:accountRedirect("reset")});if(authError)throw authError;setMessage("If an account exists for that email, a password reset link will arrive shortly.");
     }else{const {error:authError}=await supabase.auth.updateUser({password});if(authError)throw authError;setMessage("Your password has been updated.");setPassword("");setMode("signin");}
   }catch(cause){setError(cause instanceof Error?cause.message:"We couldn't complete that request. Please try again.");}finally{setBusy(false);}}

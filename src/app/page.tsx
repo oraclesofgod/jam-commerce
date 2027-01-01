@@ -221,7 +221,7 @@ export default function HomePage() {
           ) : null}
           <div className="editorial-greeting" aria-live="polite">
             <span>{customerName ? "YOUR JAM SPACE" : "WELCOME TO JAM"}</span>
-            <strong>{customerName ? \`Hello, \${customerName}\` : "A little more you."}</strong>
+            <strong>{customerName ? `Hello, ${customerName}` : "A little more you."}</strong>
           </div>
         </div>
         <Link href="/" className="editorial-wordmark" aria-label="JAM home"><BrandMark /></Link>

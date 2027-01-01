@@ -84,7 +84,7 @@ export default function OrdersPage() {
         if (alive && sequence === orderRequest && cached) {
           setOrders(cached);
           setLoading(false);
-        } else if (alive && sequence === orderRequest && !cached) {
+        } else if (alive && sequence === orderRequest && !cached && previousUserId !== current.id) {
           setLoading(true);
         }
         const { data, error: ordersError } = await db

@@ -259,7 +259,7 @@ export default function HomePage() {
         </div>
         <div className="editorial-category-grid">
           {categoryHighlights.map((product, index) => (
-            <Link href={\`/catalog/?category=\${encodeURIComponent(product.category)}\`} className={\`editorial-category-tile editorial-category-\${index + 1}\`} key={product.category}>
+            <Link href={`/catalog/?category=${encodeURIComponent(product.category)}`} className={`editorial-category-tile editorial-category-${index + 1}`} key={product.category}>
               <div className="editorial-category-image">{product.image ? <Image src={product.image} alt="" fill sizes="(max-width:700px) 48vw, 25vw"/> : null}</div>
               <div className="editorial-category-overlay"/>
               <div className="editorial-category-copy"><span>0{index + 1} / JAM COLLECTION</span><strong>{product.category}</strong><i>Explore <ArrowUpRight size={15}/></i></div>
@@ -287,13 +287,13 @@ export default function HomePage() {
         <div className="editorial-product-grid">
           {featuredProducts.map((product, index) => (
             <article className="editorial-product" key={product.slug}>
-              <Link href={\`/item/?slug=\${encodeURIComponent(product.slug)}\`} className="editorial-product-visual">
+              <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="editorial-product-visual">
                 {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 45vw, 28vw"/> : <span>JAM</span>}
                 <span className="editorial-product-number">NO. {String(index + 1).padStart(2,"0")}</span>
               </Link>
-              <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? \`Remove \${product.name} from favourites\` : \`Save \${product.name}\`}><Heart size={17} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
+              <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? `Remove ${product.name} from favourites` : `Save ${product.name}`}><Heart size={17} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
               <div className="editorial-product-details">
-                <div><Link href={\`/item/?slug=\${encodeURIComponent(product.slug)}\`}>{product.name}</Link><span>{product.category}</span></div>
+                <div><Link href={`/item/?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link><span>{product.category}</span></div>
                 <strong>{money(product.price)}</strong>
               </div>
             </article>

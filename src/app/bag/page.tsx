@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck } from "lucide-react";
 import AppNavigation from "@/components/app-navigation";
 import ScreenHeader from "@/components/screen-header";
@@ -45,10 +45,10 @@ export default function BagPage() {
     }
   }, [products, loading]);
 
-  const items = useMemo(() => lines.map((line) => ({
-    line,
-    product: products.find((product) => product.slug === line.slug),
-  })).filter((entry): entry is { line: Line; product: NonNullable<typeof entry.product> } => !!entry.product), [lines, products]);
+  const items = lines.flatMap((line) => {
+    const product = products.find((entry) => entry.slug === line.slug);
+    return product ? [{ line, product }] : [];
+  });
 
   const totalQuantity = lines.reduce((sum, line) => sum + line.qty, 0);
   const subtotal = items.reduce((sum, { line, product }) => sum + product.price * line.qty, 0);

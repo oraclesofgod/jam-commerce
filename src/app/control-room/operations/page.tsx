@@ -58,7 +58,7 @@ export default function ControlRoomOperations(){
   setOrders(orderRows);setProducts(productRows);setAlerts((alertData??[]) as OperationsAlert[]);
   setAssignees((assigneeData??[]) as OperationsAssignee[]);setNotifications((notificationData??[]) as AdminNotification[]);
   setLastUpdated(new Date());
- },[]););
+ },[]);
 
  useEffect(()=>{
   let alive=true;

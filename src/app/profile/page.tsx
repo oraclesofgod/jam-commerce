@@ -35,6 +35,9 @@ export default function ProfilePage() {
     let alive = true;
     if (!user) return () => { alive = false; };
     const avatarPath = profileAvatarPath(user.user_metadata?.avatar_url);
+    const identity = readCustomerIdentity();
+    if (identity?.userId !== user.id) setAvatarUrl("");
+    else if (identity.avatarPreview) setAvatarUrl(identity.avatarPreview);
     if (!avatarPath) { setAvatarUrl(""); return () => { alive = false; }; }
     void createProfileAvatarUrl(getSupabaseBrowserClient(), avatarPath)
       .then(url => { if (alive && url) setAvatarUrl(url); });
@@ -71,7 +74,7 @@ export default function ProfilePage() {
         if (!alive) return;
         setUser(currentUser);
         saveCustomerIdentity(currentUser);
-        if (!currentUser) setCachedIdentity(null);
+        if (!currentUser) { setCachedIdentity(null); setAvatarUrl(""); }
         setLoading(false);
         if (currentUser) {
           void migrateLegacyProfileAvatar(currentUser).then((updatedUser) => {

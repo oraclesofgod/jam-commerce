@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
-const CACHE_NAME = `jam-shell-v8${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `jam-shell-v9${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,
@@ -35,7 +35,7 @@ async function refreshCachedResponse(request, cache) {
 }
 
 function isCacheableStaticAsset(url) {
-  return url.pathname.includes("/_next/static/")
+  return url.pathname.includes("/_next/static/") || url.pathname.endsWith("/_next/image")
     || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname);
 }
 

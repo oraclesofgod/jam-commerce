@@ -13,7 +13,7 @@ export default function ScreenHeader({title,back=false,backHref="/",showAccount=
  useEffect(()=>{
   let alive=true;
   const cachedIdentity=readCustomerIdentity();
-  if(cachedIdentity){setSignedIn(true);if(cachedIdentity.avatar){void createProfileAvatarUrl(getSupabaseBrowserClient(),cachedIdentity.avatar).then(url=>{if(alive&&url)setAvatar(url);}).catch(()=>{});}}
+  if(cachedIdentity){setSignedIn(true);if(cachedIdentity.avatar){try{const cachedClient=getSupabaseBrowserClient();void createProfileAvatarUrl(cachedClient,cachedIdentity.avatar).then(url=>{if(alive&&url)setAvatar(url);}).catch(()=>{});}catch{}}}
   let supabase:ReturnType<typeof getSupabaseBrowserClient>;
   try{supabase=getSupabaseBrowserClient();}catch{if(!cachedIdentity)setSignedIn(false);return()=>{alive=false;};}
   const applyUser=(user:import("@supabase/supabase-js").User|null)=>{

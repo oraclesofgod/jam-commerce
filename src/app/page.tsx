@@ -147,8 +147,16 @@ export default function HomePage() {
           void migrateLegacyProfileAvatar(sessionUser).then(async (updatedUser) => {
             if (!active) return;
             saveCustomerIdentity(updatedUser);
-            const url = await createProfileAvatarUrl(supabase, updatedUser.user_metadata?.avatar_url);
-            if (active) setAvatar(url);
+            // The private avatar path may live in customer_profiles rather than
+            // auth metadata. Never clear a working cached image on an empty result.
+            let avatarPath: unknown = updatedUser.user_metadata?.avatar_url;
+            if (!avatarPath) {
+              const { data: profile } = await supabase.from("customer_profiles")
+                .select("avatar_path").eq("id", updatedUser.id).maybeSingle();
+              avatarPath = profile?.avatar_path;
+            }
+            const url = await createProfileAvatarUrl(supabase, avatarPath);
+            if (active && url) setAvatar(url);
           });
         }
         setIdentityReady(true);

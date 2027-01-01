@@ -9,7 +9,7 @@ import { ChevronRight, Heart, ShoppingBag, MapPin, Headphones, LogOut, Settings,
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { readCustomerIdentity, saveCustomerIdentity } from "@/lib/customer-identity";
-import { createProfileAvatarUrl, migrateLegacyProfileAvatar, profileAvatarPath } from "@/lib/profile-avatar";
+import { cacheProfileAvatarPreview, createProfileAvatarUrl, migrateLegacyProfileAvatar, profileAvatarPath } from "@/lib/profile-avatar";
 import ScreenHeader from "@/components/screen-header";
 
 const rows = [
@@ -23,14 +23,14 @@ const rows = [
 
 export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null);
-  const [cachedIdentity, setCachedIdentity] = useState<ReturnType<typeof readCustomerIdentity>>(null);
+  const [cachedIdentity, setCachedIdentity] = useState<ReturnType<typeof readCustomerIdentity>>(() => readCustomerIdentity());
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [accountError, setAccountError] = useState("");
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
-  const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState(() => readCustomerIdentity()?.avatarPreview || "");
   useEffect(() => {
     let alive = true;
     if (!user) return () => { alive = false; };

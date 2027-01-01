@@ -49,7 +49,8 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [timelineLoading, setTimelineLoading] = useState(false);
   const [error, setError] = useState("");
-  const requestSequence = useRef(0);\n  const userIdRef = useRef<string | null>(null);
+  const requestSequence = useRef(0);
+  const userIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -129,3 +130,129 @@ export default function OrdersPage() {
     };
   }, []);
 
+  async function toggle(order: Order) {
+    const sequence = ++requestSequence.current;
+    if (selected === order.id) {
+      setSelected(null);
+      setEvents([]);
+      setTimelineLoading(false);
+      return;
+    }
+
+    setSelected(order.id);
+    setEvents([]);
+    setTimelineLoading(true);
+    setError("");
+    try {
+      const db = getSupabaseBrowserClient();
+      if (user) {
+        const cachedEvents = await readCustomerDataCache<Event[]>(user.id, "order-events:" + order.id);
+        if (sequence === requestSequence.current && cachedEvents) { setEvents(cachedEvents); setTimelineLoading(false); }
+      }
+      const { data, error: eventError } = await db
+        .from("order_status_events")
+        .select("id,status,title,message,location,created_at")
+        .eq("order_id", order.id)
+        .eq("visible_to_customer", true)
+        .order("created_at", { ascending: false });
+      if (eventError) throw eventError;
+      if (sequence === requestSequence.current) { const freshEvents = (data ?? []) as Event[]; setEvents(freshEvents); if (user) void writeCustomerDataCache(user.id, "order-events:" + order.id, freshEvents); }
+    } catch (cause) {
+      if (sequence === requestSequence.current) {
+        setError(cause instanceof Error ? cause.message : "Unable to load the latest order progress.");
+      }
+    } finally {
+      if (sequence === requestSequence.current) setTimelineLoading(false);
+    }
+  }
+
+  return (
+    <main className="app-shell inner-screen orders-screen">
+      <ScreenHeader title="My orders" back backHref="/profile/" />
+      <section className="catalog-intro compact">
+        <p className="eyebrow">YOUR JAM PURCHASES</p>
+        <h2>A little history<br /><em>of good choices.</em></h2>
+        <p>Every order, together in one place.</p>
+      </section>
+
+      {loading ? (
+        <div className="customer-empty customer-session-restoring" role="status">
+          <span><ShoppingBag size={23} /></span>
+          <h3>Restoring your account…</h3>
+          <p>{readCustomerIdentity() ? "Checking your saved JAM session and loading your purchases." : "Checking your JAM account session."}</p>
+        </div>
+      ) : !user ? (
+        <div className="customer-empty">
+          <span><ShoppingBag size={23} /></span>
+          <h3>Your orders live here.</h3>
+          <p>Sign in to see purchases connected to your JAM account.</p>
+          <Link href="/account/">Sign in <ArrowUpRight size={15} /></Link>
+        </div>
+      ) : error && !orders.length ? (
+        <p className="account-feedback error" role="alert">{error}</p>
+      ) : orders.length === 0 ? (
+        <div className="customer-empty">
+          <span><Package size={23} /></span>
+          <p className="eyebrow">A FRESH START</p>
+          <h3>No orders just yet.</h3>
+          <p>Your purchases will appear here as soon as you place your first JAM order.</p>
+          <Link href="/catalog/">Explore the collection <ArrowUpRight size={15} /></Link>
+        </div>
+      ) : (
+        <section className="orders-list" aria-label="Your orders">
+          {orders.map(order => (
+            <article className="order-card customer-order-track" key={order.id}>
+              <button type="button" className="customer-order-toggle" onClick={() => void toggle(order)} aria-expanded={selected === order.id}>
+                <span>
+                  <span className="eyebrow">ORDER {order.order_number}</span>
+                  <strong>{money(Number(order.total_kobo) / 100)}</strong>
+                  <small>{new Date(order.placed_at).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" })}</small>
+                </span>
+                <span className="customer-order-status">
+                  <em className={"order-status status-" + order.status}>{order.status.replaceAll("_", " ")}</em>
+                  {selected === order.id ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+                </span>
+              </button>
+              <p>Payment: {order.payment_status}</p>
+
+              {selected === order.id && (
+                <div className="customer-order-progress">
+                  <h4>Items in this order</h4>
+                  {order.order_items?.length ? order.order_items.map(item => (
+                    <div className="customer-order-event" key={item.id}>
+                      <i />
+                      <div>
+                        <strong>{item.product_name}</strong>
+                        <small>{item.sku ? item.sku + " · " : ""}Qty {item.quantity} · {money(Number(item.unit_price_kobo) / 100)} each</small>
+                        <p>{money(Number(item.line_total_kobo) / 100)}</p>
+                      </div>
+                    </div>
+                  )) : <small>Item details are not available for this order.</small>}
+
+                  {order.estimated_delivery_at && (
+                    <div className="customer-eta"><Clock size={15} /> Expected delivery: <strong>{new Date(order.estimated_delivery_at + "T12:00:00").toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" })}</strong></div>
+                  )}
+                  {order.tracking_carrier && <p><Truck size={14} /> {order.tracking_carrier} {order.tracking_number || ""}</p>}
+                  {order.tracking_url && <a href={order.tracking_url} target="_blank" rel="noreferrer">Open carrier tracking <ArrowUpRight size={13} /></a>}
+                  <h4>Order progress</h4>
+                  {timelineLoading ? <small>Loading updates…</small> : events.length ? events.map(event => (
+                    <div className="customer-order-event" key={event.id}>
+                      <i />
+                      <div>
+                        <strong>{event.title}</strong>
+                        <small>{new Date(event.created_at).toLocaleString("en-NG")}{event.location ? " · " + event.location : ""}</small>
+                        {event.message && <p>{event.message}</p>}
+                      </div>
+                    </div>
+                  )) : <small>JAM has not published a progress update yet. Your order status will appear here.</small>}
+                </div>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
+      {error && orders.length > 0 && <p className="account-feedback error" role="alert">{error}</p>}
+      <AppNavigation />
+    </main>
+  );
+}

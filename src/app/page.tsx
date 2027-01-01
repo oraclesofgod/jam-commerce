@@ -81,7 +81,8 @@ export default function HomePage() {
     if (cachedIdentity) {
       setSignedIn(true);
       setCustomerName(firstName(cachedIdentity.name));
-      setAvatar("");
+      // Show the locally cached avatar preview immediately on repeat visits.
+      setAvatar(cachedIdentity.avatarPreview || "");
       setIdentityReady(true);
     }
   }, []);
@@ -98,14 +99,18 @@ export default function HomePage() {
         const { data: authState } = supabase.auth.onAuthStateChange((event, session) => {
           if (!active) return;
           const sessionUser = session?.user ?? null;
-          if (event === "INITIAL_SESSION" && !sessionUser && cachedIdentity) return;
+          // Keep cached presentation while Supabase restores a returning session.
+          if (!sessionUser && cachedIdentity && event !== "SIGNED_OUT") return;
           saveCustomerIdentity(sessionUser);
           setSignedIn(Boolean(sessionUser));
           setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
-          setAvatar("");
           if (sessionUser) {
+            const cachedAvatar = readCustomerIdentity()?.avatarPreview || "";
+            if (cachedAvatar) setAvatar(cachedAvatar);
             void Promise.resolve().then(() => createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url))
-              .then(url => { if (active) setAvatar(url); });
+              .then(url => { if (active && url) setAvatar(url); });
+          } else {
+            setAvatar("");
           }
         });
         authSubscription = authState.subscription;
@@ -122,13 +127,14 @@ export default function HomePage() {
 
         if (sessionResult.error) throw sessionResult.error;
         const sessionUser = sessionResult.data.session?.user ?? null;
-        saveCustomerIdentity(sessionUser);
-        setSignedIn(Boolean(sessionUser));
-        setCustomerName(sessionUser ? firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email) : "");
-        setAvatar("");
         if (sessionUser) {
+          saveCustomerIdentity(sessionUser);
+          setSignedIn(true);
+          setCustomerName(firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email));
+          const cachedAvatar = readCustomerIdentity()?.avatarPreview || "";
+          if (cachedAvatar) setAvatar(cachedAvatar);
           void createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url)
-            .then(url => { if (active) setAvatar(url); });
+            .then(url => { if (active && url) setAvatar(url); });
           void migrateLegacyProfileAvatar(sessionUser).then(async (updatedUser) => {
             if (!active) return;
             saveCustomerIdentity(updatedUser);

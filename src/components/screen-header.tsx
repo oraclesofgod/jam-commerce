@@ -37,9 +37,16 @@ export default function ScreenHeader({title,back=false,backHref="/",showAccount=
    const currentIdentity=readCustomerIdentity();
    const avatarPath=typeof user.user_metadata?.avatar_url==="string"&&user.user_metadata.avatar_url?user.user_metadata.avatar_url:currentIdentity?.avatar||"";
    if(currentIdentity?.userId!==user.id&&!avatarPath)setAvatar("");
-   if(avatarPath){
-    void createProfileAvatarUrl(supabase,avatarPath).then(url=>{if(alive&&url)setAvatar(url);}).catch(()=>{});
-   }else if(!currentIdentity?.avatarPreview)setAvatar("");
+   void (async()=>{
+    let path:unknown=avatarPath;
+    if(!path){
+     const {data:profile}=await supabase.from("customer_profiles").select("avatar_path").eq("id",user.id).maybeSingle();
+     path=profile?.avatar_path;
+    }
+    const url=await createProfileAvatarUrl(supabase,path);
+    if(alive&&url)setAvatar(url);
+    else if(alive&&!currentIdentity?.avatarPreview)setAvatar("");
+   })().catch(()=>{});
    setAccountReady(true);
   };
   const {data:listener}=supabase.auth.onAuthStateChange((event,session)=>{

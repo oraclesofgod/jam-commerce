@@ -115,16 +115,10 @@ export default function HomePage() {
         });
         authSubscription = authState.subscription;
 
-        const [sessionResult, settingsResult] = await Promise.all([
-          supabase.auth.getSession(),
-          supabase
-            .from("storefront_settings")
-            .select("setting_key,setting_value")
-            .in("setting_key", ["announcement_bar", "home_campaign"]),
-        ]);
-
+        // Resolve account presentation independently from storefront settings.
+        // A slow settings query must never hold back the returning customer's identity.
+        const sessionResult = await supabase.auth.getSession();
         if (!active) return;
-
         if (sessionResult.error) throw sessionResult.error;
         const sessionUser = sessionResult.data.session?.user ?? null;
         if (sessionUser) {
@@ -142,11 +136,16 @@ export default function HomePage() {
             if (active) setAvatar(url);
           });
         }
+        setIdentityReady(true);
 
-        if (settingsResult.error) return;
+        const { data: settings, error: settingsError } = await supabase
+          .from("storefront_settings")
+          .select("setting_key,setting_value")
+          .in("setting_key", ["announcement_bar", "home_campaign"]);
+        if (!active || settingsError) return;
 
-        const settings = settingsResult.data ?? [];
-        const announcementSetting = settings.find((item) => item.setting_key === "announcement_bar")?.setting_value as
+        const settingsRows = settings ?? [];
+        const announcementSetting = settingsRows.find((item) => item.setting_key === "announcement_bar")?.setting_value as
           | { text?: unknown }
           | null
           | undefined;

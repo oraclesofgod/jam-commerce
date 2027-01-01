@@ -36,7 +36,7 @@ async function refreshCachedResponse(request, cache) {
 
 function isCacheableStaticAsset(url) {
   return url.pathname.includes("/_next/static/") || url.pathname.endsWith("/_next/image")
-    || /\\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname);
+    || /\.(?:css|js|svg|png|jpe?g|webp|woff2?)$/i.test(url.pathname);
 }
 
 function isCacheablePublicImage(request, url) {

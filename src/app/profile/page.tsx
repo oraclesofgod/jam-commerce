@@ -34,7 +34,9 @@ export default function ProfilePage() {
   useEffect(() => {
     let alive = true;
     if (!user) return () => { alive = false; };
-    void createProfileAvatarUrl(getSupabaseBrowserClient(), user.user_metadata?.avatar_url)
+    const avatarPath = profileAvatarPath(user.user_metadata?.avatar_url);
+    if (!avatarPath) { setAvatarUrl(""); return () => { alive = false; }; }
+    void createProfileAvatarUrl(getSupabaseBrowserClient(), avatarPath)
       .then(url => { if (alive && url) setAvatarUrl(url); });
     return () => { alive = false; };
   }, [user]);

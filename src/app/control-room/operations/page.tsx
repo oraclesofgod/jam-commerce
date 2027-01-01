@@ -26,32 +26,39 @@ export default function ControlRoomOperations(){
  const [refreshing,setRefreshing]=useState(false);
  const [error,setError]=useState("");
  const [lastUpdated,setLastUpdated]=useState<Date|null>(null);
+ const [canViewOrders,setCanViewOrders]=useState(false);
+ const [canViewInventory,setCanViewInventory]=useState(false);
 
  const load=useCallback(async()=>{
   const db=getSupabaseBrowserClient();
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  const actor=sessionData.session?.user;
+  if(!actor)throw new Error("Sign in to use the operations queue.");
+  const {data:membership,error:membershipError}=await db.from("admin_users").select("role,permissions").eq("user_id",actor.id).maybeSingle();
+  if(membershipError)throw membershipError;
+  if(!membership)throw new Error("This account is not authorised for JAM operations.");
+  const owner=membership.role==="owner",permissions=Array.isArray(membership.permissions)?membership.permissions as string[]:[];
+  const allowOrders=owner||permissions.includes("orders"),allowInventory=owner||permissions.includes("inventory");
+  setCanViewOrders(allowOrders);setCanViewInventory(allowInventory);
   const {error:scanError}=await db.rpc("refresh_jam_operations_alerts");
   if(scanError)throw scanError;
-  const [orderResult,productResult,alertResult]=await Promise.all([
-   db.from("orders").select("id,order_number,customer_name,status,estimated_delivery_at,placed_at,tracking_number,tracking_url,tracking_carrier,requires_manual_review").order("placed_at",{ascending:false}),
-   db.from("products").select("id,name,sku,stock_quantity,low_stock_threshold,archived_at").is("archived_at",null).order("name"),
-   db.from("operations_alerts").select("id,alert_type,severity,title,description,status,last_seen_at,entity_type,entity_id,assigned_to,escalation_level").neq("status","resolved").order("last_seen_at",{ascending:false}).limit(100)
-  ]);
+  let orderRows:Order[]=[];
+  let productRows:Product[]=[];
+  if(allowOrders){const {data,error}=await db.from("orders").select("id,order_number,customer_name,status,estimated_delivery_at,placed_at,tracking_number,tracking_url,tracking_carrier,requires_manual_review").order("placed_at",{ascending:false});if(error)throw error;orderRows=(data??[]) as Order[];}
+  if(allowInventory){const {data,error}=await db.from("products").select("id,name,sku,stock_quantity,low_stock_threshold,archived_at").is("archived_at",null).order("name");if(error)throw error;productRows=(data??[]) as Product[];}
+  const {data:alertData,error:alertError}=await db.from("operations_alerts").select("id,alert_type,severity,title,description,status,last_seen_at,entity_type,entity_id,assigned_to,escalation_level").neq("status","resolved").order("last_seen_at",{ascending:false}).limit(100);
+  if(alertError)throw alertError;
   const [{data:assigneeData,error:assigneeError},{data:notificationData,error:notificationError}]=await Promise.all([
    db.rpc("admin_list_operations_assignees"),
    db.from("admin_notifications").select("id,title,body,created_at,read_at").is("read_at",null).order("created_at",{ascending:false}).limit(8)
   ]);
   if(assigneeError)throw assigneeError;
   if(notificationError)throw notificationError;
-  if(orderResult.error)throw orderResult.error;
-  if(productResult.error)throw productResult.error;
-  if(alertResult.error)throw alertResult.error;
-  setOrders((orderResult.data??[]) as Order[]);
-  setProducts((productResult.data??[]) as Product[]);
-  setAlerts((alertResult.data??[]) as OperationsAlert[]);
-  setAssignees((assigneeData??[]) as OperationsAssignee[]);
-  setNotifications((notificationData??[]) as AdminNotification[]);
+  setOrders(orderRows);setProducts(productRows);setAlerts((alertData??[]) as OperationsAlert[]);
+  setAssignees((assigneeData??[]) as OperationsAssignee[]);setNotifications((notificationData??[]) as AdminNotification[]);
   setLastUpdated(new Date());
- },[]);
+ },[]););
 
  useEffect(()=>{
   let alive=true;
@@ -94,10 +101,10 @@ export default function ControlRoomOperations(){
 
  return <ControlRoomFrame title="Operations queue" subtitle="A live view of orders and inventory exceptions that may need team attention.">
   <div className="control-stat-grid">
-   <article className="control-stat"><span>Overdue deliveries</span><strong>{loading?"—":overdue.length}</strong></article>
-   <article className="control-stat"><span>Tracking gaps</span><strong>{loading?"—":trackingGaps.length}</strong></article>
-   <article className="control-stat"><span>Manual reviews</span><strong>{loading?"—":manualReview.length}</strong></article>
-   <article className="control-stat"><span>Out of stock</span><strong>{loading?"—":outOfStock.length}</strong></article>
+   <article className="control-stat"><span>Overdue deliveries</span><strong>{loading?"—":canViewOrders?overdue.length:"—"}</strong></article>
+   <article className="control-stat"><span>Tracking gaps</span><strong>{loading?"—":canViewOrders?trackingGaps.length:"—"}</strong></article>
+   <article className="control-stat"><span>Manual reviews</span><strong>{loading?"—":canViewOrders?manualReview.length:"—"}</strong></article>
+   <article className="control-stat"><span>Out of stock</span><strong>{loading?"—":canViewInventory?outOfStock.length:"—"}</strong></article>
   </div>
   <div className="control-section-head" style={{marginTop:22}}>
    <div><p className="eyebrow">AUTOMATED EXCEPTION CHECKS</p><h2>Items requiring review</h2></div>
@@ -119,30 +126,30 @@ export default function ControlRoomOperations(){
     <div className="control-product-actions">
      <label className="control-alert-assignee"><span>Assigned to</span><select aria-label={`Assign ${alert.title}`} value={alert.assigned_to??""} onChange={event=>assign(alert.id,event.target.value)}><option value="">Unassigned</option>{assignees.map(person=><option key={person.user_id} value={person.user_id}>{person.email} · {person.role}</option>)}</select></label>
      {alert.escalation_level>0&&<span className="control-count">Escalated · L{alert.escalation_level}</span>}
-     {alert.entity_type==="order"?<Link href="/control-room/orders/" className="control-text-button">Open order <ArrowUpRight size={14}/></Link>:<Link href="/control-room/inventory/" className="control-text-button">Open inventory <ArrowUpRight size={14}/></Link>}
+     {alert.entity_type==="order"&&canViewOrders?<Link href="/control-room/orders/" className="control-text-button">Open order <ArrowUpRight size={14}/></Link>:alert.entity_type==="product"&&canViewInventory?<Link href="/control-room/inventory/" className="control-text-button">Open inventory <ArrowUpRight size={14}/></Link>:null}
      {alert.status==="open"&&<button type="button" className="control-refresh-button" onClick={()=>acknowledge(alert.id)} disabled={acknowledging===alert.id}>{acknowledging===alert.id?"Saving…":"Acknowledge"}</button>}
     </div>
    </article>):<p className="control-empty">No active alerts. The register will populate when an operational exception is detected.</p>}
   </section>
   <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">FULFILMENT</p><h2><Truck size={19}/> Overdue deliveries</h2><small>Non-terminal orders past their estimated delivery date.</small></div><Link href="/control-room/orders/" className="control-text-button">Manage orders <ArrowUpRight size={14}/></Link></div>
-   {loading?<p className="control-empty">Checking delivery dates…</p>:overdue.length?overdue.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><AlertTriangle size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")}</span><small>Estimated delivery {new Date(order.estimated_delivery_at!).toLocaleDateString("en-NG")}</small></div></article>):<p className="control-empty">No overdue deliveries detected.</p>}
+   {loading?<p className="control-empty">Checking delivery dates…</p>:!canViewOrders?<p className="control-empty">Order details are not included in this staff permission set.</p>:overdue.length?overdue.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><AlertTriangle size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")}</span><small>Estimated delivery {new Date(order.estimated_delivery_at!).toLocaleDateString("en-NG")}</small></div></article>):<p className="control-empty">No overdue deliveries detected.</p>}
   </section>
   <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">TRACKING QUALITY</p><h2><MapPin size={19}/> Shipped orders missing tracking</h2><small>Orders marked shipped or out for delivery without both a tracking number and tracking link.</small></div><Link href="/control-room/orders/" className="control-text-button">Review orders <ArrowUpRight size={14}/></Link></div>
-   {loading?<p className="control-empty">Checking tracking details…</p>:trackingGaps.length?trackingGaps.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><Truck size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")} · {order.tracking_carrier||"Carrier not set"}</span><small>{!order.tracking_number?"Tracking number missing":"Tracking URL missing"}</small></div></article>):<p className="control-empty">All shipped orders have the required tracking details.</p>}
+   {loading?<p className="control-empty">Checking tracking details…</p>:!canViewOrders?<p className="control-empty">Order details are not included in this staff permission set.</p>:trackingGaps.length?trackingGaps.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><Truck size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")} · {order.tracking_carrier||"Carrier not set"}</span><small>{!order.tracking_number?"Tracking number missing":"Tracking URL missing"}</small></div></article>):<p className="control-empty">All shipped orders have the required tracking details.</p>}
   </section>
   <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">EXCEPTION HANDLING</p><h2><ShieldAlert size={19}/> Orders requiring manual review</h2><small>Orders explicitly flagged for staff review.</small></div><Link href="/control-room/orders/" className="control-text-button">Review orders <ArrowUpRight size={14}/></Link></div>
-   {loading?<p className="control-empty">Checking review flags…</p>:manualReview.length?manualReview.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><ClipboardList size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")}</span><small>Manual review flag is active</small></div></article>):<p className="control-empty">No orders are currently flagged for manual review.</p>}
+   {loading?<p className="control-empty">Checking review flags…</p>:!canViewOrders?<p className="control-empty">Order details are not included in this staff permission set.</p>:manualReview.length?manualReview.map(order=><article className="control-product" key={order.id}><div className="control-product-image"><ClipboardList size={18}/></div><div className="control-product-copy"><strong>{order.order_number} · {order.customer_name}</strong><span>{order.status.replaceAll("_"," ")}</span><small>Manual review flag is active</small></div></article>):<p className="control-empty">No orders are currently flagged for manual review.</p>}
   </section>
   <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">INVENTORY</p><h2><PackageX size={19}/> Out-of-stock products</h2><small>Published catalogue availability should be reviewed before promotion or replenishment.</small></div><Link href="/control-room/inventory/" className="control-text-button">Manage inventory <ArrowUpRight size={14}/></Link></div>
-   {loading?<p className="control-empty">Checking stock levels…</p>:outOfStock.length?outOfStock.map(product=><article className="control-product" key={product.id}><div className="control-product-image"><PackageX size={18}/></div><div className="control-product-copy"><strong>{product.name}</strong><span>{product.sku||"No SKU"}</span><small>Zero units available</small></div></article>):<p className="control-empty">No active products are out of stock.</p>}
+   {loading?<p className="control-empty">Checking stock levels…</p>:!canViewInventory?<p className="control-empty">Inventory details are not included in this staff permission set.</p>:outOfStock.length?outOfStock.map(product=><article className="control-product" key={product.id}><div className="control-product-image"><PackageX size={18}/></div><div className="control-product-copy"><strong>{product.name}</strong><span>{product.sku||"No SKU"}</span><small>Zero units available</small></div></article>):<p className="control-empty">No active products are out of stock.</p>}
   </section>
   <section className="control-module-card" style={{marginTop:14}}>
    <div className="control-section-head"><div><p className="eyebrow">REPLENISHMENT</p><h2><Boxes size={19}/> Low-stock products</h2><small>Products above zero but at or below their configured threshold.</small></div><Link href="/control-room/inventory/" className="control-text-button">Manage inventory <ArrowUpRight size={14}/></Link></div>
-   {loading?<p className="control-empty">Checking stock thresholds…</p>:lowStock.length?lowStock.map(product=><article className="control-product" key={product.id}><div className="control-product-image"><Boxes size={18}/></div><div className="control-product-copy"><strong>{product.name}</strong><span>{product.sku||"No SKU"}</span><small>{product.stock_quantity} in stock · Alert threshold {product.low_stock_threshold}</small></div></article>):<p className="control-empty">No low-stock products detected.</p>}
+   {loading?<p className="control-empty">Checking stock thresholds…</p>:!canViewInventory?<p className="control-empty">Inventory details are not included in this staff permission set.</p>:lowStock.length?lowStock.map(product=><article className="control-product" key={product.id}><div className="control-product-image"><Boxes size={18}/></div><div className="control-product-copy"><strong>{product.name}</strong><span>{product.sku||"No SKU"}</span><small>{product.stock_quantity} in stock · Alert threshold {product.low_stock_threshold}</small></div></article>):<p className="control-empty">No low-stock products detected.</p>}
   </section>
   <p className="fragrance-profile-hint" style={{marginTop:14}}>Operational scans run independently every five minutes. Critical alerts escalate after 30 minutes without resolution; warning alerts after two hours. Escalations and assignments appear in the private admin notification centre. External customer messaging is not enabled.</p>
  </ControlRoomFrame>;

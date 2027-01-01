@@ -3,6 +3,58 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { saveCustomerIdentity } from "@/lib/customer-identity";
 
 const BUCKET = "jam-customer-media";
+const AVATAR_DB = "jam-private-avatar-cache-v1";
+const AVATAR_STORE = "images";
+const avatarObjectUrls = new Map<string, string>();
+
+function openAvatarCache(): Promise<IDBDatabase | null> {
+  if (typeof indexedDB === "undefined") return Promise.resolve(null);
+  return new Promise(resolve => {
+    const request = indexedDB.open(AVATAR_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(AVATAR_STORE)) request.result.createObjectStore(AVATAR_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => resolve(null);
+  });
+}
+async function readCachedAvatar(path: string): Promise<Blob | null> {
+  const db = await openAvatarCache();
+  if (!db) return null;
+  return new Promise(resolve => {
+    const request = db.transaction(AVATAR_STORE, "readonly").objectStore(AVATAR_STORE).get(path);
+    request.onsuccess = () => resolve(request.result instanceof Blob ? request.result : null);
+    request.onerror = () => resolve(null);
+  });
+}
+async function writeCachedAvatar(path: string, blob: Blob): Promise<void> {
+  const db = await openAvatarCache();
+  if (!db) return;
+  await new Promise<void>(resolve => {
+    const tx = db.transaction(AVATAR_STORE, "readwrite");
+    tx.objectStore(AVATAR_STORE).put(blob, path);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => resolve();
+    tx.onabort = () => resolve();
+  });
+}
+function avatarBlobUrl(path: string, blob: Blob): string {
+  const previous = avatarObjectUrls.get(path);
+  if (previous) return previous;
+  const url = URL.createObjectURL(blob);
+  avatarObjectUrls.set(path, url);
+  return url;
+}
+async function refreshAvatarCache(client: SupabaseClient, path: string): Promise<string> {
+  const { data, error } = await client.storage.from(BUCKET).createSignedUrl(path, 60 * 30);
+  if (error || !data?.signedUrl) return "";
+  const response = await fetch(data.signedUrl, { cache: "no-store" });
+  if (!response.ok) return "";
+  const blob = await response.blob();
+  if (!blob.type.startsWith("image/")) return "";
+  await writeCachedAvatar(path, blob);
+  return avatarBlobUrl(path, blob);
+}
 const PUBLIC_MARKER = "/object/public/" + BUCKET + "/";
 
 /** Accept both legacy public URLs and the private bucket's canonical object paths. */
@@ -21,8 +73,13 @@ export function profileAvatarPath(value: unknown): string {
 export async function createProfileAvatarUrl(client: SupabaseClient, value: unknown): Promise<string> {
   const path = profileAvatarPath(value);
   if (!path) return "";
-  const { data, error } = await client.storage.from(BUCKET).createSignedUrl(path, 60 * 30);
-  return error ? "" : data.signedUrl;
+  // Render the persisted image first; renew the private signed URL in the background.
+  const cached = await readCachedAvatar(path);
+  if (cached) {
+    void refreshAvatarCache(client, path);
+    return avatarBlobUrl(path, cached);
+  }
+  return refreshAvatarCache(client, path);
 }
 
 /** Migrate the old device-only signup avatar into account-backed private storage. */

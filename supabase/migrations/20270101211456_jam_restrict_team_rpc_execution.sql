@@ -1,0 +1,10 @@
+revoke all on function private.has_jam_permission(text) from public,anon;
+grant execute on function private.has_jam_permission(text) to authenticated;
+revoke all on function public.admin_list_team_members() from public,anon;
+revoke all on function public.admin_grant_team_access(text,text,jsonb) from public,anon;
+revoke all on function public.admin_update_team_access(uuid,text,jsonb) from public,anon;
+revoke all on function public.admin_revoke_team_access(uuid) from public,anon;
+grant execute on function public.admin_list_team_members() to authenticated;
+grant execute on function public.admin_grant_team_access(text,text,jsonb) to authenticated;
+grant execute on function public.admin_update_team_access(uuid,text,jsonb) to authenticated;
+grant execute on function public.admin_revoke_team_access(uuid) to authenticated;

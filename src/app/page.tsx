@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { ArrowUpRight, Heart, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowUpRight, Heart, ShoppingBag, UserRound, Gift, Search } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
 import BrandMark from "@/components/brand-mark";
@@ -203,158 +203,122 @@ export default function HomePage() {
     }
   }
 
-  return (
-    <main className="app-shell is-home-storefront">
-      <header className="profile-header">
-        <div className="profile-left">
-          {signedIn ? <Link href="/profile/" className="avatar profile-avatar-link" aria-label="Your account">
-            {avatar ? (
-              <img src={avatar} alt="Your profile" className="avatar-image" />
-            ) : (
-              <UserRound size={20} />
-            )}
-          </Link> : identityReady ? <Link href="/account/" className="header-signin"><UserRound size={17}/> <span>Sign in</span></Link> : null}
+  const categoryHighlights = products
+    .filter((product, index, all) => all.findIndex((item) => item.category === product.category) === index)
+    .slice(0, 4);
+  const featuredProducts = [...products].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured)).slice(0, 6);
 
-          <div className="profile-identity" aria-live="polite">
-            {identityReady && customerName ? (
-              <>
-                <p className="eyebrow">WELCOME BACK</p>
-                <p className="profile-name">{`Hello, ${customerName}`}</p>
-                <p className="profile-location">What would you love to find today?</p>
-              </>
-            ) : null}
+  return (
+    <main className="app-shell is-home-storefront jam-editorial-home">
+      <header className="editorial-header">
+        <div className="editorial-header-left">
+          {signedIn ? (
+            <Link href="/profile/" className="editorial-avatar" aria-label="Your account">
+              {avatar ? <img src={avatar} alt="Your profile" /> : <UserRound size={18} />}
+            </Link>
+          ) : identityReady ? (
+            <Link href="/account/" className="editorial-account-link"><UserRound size={17}/><span>Sign in</span></Link>
+          ) : null}
+          <div className="editorial-greeting" aria-live="polite">
+            <span>{customerName ? "YOUR JAM SPACE" : "WELCOME TO JAM"}</span>
+            <strong>{customerName ? \`Hello, \${customerName}\` : "A little more you."}</strong>
           </div>
         </div>
-
-        <div className="header-actions">
-          <Link href="/" className="home-brand-logo" aria-label="JAM home"><BrandMark /></Link>
-
-          <Link href="/bag/" className="icon-button header-bag" aria-label="Shopping bag">
-            <ShoppingBag size={20} />
-          </Link>
+        <Link href="/" className="editorial-wordmark" aria-label="JAM home"><BrandMark /></Link>
+        <div className="editorial-header-actions">
+          <Link href="/catalog/" aria-label="Search the collection"><Search size={19}/></Link>
+          <Link href="/bag/" aria-label="Shopping bag"><ShoppingBag size={19}/></Link>
         </div>
       </header>
-
-      {announcement ? <div className="jam-announcement">{announcement}</div> : null}
-
-      <section className="campaign">
-          <div className="campaign-copy">
-            <span className="campaign-kicker">THE ART OF PRESENCE</span>
-            <h1>
-              {campaign.title}
-              <br />
-              <em>{campaign.emphasis}</em>
-            </h1>
-            <p>{campaign.copy}</p>
-            <Link href={campaign.ctaUrl} className="campaign-cta">
-              {campaign.ctaLabel}
-              <ArrowUpRight size={16} />
-            </Link>
+      {announcement ? <div className="editorial-announcement">{announcement}</div> : null}
+      <section className="editorial-hero">
+        <div className="editorial-hero-image">
+          <Image src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1800&q=90" alt="An artful arrangement of luxury fragrance" fill priority sizes="(max-width:700px) 100vw, 68vw"/>
+          <div className="editorial-hero-shade"/>
+        </div>
+        <div className="editorial-hero-content">
+          <span className="editorial-overline">JOMI’S AURA & MART · THE NEW EDIT</span>
+          <h1>{campaign.title}<br/><em>{campaign.emphasis}</em></h1>
+          <p>{campaign.copy}</p>
+          <div className="editorial-hero-actions">
+            <Link href={campaign.ctaUrl} className="editorial-primary-cta">{campaign.ctaLabel}<ArrowUpRight size={17}/></Link>
+            <Link href="/fragrance-discovery/" className="editorial-text-cta">Discover your scent <span>↗</span></Link>
           </div>
-
-          <div className="campaign-art">
-            <div className="campaign-glow" />
-            <Image
-              src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90"
-              alt="Luxury fragrance campaign"
-              fill
-              priority
-              sizes="(max-width:600px) 55vw,300px"
-              className="campaign-image"
-            />
-          </div>
+        </div>
+        <div className="editorial-hero-index"><span>01</span><i/><span>THE ART OF EVERYDAY</span></div>
       </section>
-
-      <Link href="/catalog/" className="collection-ribbon" aria-label="Explore JAM collections">
-        <span>THE JAM COLLECTIONS</span>
-        <div className="collection-ribbon-window">
-          <div className="collection-ribbon-track">
-            <span>
-              PERFUMES <i>·</i> BODY MISTS <i>·</i> WATCHES <i>·</i> BAGS <i>·</i> BEAUTY <i>·</i> GIFTING <i>·</i>
-            </span>
-            <span aria-hidden="true">
-              PERFUMES <i>·</i> BODY MISTS <i>·</i> WATCHES <i>·</i> BAGS <i>·</i> BEAUTY <i>·</i> GIFTING <i>·</i>
-            </span>
-          </div>
+      <section className="editorial-intro">
+        <p>MORE THAN A STORE. <span>A FEELING.</span></p>
+        <h2>Find the pieces that<br/><em>feel like you.</em></h2>
+        <span className="editorial-intro-copy">From the fragrance you become known for to the finishing touch you never leave without.</span>
+      </section>
+      <section className="editorial-categories">
+        <div className="editorial-section-top">
+          <div><span className="editorial-overline">EXPLORE YOUR WORLD</span><h2>Shop by <em>category</em></h2></div>
+          <Link href="/catalog/">All collections <ArrowUpRight size={16}/></Link>
         </div>
-        <ArrowUpRight size={15} />
-      </Link>
-
-      <section className="section-block arrivals">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">A CONSIDERED SELECTION</p>
-            <h2>New arrivals</h2>
-          </div>
-          <Link href="/catalog/">
-            View all <ArrowUpRight size={14} />
-          </Link>
+        <div className="editorial-category-grid">
+          {categoryHighlights.map((product, index) => (
+            <Link href={\`/catalog/?category=\${encodeURIComponent(product.category)}\`} className={\`editorial-category-tile editorial-category-\${index + 1}\`} key={product.category}>
+              <div className="editorial-category-image">{product.image ? <Image src={product.image} alt="" fill sizes="(max-width:700px) 48vw, 25vw"/> : null}</div>
+              <div className="editorial-category-overlay"/>
+              <div className="editorial-category-copy"><span>0{index + 1} / JAM COLLECTION</span><strong>{product.category}</strong><i>Explore <ArrowUpRight size={15}/></i></div>
+            </Link>
+          ))}
         </div>
-
-        <div className="product-grid">
-          {products.slice(0, 4).map((product) => (
-            <article className="product-card" key={product.slug}>
-              <Link
-                href={`/item/?slug=${encodeURIComponent(product.slug)}`}
-                className="product-photo"
-              >
-                {product.image ? (
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width:600px) 44vw,260px"
-                  />
-                ) : null}
-                <span className="product-tag">{product.tag}</span>
+      </section>
+      <section className="editorial-concierge">
+        <div className="editorial-concierge-copy">
+          <span className="editorial-overline">A MORE PERSONAL DISCOVERY</span>
+          <h2>There’s a scent<br/>that feels like <em>you.</em></h2>
+          <p>Answer a few thoughtful questions. We’ll help you discover fragrances that fit your taste, mood and moments.</p>
+          <Link href="/fragrance-discovery/" className="editorial-dark-cta">Meet your signature scent <ArrowUpRight size={17}/></Link>
+        </div>
+        <div className="editorial-concierge-art">
+          <Image src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=90" alt="Sculptural perfume bottle" fill sizes="(max-width:700px) 100vw, 50vw"/>
+          <span>THE FRAGRANCE<br/>DISCOVERY STUDIO</span>
+        </div>
+      </section>
+      <section className="editorial-products">
+        <div className="editorial-section-top">
+          <div><span className="editorial-overline">SELECTED FOR YOU</span><h2>The <em>considered edit</em></h2></div>
+          <Link href="/catalog/">Discover all <ArrowUpRight size={16}/></Link>
+        </div>
+        <div className="editorial-product-grid">
+          {featuredProducts.map((product, index) => (
+            <article className="editorial-product" key={product.slug}>
+              <Link href={\`/item/?slug=\${encodeURIComponent(product.slug)}\`} className="editorial-product-visual">
+                {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 45vw, 28vw"/> : <span>JAM</span>}
+                <span className="editorial-product-number">NO. {String(index + 1).padStart(2,"0")}</span>
               </Link>
-
-              <button
-                type="button"
-                className={saved.includes(product.slug) ? "favorite saved" : "favorite"}
-                onClick={() => toggleFavorite(product.slug)}
-                aria-label={
-                  saved.includes(product.slug)
-                    ? `Remove ${product.name} from favourites`
-                    : `Add ${product.name} to favourites`
-                }
-              >
-                <Heart size={19} fill={saved.includes(product.slug) ? "currentColor" : "none"} />
-              </button>
-
-              <div className="product-meta">
-                <div>
-                  <Link
-                    href={`/item/?slug=${encodeURIComponent(product.slug)}`}
-                    className="product-name"
-                  >
-                    {product.name}
-                  </Link>
-                  <p>{product.type}</p>
-                </div>
+              <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? \`Remove \${product.name} from favourites\` : \`Save \${product.name}\`}><Heart size={17} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
+              <div className="editorial-product-details">
+                <div><Link href={\`/item/?slug=\${encodeURIComponent(product.slug)}\`}>{product.name}</Link><span>{product.category}</span></div>
                 <strong>{money(product.price)}</strong>
               </div>
             </article>
           ))}
         </div>
       </section>
-
+      <section className="editorial-gifting">
+        <div className="editorial-gifting-image">
+          <Image src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1400&q=90" alt="Thoughtfully wrapped gift" fill sizes="(max-width:700px) 100vw, 55vw"/>
+        </div>
+        <div className="editorial-gifting-copy">
+          <span className="editorial-overline">MAKE IT MEAN SOMETHING</span>
+          <h2>Good gifts.<br/><em>Great feelings.</em></h2>
+          <p>Find something thoughtful for someone who deserves more than ordinary.</p>
+          <Link href="/gift-concierge/" className="editorial-outline-cta"><Gift size={17}/> Explore the gift concierge <ArrowUpRight size={16}/></Link>
+        </div>
+      </section>
       <ProductDiscoveryRail mode="favorites"/>
       <ProductDiscoveryRail mode="recent"/>
-
-      <section className="brand-note">
-        <span>JAM / THE EDIT</span>
-        <p>
-          Good taste is in the details.
-          <br />
-          <em>Make every day feel considered.</em>
-        </p>
-        <Link href="/catalog/">
-          Discover the edit <ArrowUpRight size={15} />
-        </Link>
-      </section>
-
+      <footer className="editorial-footer">
+        <BrandMark/>
+        <p>Make every day feel considered.</p>
+        <div><Link href="/catalog/">The collection</Link><Link href="/fragrance-discovery/">Fragrance studio</Link><Link href="/gift-concierge/">Gift concierge</Link></div>
+        <span>JOMI’S AURA & MART · A LITTLE MORE YOU.</span>
+      </footer>
       <AppNavigation />
     </main>
   );

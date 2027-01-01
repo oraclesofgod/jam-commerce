@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
-const CACHE_NAME = `jam-shell-v10${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `jam-shell-v11${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,
@@ -41,16 +41,22 @@ function isCacheableStaticAsset(url) {
 
 function isCacheablePublicImage(request, url) {
   if (request.destination !== "image" || url.protocol !== "https:") return false;
-  // Only cache the known public image origins used by JAM. Never cache signed
-  // URLs or private customer media in the service worker.
-  if (url.hostname === "images.unsplash.com") return true;
+  // Do not persist authenticated or signed/private image requests.
+  if (request.headers.has("authorization")) return false;
+  const privateQueryKeys = [
+    "token", "signature", "x-amz-signature", "x-amz-credential",
+    "x-amz-security-token", "expires", "policy", "key-pair-id",
+  ];
+  if (privateQueryKeys.some((key) => url.searchParams.has(key))) return false;
+
+  // Supabase images are cacheable only from JAM's public product bucket.
   if (url.hostname === "fbidnisbrbvgdzsdtkdl.supabase.co") {
-    return url.pathname.includes("/storage/v1/object/public/jam-product-media/")
-      && !url.pathname.includes("jam-customer-media")
-      && !url.searchParams.has("token")
-      && !url.searchParams.has("signature");
+    return url.pathname.includes("/storage/v1/object/public/jam-product-media/");
   }
-  return false;
+
+  // Product images can be hosted on third-party CDNs. Cache only ordinary
+  // HTTPS image requests; signed URLs and authenticated requests are excluded.
+  return url.hostname !== self.location.hostname;
 }
 
 self.addEventListener("fetch", (event) => {

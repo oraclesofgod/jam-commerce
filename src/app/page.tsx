@@ -214,7 +214,7 @@ export default function HomePage() {
             ) : (
               <UserRound size={20} />
             )}
-          </Link> : <Link href="/account/" className="header-signin"><UserRound size={17}/> <span>Sign in</span></Link>}
+          </Link> : identityReady ? <Link href="/account/" className="header-signin"><UserRound size={17}/> <span>Sign in</span></Link> : null}
 
           <div className="profile-identity" aria-live="polite">
             {identityReady && customerName ? (

@@ -45,9 +45,9 @@ function isCacheablePublicImage(request, url) {
   if (request.headers.has("authorization")) return false;
   const privateQueryKeys = [
     "token", "signature", "x-amz-signature", "x-amz-credential",
-    "x-amz-security-token", "expires", "policy", "key-pair-id",
+    "x-amz-security-token", "googleaccessid", "x-goog-signature", "expires", "policy", "key-pair-id",
   ];
-  if (privateQueryKeys.some((key) => url.searchParams.has(key))) return false;
+  if ([...url.searchParams.keys()].some((key) => privateQueryKeys.includes(key.toLowerCase()))) return false;
 
   // Supabase images are cacheable only from JAM's public product bucket.
   if (url.hostname === "fbidnisbrbvgdzsdtkdl.supabase.co") {

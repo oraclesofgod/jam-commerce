@@ -17,7 +17,14 @@ export default function ScreenHeader({ title, back = false, backHref = "/", show
     const cachedIdentity = readCustomerIdentity();
     if (cachedIdentity) {
       setSignedIn(true);
-      setAvatar("");
+      if (cachedIdentity.avatar) {
+        try {
+          const cachedClient = getSupabaseBrowserClient();
+          void createProfileAvatarUrl(cachedClient, cachedIdentity.avatar).then(url => {
+            if (alive && url) setAvatar(url);
+          });
+        } catch {}
+      }
     }
     let supabase: ReturnType<typeof getSupabaseBrowserClient>;
     try { supabase = getSupabaseBrowserClient(); } catch {
@@ -28,10 +35,11 @@ export default function ScreenHeader({ title, back = false, backHref = "/", show
     const applyUser = (user: import("@supabase/supabase-js").User | null) => {
       if (!alive) return;
       setSignedIn(Boolean(user));
-      setAvatar("");
       if (user) {
-        void Promise.resolve().then(() => createProfileAvatarUrl(supabase, user.user_metadata?.avatar_url))
-          .then(url => { if (alive) setAvatar(url); });
+        void createProfileAvatarUrl(supabase, user.user_metadata?.avatar_url)
+          .then(url => { if (alive && url) setAvatar(url); });
+      } else if (!cachedIdentity) {
+        setAvatar("");
       }
     };
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {

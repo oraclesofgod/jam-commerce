@@ -31,7 +31,13 @@ export default function ProfilePage() {
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
   const [avatarUrl, setAvatarUrl] = useState("");
-  useEffect(() => { let alive = true; if (!user) { setAvatarUrl(""); return; } void createProfileAvatarUrl(getSupabaseBrowserClient(), user.user_metadata?.avatar_url).then(url => { if (alive) setAvatarUrl(url); }); return () => { alive = false; }; }, [user]);
+  useEffect(() => {
+    let alive = true;
+    if (!user) return () => { alive = false; };
+    void createProfileAvatarUrl(getSupabaseBrowserClient(), user.user_metadata?.avatar_url)
+      .then(url => { if (alive && url) setAvatarUrl(url); });
+    return () => { alive = false; };
+  }, [user]);
 
   useEffect(() => {
     let alive = true;
@@ -40,6 +46,11 @@ export default function ProfilePage() {
       const initialCachedIdentity = readCustomerIdentity();
       setCachedIdentity(initialCachedIdentity);
       supabase = getSupabaseBrowserClient();
+      if (initialCachedIdentity?.avatar) {
+        void createProfileAvatarUrl(supabase, initialCachedIdentity.avatar).then(url => {
+          if (alive && url) setAvatarUrl(url);
+        });
+      }
       const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
         if (!alive) return;
         const nextUser = session?.user ?? null;

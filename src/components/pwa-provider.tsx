@@ -25,9 +25,13 @@ export function PwaProvider({ children }: { children: ReactNode }) {
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches
-      || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setInstalled(standalone);
+    const displayMode = window.matchMedia("(display-mode: standalone)");
+    const syncInstalledState = () => {
+      setInstalled(displayMode.matches
+        || (navigator as Navigator & { standalone?: boolean }).standalone === true);
+    };
+    syncInstalledState();
+    displayMode.addEventListener?.("change", syncInstalledState);
     setIsIOS(/iphone|ipad|ipod/i.test(navigator.userAgent) && !("MSStream" in window));
 
     const onBeforeInstall = (event: Event) => {
@@ -41,18 +45,12 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
 
-    // iOS Safari has shown inconsistent rendering when the installed PWA's
-    // service worker serves a stale app shell. Keep Safari on the network path:
-    // unregister any older JAM worker and remove its shell caches. Native Safari
-    // still loads the fully styled storefront; only offline caching is disabled.
+    // iOS Safari keeps its network path to avoid stale installed-shell rendering.
     const iosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent)
       && !(window as Window & { MSStream?: unknown }).MSStream;
     if (iosSafari && "serviceWorker" in navigator) {
       void (async () => {
         const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-        // Match the actual deployment scope: GitHub Pages uses /jam-commerce/,
-        // while Vercel uses /. The old hard-coded Pages-only check left a
-        // root-scoped Vercel worker active in iOS Safari.
         const expectedScopePath = `${basePath}/`;
         const registrations = await navigator.serviceWorker.getRegistrations();
         const jamRegistrations = registrations.filter(
@@ -68,7 +66,6 @@ export function PwaProvider({ children }: { children: ReactNode }) {
             .filter((key) => key.startsWith("jam-shell-"))
             .map((key) => caches.delete(key)));
         }
-        // Reload once after releasing an already-controlling legacy worker.
         const reloadKey = "jam-ios-worker-released-v1";
         if (releasedJamWorker && navigator.serviceWorker.controller && !sessionStorage.getItem(reloadKey)) {
           sessionStorage.setItem(reloadKey, "1");
@@ -83,6 +80,7 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     }
 
     return () => {
+      displayMode.removeEventListener?.("change", syncInstalledState);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
     };
@@ -91,8 +89,8 @@ export function PwaProvider({ children }: { children: ReactNode }) {
   const requestInstall = useCallback(async () => {
     if (!installEvent) return;
     await installEvent.prompt();
-    const choice = await installEvent.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
+    await installEvent.userChoice;
+    // Only appinstalled or standalone display-mode confirms installation.
     setInstallEvent(null);
   }, [installEvent]);
 

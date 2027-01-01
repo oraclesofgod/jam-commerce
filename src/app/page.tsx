@@ -69,7 +69,6 @@ export default function HomePage() {
       }
     } catch {}
 
-    setIdentityReady(false);
     try {
       const storedFavorites = JSON.parse(localStorage.getItem("jam-favorites") || "[]");
       setSaved(Array.isArray(storedFavorites) ? storedFavorites : []);
@@ -107,8 +106,16 @@ export default function HomePage() {
           if (sessionUser) {
             const cachedAvatar = readCustomerIdentity()?.avatarPreview || "";
             if (cachedAvatar) setAvatar(cachedAvatar);
-            void Promise.resolve().then(() => createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url))
-              .then(url => { if (active && url) setAvatar(url); });
+            void (async () => {
+              let avatarPath: unknown = sessionUser.user_metadata?.avatar_url;
+              if (!avatarPath) {
+                const { data: profile } = await supabase.from("customer_profiles")
+                  .select("avatar_path").eq("id", sessionUser.id).maybeSingle();
+                avatarPath = profile?.avatar_path;
+              }
+              const url = await createProfileAvatarUrl(supabase, avatarPath);
+              if (active && url) setAvatar(url);
+            })().catch(() => {});
           } else {
             setAvatar("");
           }
@@ -127,8 +134,16 @@ export default function HomePage() {
           setCustomerName(firstName(sessionUser.user_metadata?.full_name || sessionUser.user_metadata?.name || sessionUser.email));
           const cachedAvatar = readCustomerIdentity()?.avatarPreview || "";
           if (cachedAvatar) setAvatar(cachedAvatar);
-          void createProfileAvatarUrl(supabase, sessionUser.user_metadata?.avatar_url)
-            .then(url => { if (active && url) setAvatar(url); });
+          void (async () => {
+            let avatarPath: unknown = sessionUser.user_metadata?.avatar_url;
+            if (!avatarPath) {
+              const { data: profile } = await supabase.from("customer_profiles")
+                .select("avatar_path").eq("id", sessionUser.id).maybeSingle();
+              avatarPath = profile?.avatar_path;
+            }
+            const url = await createProfileAvatarUrl(supabase, avatarPath);
+            if (active && url) setAvatar(url);
+          })().catch(() => {});
           void migrateLegacyProfileAvatar(sessionUser).then(async (updatedUser) => {
             if (!active) return;
             saveCustomerIdentity(updatedUser);
@@ -218,11 +233,11 @@ export default function HomePage() {
             </Link>
           ) : identityReady ? (
             <Link href="/account/" className="editorial-account-link"><UserRound size={17}/><span>Sign in</span></Link>
-          ) : null}
-          <div className="editorial-greeting" aria-live="polite">
+          ) : <span className="editorial-account-placeholder" aria-hidden="true" />}
+          {identityReady || customerName ? <div className="editorial-greeting" aria-live="polite">
             <span>{customerName ? "YOUR JAM SPACE" : "WELCOME TO JAM"}</span>
             <strong>{customerName ? `Hello, ${customerName}` : "A little more you."}</strong>
-          </div>
+          </div> : <div className="editorial-greeting editorial-greeting-pending" aria-hidden="true" /> }
         </div>
         <Link href="/" className="editorial-wordmark" aria-label="JAM home"><BrandMark /></Link>
         <div className="editorial-header-actions">

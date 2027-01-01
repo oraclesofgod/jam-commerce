@@ -3363,3 +3363,12 @@ img.jam-welcome-logo{
 .editorial-footer{
   min-width:0;
 }
+
+
+/* BrandMark renders both theme assets, but only the active theme asset may paint. */
+.jam-brand-mark > img.jam-brand-mark-light{display:block!important;visibility:visible!important;opacity:1!important}
+.jam-brand-mark > img.jam-brand-mark-dark{display:none!important;visibility:hidden!important;opacity:0!important}
+html[data-theme="dark"] .jam-brand-mark > img.jam-brand-mark-light{display:none!important;visibility:hidden!important;opacity:0!important}
+html[data-theme="dark"] .jam-brand-mark > img.jam-brand-mark-dark{display:block!important;visibility:visible!important;opacity:1!important}
+.jam-brand-mark{position:relative;overflow:hidden}
+.jam-brand-mark > img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:contain!important}

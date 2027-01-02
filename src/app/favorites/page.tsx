@@ -32,7 +32,7 @@ export default function FavoritesPage() {
   const items = products.filter((product) => saved.includes(product.slug));
 
   return (
-    <main className="app-shell inner-screen jam-favorites-screen">
+    <main className="app-shell inner-screen">
       <ScreenHeader title="Your favourites" back backHref="/profile/" />
       <div className="catalog-intro compact">
         <p className="eyebrow">SAVED FOR LATER</p>

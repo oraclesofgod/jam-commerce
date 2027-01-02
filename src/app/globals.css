@@ -3839,3 +3839,168 @@ html[data-jam-theme="blush"] .jam-bag-empty-art{background:linear-gradient(145de
  .jam-editorial-home .jam-experience-heading{margin-bottom:19px}
  .jam-editorial-home .editorial-intro{padding-top:26px}
 }
+
+
+/* JAM EXPERIENCE SYSTEM — shared editorial language for the four customer apps. */
+.fragrance-discovery-screen,.gift-concierge-screen,.rewards-screen,.orders-screen{
+  --experience-accent:#718e91;
+  --experience-accent-soft:#e8efed;
+  --experience-ink:var(--ink,#252522);
+  --experience-muted:var(--muted,#77736d);
+  width:min(100%,1240px)!important;
+  padding:30px clamp(20px,4.2vw,58px) 132px!important;
+  background:var(--paper,#f8f7f4);
+}
+.gift-concierge-screen{--experience-accent:#a87978;--experience-accent-soft:#f2e7e4}
+.rewards-screen{--experience-accent:#9a8051;--experience-accent-soft:#f0eadc}
+.orders-screen{--experience-accent:#71859b;--experience-accent-soft:#e9edf2}
+.fragrance-discovery-screen .screen-header,.gift-concierge-screen .screen-header,.rewards-screen .screen-header,.orders-screen .screen-header{
+  min-height:72px;margin:0 0 28px;padding:0 0 17px;border-bottom:1px solid var(--line);
+}
+.fragrance-discovery-screen .screen-header>div,.gift-concierge-screen .screen-header>div,.rewards-screen .screen-header>div,.orders-screen .screen-header>div{gap:5px}
+.fragrance-discovery-screen .screen-header h1,.gift-concierge-screen .screen-header h1,.rewards-screen .screen-header h1,.orders-screen .screen-header h1{
+  font-family:var(--jam-display,Georgia,serif);font-size:clamp(22px,3vw,29px);font-weight:500;letter-spacing:-.045em
+}
+.fragrance-discovery-hero,.gift-concierge-hero,.rewards-member-hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:300px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  margin:0 0 25px;padding:clamp(28px,5vw,54px);
+  border:1px solid color-mix(in srgb,var(--experience-accent) 17%,transparent);
+  border-radius:5px 30px 5px 30px;
+  background:linear-gradient(112deg,#242b29 0%,#343b37 58%,#4b4b46 100%);
+  color:#fbfaf6;box-shadow:0 18px 42px rgba(34,38,34,.09)
+}
+.fragrance-discovery-hero:before,.gift-concierge-hero:before,.rewards-member-hero:before{
+  content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-105px;top:-150px;
+  border:1px solid rgba(255,255,255,.16);border-radius:50%;
+  box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 68px rgba(255,255,255,.025)
+}
+.fragrance-discovery-hero:after,.gift-concierge-hero:after,.rewards-member-hero:after{
+  content:"";position:absolute;z-index:-1;right:8%;bottom:-1px;width:36%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--experience-accent),transparent);opacity:.8
+}
+.fragrance-discovery-hero .eyebrow,.gift-concierge-hero .eyebrow,.rewards-member-hero .eyebrow{
+  color:#c4d5d1!important;font-size:9px;font-weight:750;letter-spacing:2px
+}
+.fragrance-discovery-hero h1,.gift-concierge-hero h1,.rewards-member-hero h1{
+  max-width:720px;margin:22px 0 13px;color:#fffdf8!important;
+  font:500 clamp(42px,7vw,70px)/.98 var(--jam-display,Georgia,serif);letter-spacing:-.055em
+}
+.fragrance-discovery-hero h1 em,.gift-concierge-hero h1 em,.rewards-member-hero h1 em{color:#b8d1d0!important;font-weight:400}
+.gift-concierge-hero h1 em{color:#e4bdb6!important}
+.rewards-member-hero h1 em{color:#e0c99c!important}
+.fragrance-discovery-hero>p:last-of-type,.gift-concierge-hero>p:last-of-type,.rewards-member-hero>p:not(.eyebrow){
+  max-width:480px;margin:0;color:#d2d8d3!important;font-size:13px;line-height:1.8
+}
+.fragrance-hero-orbit,.gift-hero-orbit{display:none}
+.rewards-member-icon{width:48px;height:48px;margin:0 0 18px;border:1px solid rgba(255,255,255,.24);border-radius:16px;color:#e0c99c}
+.rewards-member-state{margin-top:20px;background:rgba(255,255,255,.11);color:#f4ead5}
+.rewards-member-state.active{background:rgba(174,210,188,.16);color:#c4e5d0}
+.fragrance-filters,.fragrance-results,.gift-guidance,.gift-results,.rewards-balance-panel,.rewards-history{
+  margin:0 0 20px;padding:clamp(19px,3vw,29px);
+  border:1px solid var(--line);border-radius:4px 22px 4px 22px;
+  background:var(--paper);box-shadow:0 10px 30px rgba(35,37,33,.035)
+}
+.fragrance-filter-heading,.gift-guidance-heading,.fragrance-results-heading,.gift-results-heading,.rewards-history-heading{
+  padding-bottom:16px;border-bottom:1px solid var(--line)
+}
+.fragrance-filter-heading h2,.fragrance-results-heading h2,.gift-guidance-heading h2,.gift-results-heading h2,.rewards-history-heading h2{
+  margin:5px 0 0;font:500 clamp(24px,3vw,31px)/1.08 var(--jam-display,Georgia,serif);letter-spacing:-.035em;color:var(--ink)
+}
+.fragrance-filter-heading>svg,.gift-guidance-heading>svg,.rewards-history-heading>svg{color:var(--experience-accent)}
+.fragrance-filter-group,.gift-filter-group{margin-top:22px;gap:12px}
+.fragrance-filter-group>span,.gift-filter-group>span{font-size:11px;font-weight:750;letter-spacing:.015em;color:var(--ink)}
+.fragrance-choice-rail,.gift-choice-rail{gap:8px}
+.fragrance-choice-rail button,.gift-choice-rail button{
+  min-height:39px;padding:9px 15px;border:1px solid var(--line);border-radius:4px 15px 4px 15px;
+  background:transparent;color:var(--muted);font:600 11px var(--jam-ui,system-ui);transition:background .18s,border-color .18s,color .18s
+}
+.fragrance-choice-rail button.active,.gift-choice-rail button.active{
+  border-color:var(--experience-accent);background:var(--experience-accent-soft);color:var(--ink);
+  box-shadow:inset 0 -2px 0 var(--experience-accent)
+}
+.jam-discover-objective>div,.jam-discover-form-grid input,.jam-discover-form-grid select{
+  min-height:50px;border-radius:4px 14px 4px 14px;border-color:var(--line);background:var(--paper)
+}
+.jam-discover-objective>div:focus-within,.jam-discover-form-grid input:focus,.jam-discover-form-grid select:focus{
+  outline:2px solid color-mix(in srgb,var(--experience-accent) 35%,transparent);outline-offset:2px
+}
+.fragrance-result-grid,.gift-result-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.fragrance-result-card,.gift-result-card{
+  display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);
+  border-radius:4px 20px 4px 20px;background:var(--paper);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.fragrance-result-card:hover,.gift-result-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--experience-accent) 40%,var(--line));box-shadow:0 15px 28px rgba(34,38,34,.08)}
+.fragrance-result-image,.gift-result-image{aspect-ratio:1/1.12;background:var(--experience-accent-soft)}
+.fragrance-result-copy,.gift-result-copy{flex:1;align-content:start;gap:9px;padding:16px}
+.fragrance-result-copy .eyebrow,.gift-result-copy .eyebrow{color:var(--experience-accent);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.fragrance-result-copy h3,.gift-result-copy h3{font:500 19px/1.2 var(--jam-display,Georgia,serif);letter-spacing:-.02em}
+.fragrance-result-copy>p:not(.eyebrow),.gift-result-copy>p:not(.eyebrow){min-height:36px;font-size:11px;line-height:1.6}
+.fragrance-result-copy>strong,.gift-result-copy>strong{font-size:14px}
+.fragrance-result-copy>a,.gift-result-copy>a{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.02em}
+.jam-discover-reasons{padding-top:8px;border-top:1px solid var(--line);font-size:10px;line-height:1.5}
+.jam-discover-reset,.jam-discover-more,.gift-results-heading>button{
+  min-height:39px;padding:0 15px;border:1px solid var(--line);border-radius:4px 14px 4px 14px;
+  background:transparent;color:var(--ink);font:650 10px var(--jam-ui,system-ui)
+}
+.jam-discover-live{color:var(--experience-accent)}
+.rewards-balance-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:28px;min-height:190px;background:linear-gradient(120deg,var(--experience-accent-soft),var(--paper))}
+.rewards-balance-panel>div:first-child{padding-right:25px;border-right:1px solid var(--line)}
+.rewards-balance-panel strong{font:500 clamp(44px,6vw,68px)/1 var(--jam-display,Georgia,serif);letter-spacing:-.05em}
+.rewards-balance-panel>p{max-width:390px;margin:0;font-size:12px;line-height:1.8}
+.rewards-benefit-grid{gap:16px;margin-bottom:20px}
+.rewards-benefit-grid article{min-height:150px;padding:22px;border-radius:4px 20px 4px 20px;background:var(--paper);border:1px solid var(--line)}
+.rewards-benefit-grid article>svg{color:var(--experience-accent)}
+.rewards-benefit-grid article strong{font:500 19px var(--jam-display,Georgia,serif)}
+.rewards-benefit-grid article p{font-size:11px;line-height:1.7}
+.rewards-history-row{padding:17px 0}
+.rewards-history-row strong{font-size:12px}
+.rewards-history-row small{font-size:10px}
+.orders-screen>.catalog-intro.compact{margin:0 0 25px;padding:clamp(28px,5vw,48px);border-radius:5px 30px 5px 30px;background:linear-gradient(112deg,#242b29,#3b4547);color:#fffdf8}
+.orders-screen>.catalog-intro.compact .eyebrow{color:#b9d1d8;font-size:9px;font-weight:750;letter-spacing:2px}
+.orders-screen>.catalog-intro.compact h2{max-width:620px;margin:15px 0 0;color:#fffdf8;font:500 clamp(38px,6vw,60px)/1.02 var(--jam-display,Georgia,serif);letter-spacing:-.05em}
+.orders-screen .orders-list{max-width:none;gap:14px}
+.orders-screen .order-card{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:4px 20px 4px 20px;background:var(--paper);box-shadow:0 10px 30px rgba(35,37,33,.035)}
+.orders-screen .customer-order-toggle{width:100%;padding:21px 23px;background:transparent;text-align:left}
+.orders-screen .customer-order-toggle .eyebrow{color:var(--experience-accent);font-size:9px;font-weight:800;letter-spacing:1.5px}
+.orders-screen .customer-order-status{gap:8px}
+.orders-screen .order-status{border-radius:4px 12px 4px 12px;background:var(--experience-accent-soft);color:var(--ink);font-size:9px;letter-spacing:.04em}
+.orders-screen .customer-order-progress{padding:0 23px 18px}
+.orders-screen .customer-order-event{padding:12px 0;border-top:1px solid var(--line)}
+.orders-screen .customer-eta{margin:12px 0 0;padding:13px;border-radius:4px 13px 4px 13px;background:var(--experience-accent-soft);font-size:11px}
+.orders-screen .customer-empty{padding:42px 20px;border:1px solid var(--line);border-radius:4px 22px 4px 22px;background:var(--paper)}
+.fragrance-discovery-foot,.gift-concierge-foot{padding:4px 0 0}
+.fragrance-discovery-foot>a,.gift-concierge-foot>a{font-size:11px;color:var(--muted)}
+.fragrance-discovery-screen .bottom-nav,.gift-concierge-screen .bottom-nav,.rewards-screen .bottom-nav,.orders-screen .bottom-nav{z-index:120}
+html[data-theme="dark"] .fragrance-discovery-hero,html[data-theme="dark"] .gift-concierge-hero,html[data-theme="dark"] .rewards-member-hero,html[data-theme="dark"] .orders-screen>.catalog-intro.compact{background:linear-gradient(112deg,#172126,#273238 58%,#34323a)}
+html[data-theme="dark"] .fragrance-discovery-hero h1,html[data-theme="dark"] .gift-concierge-hero h1,html[data-theme="dark"] .rewards-member-hero h1{color:#f4f5f2!important}
+html[data-theme="dark"] .fragrance-discovery-hero>p:last-of-type,html[data-theme="dark"] .gift-concierge-hero>p:last-of-type,html[data-theme="dark"] .rewards-member-hero>p:not(.eyebrow){color:#c6d0d2!important}
+html[data-jam-theme="blush"] .fragrance-discovery-hero,html[data-jam-theme="blush"] .gift-concierge-hero,html[data-jam-theme="blush"] .rewards-member-hero,html[data-jam-theme="blush"] .orders-screen>.catalog-intro.compact{background:linear-gradient(112deg,#493b42,#66505a)}
+html[data-jam-theme="blush"] .fragrance-discovery-hero h1 em{color:#b8d7e5!important}
+html[data-jam-theme="blush"] .gift-concierge-hero h1 em{color:#f0bfd0!important}
+html[data-jam-theme="blush"] .rewards-member-hero h1 em{color:#e8d5a8!important}
+@media(min-width:760px){
+ .fragrance-discovery-hero,.fragrance-filters,.fragrance-results,.gift-concierge-hero,.gift-guidance,.gift-results,.rewards-member-hero,.rewards-balance-panel,.rewards-benefit-grid,.rewards-history,.orders-screen>.catalog-intro.compact,.orders-screen>.orders-list{max-width:1080px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:700px){
+ .fragrance-discovery-screen,.gift-concierge-screen,.rewards-screen,.orders-screen{padding:18px 16px 122px!important}
+ .fragrance-discovery-screen .screen-header,.gift-concierge-screen .screen-header,.rewards-screen .screen-header,.orders-screen .screen-header{margin-bottom:20px;padding-bottom:13px}
+ .fragrance-discovery-hero,.gift-concierge-hero,.rewards-member-hero{min-height:285px;margin-bottom:17px;padding:27px 22px;border-radius:4px 24px 4px 24px}
+ .fragrance-discovery-hero h1,.gift-concierge-hero h1,.rewards-member-hero h1{font-size:clamp(39px,10.5vw,54px)}
+ .fragrance-filters,.fragrance-results,.gift-guidance,.gift-results,.rewards-balance-panel,.rewards-history{margin-bottom:15px;padding:18px;border-radius:4px 19px 4px 19px}
+ .fragrance-result-grid,.gift-result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .fragrance-result-copy,.gift-result-copy{padding:11px;gap:7px}
+ .fragrance-result-copy h3,.gift-result-copy h3{font-size:16px}
+ .fragrance-result-copy>p:not(.eyebrow),.gift-result-copy>p:not(.eyebrow){font-size:10px}
+ .rewards-balance-panel{grid-template-columns:1fr;gap:14px}
+ .rewards-balance-panel>div:first-child{padding:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .rewards-benefit-grid{gap:10px}
+ .rewards-benefit-grid article{min-height:142px;padding:16px}
+ .orders-screen>.catalog-intro.compact{margin-bottom:17px;padding:26px 22px;border-radius:4px 24px 4px 24px}
+ .orders-screen>.catalog-intro.compact h2{font-size:clamp(36px,10vw,49px)}
+ .orders-screen .customer-order-toggle{padding:17px}
+ .orders-screen .customer-order-progress{padding:0 17px 15px}
+}
+@media(max-width:390px){.rewards-benefit-grid{grid-template-columns:1fr}.fragrance-result-grid,.gift-result-grid{gap:9px}}
+@media(prefers-reduced-motion:reduce){.fragrance-result-card,.gift-result-card{transition:none}}

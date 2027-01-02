@@ -3869,3 +3869,98 @@ html[data-theme="dark"] .bottom-nav .nav-item.selected .nav-icon-wrap{background
 @media(prefers-reduced-motion:reduce){
   .jam-editorial-home .editorial-category-image img,.jam-editorial-home .editorial-header-actions>a{transition:none}
 }
+
+
+/* JAM 2027 — global navigation system */
+.jam-global-nav{
+  display:flex;align-items:center;justify-content:space-around;
+  gap:5px;padding:8px 10px;
+  background:rgba(255,254,250,.96);
+  border:1px solid rgba(35,51,55,.12);
+  box-shadow:0 14px 42px rgba(25,39,43,.14),0 2px 8px rgba(25,39,43,.045);
+  backdrop-filter:blur(22px) saturate(1.2);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);
+}
+.jam-global-nav .nav-item{
+  position:relative;flex:1;min-width:0;height:58px;
+  justify-content:center;gap:3px;padding:3px 5px;
+  border-radius:17px;color:#899194;
+  font-size:9px;font-weight:600;letter-spacing:.05px;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.jam-global-nav .nav-icon-wrap{
+  width:37px;height:31px;display:grid;place-items:center;
+  border-radius:11px;background:transparent;
+  transition:background .2s ease,transform .2s ease;
+}
+.jam-global-nav .nav-item.selected{
+  color:#243f47;background:#edf2f0;
+}
+.jam-global-nav .nav-item.selected .nav-icon-wrap{
+  color:#294f59;background:#dce9e6;
+  transform:translateY(-1px);
+}
+.jam-global-nav .nav-active-indicator{
+  position:absolute;bottom:3px;left:50%;width:0;height:2px;
+  border-radius:2px;background:#6a9eaa;
+  transform:translateX(-50%);
+  transition:width .2s ease;
+}
+.jam-global-nav .nav-item.selected .nav-active-indicator{width:15px}
+.jam-global-nav .nav-item:active{transform:scale(.96)}
+.jam-global-nav .nav-item:focus-visible{
+  outline:2px solid #6a9eaa;outline-offset:2px;
+}
+@media(max-width:599px){
+  .jam-global-nav{
+    width:calc(100% - 28px)!important;
+    left:50%!important;transform:translateX(-50%);
+    bottom:max(10px,env(safe-area-inset-bottom))!important;
+    height:70px!important;padding:6px 8px!important;
+    border-radius:23px!important;
+  }
+  .jam-global-nav .nav-item{height:56px}
+}
+@media(min-width:600px){
+  .jam-global-nav{
+    position:fixed;z-index:40;left:50%;bottom:22px;
+    transform:translateX(-50%);
+    width:min(570px,calc(100% - 40px));height:74px;
+    border-radius:25px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .jam-global-nav .nav-item,.jam-global-nav .nav-icon-wrap,.jam-global-nav .nav-active-indicator{transition:none}
+}
+
+/* Shared inner-page header — align account, identity and bag controls */
+.screen-header{
+  min-height:58px;gap:13px;padding:0 1px 15px;
+  border-bottom:1px solid rgba(35,51,55,.09);
+}
+.screen-header>div{display:flex;align-items:center;gap:10px;min-width:0}
+.screen-header .screen-brand-logo{width:46px;height:32px;object-fit:contain}
+.screen-header h1{font-size:15px;letter-spacing:-.35px;font-weight:650}
+.screen-header .screen-mark,.screen-header .screen-action,.screen-header .screen-back{
+  width:43px;height:43px;flex:0 0 43px;border:1px solid rgba(35,51,55,.09);
+  border-radius:15px;background:#fffefa;color:#2b4148;
+  box-shadow:0 4px 14px rgba(35,51,55,.045);
+}
+.screen-header .screen-avatar-image{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.screen-header .screen-action{margin-left:auto}
+.screen-header .screen-account-signin{
+  min-height:42px;padding:0 13px;display:flex;align-items:center;gap:7px;
+  border:1px solid rgba(35,51,55,.11);border-radius:15px;
+  background:#fffefa;color:#2b4148;text-decoration:none;
+  font-size:10px;font-weight:650;
+}
+.screen-header .screen-mark:focus-visible,.screen-header .screen-action:focus-visible,
+.screen-header .screen-back:focus-visible,.screen-header .screen-account-signin:focus-visible{
+  outline:2px solid #6a9eaa;outline-offset:3px;
+}
+@media(max-width:599px){
+  .screen-header{margin-bottom:22px}
+  .screen-header h1{font-size:14px}
+  .screen-header .screen-brand-logo{width:39px;height:29px}
+  .screen-header .screen-mark,.screen-header .screen-action,.screen-header .screen-back{width:40px;height:40px;flex-basis:40px}
+}

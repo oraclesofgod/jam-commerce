@@ -147,16 +147,8 @@ export default function HomePage() {
           void migrateLegacyProfileAvatar(sessionUser).then(async (updatedUser) => {
             if (!active) return;
             saveCustomerIdentity(updatedUser);
-            // The private avatar path may live in customer_profiles rather than
-            // auth metadata. Never clear a working cached image on an empty result.
-            let avatarPath: unknown = updatedUser.user_metadata?.avatar_url;
-            if (!avatarPath) {
-              const { data: profile } = await supabase.from("customer_profiles")
-                .select("avatar_path").eq("id", updatedUser.id).maybeSingle();
-              avatarPath = profile?.avatar_path;
-            }
-            const url = await createProfileAvatarUrl(supabase, avatarPath);
-            if (active && url) setAvatar(url);
+            const url = await createProfileAvatarUrl(supabase, updatedUser.user_metadata?.avatar_url);
+            if (active) setAvatar(url);
           });
         }
         setIdentityReady(true);
@@ -309,14 +301,12 @@ export default function HomePage() {
         </div>
         <div className="editorial-product-grid">
           {featuredProducts.map((product, index) => (
-            <article className={`editorial-product editorial-product-${index + 1}`} key={product.slug}>
-              <div className="editorial-product-art">
-                <span className="editorial-product-number">JAM EDIT / {String(index + 1).padStart(2,"0")}</span>
-                <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="editorial-product-visual" aria-label={`View ${product.name}`}>
-                  {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 48vw, 34vw"/> : <span>JAM</span>}
-                </Link>
-                <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? `Remove ${product.name} from favourites` : `Save ${product.name}`}><Heart size={17} strokeWidth={1.7} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
-              </div>
+            <article className="editorial-product" key={product.slug}>
+              <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="editorial-product-visual">
+                {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 45vw, 28vw"/> : <span>JAM</span>}
+                <span className="editorial-product-number">NO. {String(index + 1).padStart(2,"0")}</span>
+              </Link>
+              <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? `Remove ${product.name} from favourites` : `Save ${product.name}`}><Heart size={17} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
               <div className="editorial-product-details">
                 <div><Link href={`/item/?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link><span>{product.category}</span></div>
                 <strong>{money(product.price)}</strong>

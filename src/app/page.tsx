@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { ArrowUpRight, Heart, ShoppingBag, UserRound, Gift, Search, Sparkles, Award, PackageCheck } from "lucide-react";
+import { ArrowUpRight, Heart, ShoppingBag, UserRound, Gift, Search, ScanSearch, Gem, PackageCheck } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
 import BrandMark from "@/components/brand-mark";
@@ -229,7 +229,7 @@ export default function HomePage() {
         <div className="editorial-header-left">
           {signedIn ? (
             <Link href="/profile/" className="editorial-avatar" aria-label="Your account">
-              {avatar ? <img src={avatar} alt="Your profile" /> : <UserRound size={18} />}
+              {avatar ? <img className="editorial-avatar-image" src={avatar} alt="Your profile" /> : <UserRound size={18} />}
             </Link>
           ) : identityReady ? (
             <Link href="/account/" className="editorial-account-link"><UserRound size={17}/><span>Sign in</span></Link>
@@ -268,10 +268,10 @@ export default function HomePage() {
           <span className="jam-experience-count">01 — 04</span>
         </div>
         <div className="jam-experience-grid">
-          <Link href="/fragrance-discovery/" className="jam-experience-link jam-experience-match"><span className="jam-experience-icon"><Sparkles size={23}/></span><strong>JAM Match</strong><small>Find your fit</small></Link>
-          <Link href="/gift-concierge/" className="jam-experience-link jam-experience-gift"><span className="jam-experience-icon"><Gift size={23}/></span><strong>Gift Concierge</strong><small>Give thoughtfully</small></Link>
-          <Link href="/rewards/" className="jam-experience-link jam-experience-rewards"><span className="jam-experience-icon"><Award size={23}/></span><strong>JAM Rewards</strong><small>Enjoy the extras</small></Link>
-          <Link href="/orders/" className="jam-experience-link jam-experience-orders"><span className="jam-experience-icon"><PackageCheck size={23}/></span><strong>Order Journey</strong><small>Keep track</small></Link>
+          <Link href="/fragrance-discovery/" className="jam-experience-link jam-experience-match"><span className="jam-experience-icon"><ScanSearch size={25} strokeWidth={1.55}/></span><strong>JAM Match</strong></Link>
+          <Link href="/gift-concierge/" className="jam-experience-link jam-experience-gift"><span className="jam-experience-icon"><Gift size={25} strokeWidth={1.55}/></span><strong>Gift Concierge</strong></Link>
+          <Link href="/rewards/" className="jam-experience-link jam-experience-rewards"><span className="jam-experience-icon"><Gem size={25} strokeWidth={1.55}/></span><strong>JAM Rewards</strong></Link>
+          <Link href="/orders/" className="jam-experience-link jam-experience-orders"><span className="jam-experience-icon"><PackageCheck size={25} strokeWidth={1.55}/></span><strong>Order Journey</strong></Link>
         </div>
       </section>
       <section className="editorial-intro">

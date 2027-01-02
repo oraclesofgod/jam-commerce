@@ -3798,3 +3798,33 @@ html[data-jam-theme="blush"] .jam-bag-empty-art{background:linear-gradient(145de
  .jam-editorial-home .jam-experience-heading{margin-bottom:13px}
  .jam-editorial-home .editorial-intro{padding-top:25px}
 }
+
+
+/* JAM app grid — inspired by the clarity of a phone home screen. */
+.jam-editorial-home .jam-experience-launcher{padding:24px clamp(16px,5vw,64px) 4px}
+.jam-editorial-home .jam-experience-heading{margin-bottom:22px}
+.jam-editorial-home .jam-experience-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;row-gap:22px;align-items:start}
+.jam-editorial-home .jam-experience-link{display:flex;min-width:0;align-items:center;justify-content:flex-start;gap:10px;padding:0 2px 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.jam-editorial-home .jam-experience-icon{width:68px;height:68px;flex:0 0 68px;border-radius:23px;border:1px solid rgba(52,57,54,.10);box-shadow:0 4px 12px rgba(35,39,37,.075),inset 0 1px 0 rgba(255,255,255,.82)}
+.jam-editorial-home .jam-experience-match .jam-experience-icon{background:linear-gradient(145deg,#dceceb,#a9c4c2);color:#24484c}
+.jam-editorial-home .jam-experience-gift .jam-experience-icon{background:linear-gradient(145deg,#f5e2dc,#d9b6ae);color:#744b4b}
+.jam-editorial-home .jam-experience-rewards .jam-experience-icon{background:linear-gradient(145deg,#f4e9c9,#d8c18c);color:#67512c}
+.jam-editorial-home .jam-experience-orders .jam-experience-icon{background:linear-gradient(145deg,#e2e5f0,#b9bfd5);color:#414c70}
+.jam-editorial-home .jam-experience-icon svg{width:29px;height:29px;stroke-width:1.7}
+.jam-editorial-home .jam-experience-link strong{max-width:100%;font-size:11px;line-height:1.3;font-weight:650;letter-spacing:-.15px;text-align:center}
+.jam-editorial-home .jam-experience-link:focus-visible{outline:2px solid var(--jam-accent,#78999a);outline-offset:7px;border-radius:12px}
+.jam-editorial-home .jam-experience-link:active .jam-experience-icon{transform:scale(.94)}
+@media(max-width:600px){
+ .jam-editorial-home .jam-experience-launcher{padding:19px 12px 2px}
+ .jam-editorial-home .jam-experience-heading{margin-bottom:19px}
+ .jam-editorial-home .jam-experience-grid{column-gap:4px;row-gap:20px}
+ .jam-editorial-home .jam-experience-link{gap:9px;padding-bottom:3px}
+ .jam-editorial-home .jam-experience-icon{width:62px;height:62px;flex-basis:62px;border-radius:21px}
+ .jam-editorial-home .jam-experience-icon svg{width:27px;height:27px}
+ .jam-editorial-home .jam-experience-link strong{font-size:10px;line-height:1.25}
+ .jam-editorial-home .editorial-intro{padding-top:25px}
+}
+@media(max-width:360px){
+ .jam-editorial-home .jam-experience-icon{width:56px;height:56px;flex-basis:56px;border-radius:19px}
+ .jam-editorial-home .jam-experience-link strong{font-size:9px}
+}

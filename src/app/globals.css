@@ -3709,3 +3709,40 @@ html[data-jam-theme="blush"] .jam-bag-empty-art{background:linear-gradient(145de
  .product-screen .detail-record-grid{gap:17px 14px}
  .product-screen .detail-acquisition{padding:19px 0}
 }
+
+
+/* JAM consistency pass — profile avatar is the single source of truth. */
+.screen-header .screen-account-avatar{position:relative;width:66px;height:66px;min-width:66px;min-height:66px;flex:0 0 66px;border-radius:50%!important;overflow:hidden!important;background:#E4EFF0!important;box-shadow:0 0 0 5px #F8FBFA!important;padding:0!important}
+.screen-header .screen-account-avatar .screen-avatar-image{position:absolute;inset:0;width:100%;height:100%;min-width:100%;min-height:100%;max-width:100%;max-height:100%;object-fit:cover!important;object-position:center!important;border-radius:50%!important;transform:none!important}
+.screen-header .screen-account-avatar>svg{width:27px;height:27px}
+.jam-editorial-home .editorial-avatar{position:relative;width:66px;height:66px;min-width:66px;min-height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#E4EFF0;color:#426A79;box-shadow:0 0 0 5px #F8FBFA}
+.jam-editorial-home .editorial-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;transform:none}
+@media(max-width:600px){
+ .screen-header .screen-account-avatar{width:66px;height:66px;min-width:66px;min-height:66px;flex-basis:66px}
+ .jam-editorial-home .editorial-avatar{width:46px;height:46px;min-width:46px;min-height:46px;flex-basis:46px}
+}
+
+/* Homepage balance — shorter hero, calmer proportion and rounded actions. */
+.jam-editorial-home .editorial-hero{min-height:520px;height:min(48vw,650px);max-height:650px;border-radius:0 0 26px 26px}
+.jam-editorial-home .editorial-hero-content{padding-top:38px;padding-bottom:58px}
+.jam-editorial-home .editorial-primary-cta,.jam-editorial-home .editorial-dark-cta{border-radius:28px;min-height:50px;padding-left:20px;padding-right:20px}
+.jam-editorial-home .editorial-category-tile{border-radius:19px}
+.jam-editorial-home .editorial-product-visual{border-radius:18px;overflow:hidden}
+.jam-editorial-home .editorial-save{border-radius:14px}
+.jam-editorial-home .bottom-nav{height:66px;min-height:66px;padding:6px 12px!important;border-radius:23px!important;width:min(390px,calc(100% - 28px))!important}
+.jam-editorial-home .bottom-nav .nav-item{border-radius:15px;min-height:50px}
+@media(max-width:900px){
+ .jam-editorial-home .editorial-hero{min-height:490px;height:56vw;max-height:570px}
+}
+@media(max-width:600px){
+ .jam-editorial-home .editorial-hero{height:470px;min-height:470px;max-height:470px;border-radius:0 0 20px 20px}
+ .jam-editorial-home .editorial-hero-content{padding:0 22px 76px}
+ .jam-editorial-home .editorial-hero h1{font-size:clamp(48px,13vw,66px);margin:15px 0 12px}
+ .jam-editorial-home .editorial-hero-content>p{margin-bottom:18px}
+ .jam-editorial-home .editorial-hero-actions{gap:14px}
+ .jam-editorial-home .editorial-primary-cta{min-height:45px}
+ .jam-editorial-home .editorial-hero-index{bottom:18px}
+ .jam-editorial-home .editorial-category-tile{border-radius:15px}
+ .jam-editorial-home .editorial-product-visual{border-radius:14px}
+ .jam-editorial-home .bottom-nav{height:62px;min-height:62px;border-radius:21px!important}
+}

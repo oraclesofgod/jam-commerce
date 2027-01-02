@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Aperture, Bookmark, CircleUserRound } from "lucide-react";
+import { House, Compass, Heart, UserRound } from "lucide-react";
 
 const items = [
   { href: "/", label: "Home", Icon: House },
-  { href: "/catalog/", label: "Discover", Icon: Aperture },
-  { href: "/favorites/", label: "Saved", Icon: Bookmark },
-  { href: "/profile/", label: "Account", Icon: CircleUserRound },
+  { href: "/catalog/", label: "Discover", Icon: Compass },
+  { href: "/favorites/", label: "Saved", Icon: Heart },
+  { href: "/profile/", label: "Account", Icon: UserRound },
 ];
 
 export default function AppNavigation() {
@@ -16,28 +16,14 @@ export default function AppNavigation() {
     path.startsWith("/catalog") || path.startsWith("/item") || path.startsWith("/fragrance-discovery") || path.startsWith("/gift-concierge") ? "/catalog/" :
     path.startsWith("/favorites") ? "/favorites/" :
     ["/profile", "/orders", "/addresses", "/settings", "/account"].some(route => path.startsWith(route)) ? "/profile/" : "";
-
   return (
-    <nav className="bottom-nav jam-global-nav" aria-label="Main navigation">
-      {items.map(({ href, label, Icon }) => {
-        const active = activeHref === href;
-        return (
-          <Link
-            key={href}
-            href={href}
-            className={active ? "nav-item selected" : "nav-item"}
-            aria-current={active ? "page" : undefined}
-            aria-label={label}
-            data-active={active ? "true" : "false"}
-          >
-            <span className="nav-icon-wrap" aria-hidden="true">
-              <Icon size={22} strokeWidth={active ? 2.1 : 1.55}/>
-            </span>
-            <span className="nav-label">{label}</span>
-            <span className="nav-active-indicator" aria-hidden="true"/>
-          </Link>
-        );
-      })}
+    <nav className="bottom-nav" aria-label="Main navigation">
+      {items.map(({ href, label, Icon }) => (
+        <Link key={href} className={activeHref === href ? "nav-item selected" : "nav-item"} href={href} aria-current={activeHref === href ? "page" : undefined}>
+          <span className="nav-icon-wrap"><Icon size={21} strokeWidth={1.75}/></span>
+          <span>{label}</span>
+        </Link>
+      ))}
     </nav>
   );
 }

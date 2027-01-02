@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronUp,ChevronLeft,ChevronRight,Maximize2,X} from "lucide-react";
+import {ArrowLeft,Heart,ChevronDown,ShoppingBag,Minus,Plus,Check,ChevronLeft,ChevronRight,Maximize2,X} from "lucide-react";
 import {useEffect,useState} from "react";
 import {money} from "@/lib/products";
 import {useCatalogProducts} from "@/lib/catalog";

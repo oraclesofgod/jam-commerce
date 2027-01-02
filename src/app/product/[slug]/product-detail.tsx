@@ -14,7 +14,7 @@ export default function ProductDetail({slug}:{slug:string}){
  const [liked,setLiked]=useState(false);
  const [qty,setQty]=useState(1);
  const [added,setAdded]=useState(false);
- const [detailsOpen,setDetailsOpen]=useState(false);
+ const [activeInfo,setActiveInfo]=useState<"overview"|"record">("overview");
  const [remaining,setRemaining]=useState(0);
  const [activeImage,setActiveImage]=useState(0);
  const [zoomOpen,setZoomOpen]=useState(false);
@@ -71,14 +71,24 @@ export default function ProductDetail({slug}:{slug:string}){
   </section>
   {zoomOpen&&<div className="product-zoom-overlay" role="dialog" aria-modal="true" aria-label={`${product.name} image viewer`} onClick={()=>setZoomOpen(false)}><button type="button" className="product-zoom-close" onClick={()=>setZoomOpen(false)} aria-label="Close image viewer"><X size={22}/></button><span className="product-zoom-count">{activeImage+1} / {gallery.length}</span><div className="product-zoom-stage" onClick={event=>event.stopPropagation()}><Image src={selectedImage} alt={product.name} fill priority sizes="100vw" className="product-zoom-image"/></div>{gallery.length>1&&<><button type="button" className="product-zoom-arrow product-zoom-prev" onClick={event=>{event.stopPropagation();showPrevious();}} aria-label="Previous image"><ChevronLeft/></button><button type="button" className="product-zoom-arrow product-zoom-next" onClick={event=>{event.stopPropagation();showNext();}} aria-label="Next image"><ChevronRight/></button></>}</div>}
   <section className="detail-content">
-   <div className="detail-tags"><span>{product.tag.toUpperCase()}</span>{product.demoListing&&<span className="detail-demo-tag">DEMO · NOT FOR SALE</span>}<span>JAM COLLECTION</span>{typeof product.stockQuantity==="number"&&<span className={product.stockQuantity>0?"detail-stock-in":"detail-stock-out"}>{product.stockQuantity>0?"IN STOCK":"SOLD OUT"}</span>}</div>
-   <div className="detail-title-row"><div><p className="eyebrow">{product.type.toUpperCase()}</p><h1>{product.name}</h1></div><strong>{money(product.price)}</strong></div>
-   {product.description&&<p className="detail-description">{product.description}</p>}
-   {product.sku&&<p className="detail-sku">Product code <strong>{product.sku}</strong></p>}
-   <div className="detail-divider"/>
-   <div className="detail-option"><div><span className="eyebrow">COLLECTION</span><strong>{product.category}</strong></div><button onClick={()=>setDetailsOpen(v=>!v)} aria-expanded={detailsOpen}>Product details {detailsOpen?<ChevronUp size={17}/>:<ChevronDown size={17}/>}</button></div>
-   {detailsOpen&&<div className="product-details-panel"><p>{product.description}</p><span>{product.type}</span><small>Product information is based on the current JAM catalogue listing.</small></div>}
-   <div className="detail-option"><div><span className="eyebrow">QUANTITY</span><strong>{qty} item{qty>1?"s":""}</strong></div><div className="quantity"><button onClick={()=>setQty(Math.max(1,qty-1))} aria-label="Decrease quantity" disabled={qty===1}><Minus size={15}/></button><span>{qty}</span><button onClick={()=>setQty(Math.min(remaining,qty+1))} aria-label="Increase quantity" disabled={qty>=remaining}><Plus size={15}/></button></div></div>
+   <header className="detail-identity">
+    <div className="detail-tags"><span>{product.tag.toUpperCase()}</span>{product.demoListing&&<span className="detail-demo-tag">DEMO · NOT FOR SALE</span>}<span>JAM / OBJECT FILE</span>{typeof product.stockQuantity==="number"&&<span className={product.stockQuantity>0?"detail-stock-in":"detail-stock-out"}>{product.stockQuantity>0?"AVAILABLE":"UNAVAILABLE"}</span>}</div>
+    <p className="eyebrow detail-type-line">{product.type.toUpperCase()} <span>／</span> {product.category.toUpperCase()}</p>
+    <div className="detail-title-row"><h1>{product.name}</h1><strong>{money(product.price)}</strong></div>
+    {product.sku&&<p className="detail-sku">JAM reference <strong>{product.sku}</strong></p>}
+   </header>
+   <section className="detail-intelligence" aria-label="Product information">
+    <div className="detail-intelligence-heading"><span className="eyebrow">GET TO KNOW THE PIECE</span><span className="detail-index">01 — 02</span></div>
+    <div className="detail-info-tabs" role="tablist" aria-label="Product information views">
+     <button type="button" role="tab" aria-selected={activeInfo==="overview"} className={activeInfo==="overview"?"active":""} onClick={()=>setActiveInfo("overview")}>The overview</button>
+     <button type="button" role="tab" aria-selected={activeInfo==="record"} className={activeInfo==="record"?"active":""} onClick={()=>setActiveInfo("record")}>Catalogue record</button>
+    </div>
+    {activeInfo==="overview"?<div className="detail-info-panel" role="tabpanel"><p>{product.description||"A considered piece from the JAM collection. Explore its catalogue details before adding it to your bag."}</p><span>SELECTED BY JAM</span></div>:<div className="detail-info-panel detail-record-grid" role="tabpanel"><div><span>COLLECTION</span><strong>{product.category}</strong></div><div><span>TYPE</span><strong>{product.type}</strong></div><div><span>REFERENCE</span><strong>{product.sku||"Not assigned"}</strong></div><div><span>LISTING</span><strong>{product.demoListing?"Preview listing":"JAM catalogue"}</strong></div></div>}
+   </section>
+   <section className="detail-acquisition" aria-label="Choose quantity">
+    <div className="detail-acquisition-copy"><span className="eyebrow">MAKE IT YOURS</span><strong>Choose your quantity</strong><small>{remaining>0?remaining+" available to add":product.demoListing?"Preview listings cannot be purchased":"No additional quantity available"}</small></div>
+    <div className="quantity"><button onClick={()=>setQty(Math.max(1,qty-1))} aria-label="Decrease quantity" disabled={qty===1}><Minus size={15}/></button><span>{qty}</span><button onClick={()=>setQty(Math.min(remaining,qty+1))} aria-label="Increase quantity" disabled={qty>=remaining}><Plus size={15}/></button></div>
+   </section>
    {remaining===0&&<p className="detail-description">{product.demoListing?"This is an illustrative preview listing. It is not available to purchase.":stockLimit===0?"Currently out of stock.":"You have reached the available quantity for this product in your bag."}</p>}
    <div className="product-assurance"><Check size={15}/> Thoughtfully selected by JAM</div>
   </section>

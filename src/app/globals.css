@@ -4413,3 +4413,47 @@ html[data-theme="dark"] .bottom-nav .nav-item.selected .nav-icon-wrap{background
 @media(prefers-reduced-motion:reduce){
   .checkout-screen .delivery-form input,.checkout-screen .delivery-form textarea,.checkout-screen .checkout-button{transition:none}
 }
+
+
+/* JAM / Object file — product information is a guided editorial instrument. */
+.product-screen .detail-content{display:flex;flex-direction:column;gap:0}
+.product-screen .detail-identity{padding-bottom:25px;border-bottom:1px solid var(--line,rgba(35,43,43,.16))}
+.product-screen .detail-type-line{margin:27px 0 9px;color:var(--muted,#7c8581);font-size:9px;letter-spacing:1.55px}
+.product-screen .detail-type-line span{padding:0 7px;color:var(--accent,#77949a)}
+.product-screen .detail-title-row{align-items:flex-end;gap:18px}
+.product-screen .detail-title-row h1{max-width:13ch;margin:0;font-size:clamp(34px,4.3vw,58px);font-weight:520;letter-spacing:-.065em;line-height:.99}
+.product-screen .detail-title-row>strong{white-space:nowrap;font-size:clamp(16px,1.6vw,21px);font-weight:600}
+.product-screen .detail-sku{margin:16px 0 0;color:var(--muted,#7c8581);font-size:10px;letter-spacing:.5px}
+.product-screen .detail-sku strong{padding-left:8px;color:var(--ink,#252d2b);font-weight:600}
+.product-screen .detail-intelligence{padding:27px 0 24px;border-bottom:1px solid var(--line,rgba(35,43,43,.16))}
+.product-screen .detail-intelligence-heading{display:flex;justify-content:space-between;align-items:center}
+.product-screen .detail-intelligence-heading .eyebrow{margin:0;font-size:9px;letter-spacing:1.65px}
+.product-screen .detail-index{color:var(--muted,#7c8581);font-size:9px;letter-spacing:1.1px}
+.product-screen .detail-info-tabs{display:flex;gap:22px;margin:20px 0 0;border-bottom:1px solid var(--line,rgba(35,43,43,.12))}
+.product-screen .detail-info-tabs button{position:relative;padding:0 0 11px;border:0;background:transparent;color:var(--muted,#7c8581);font:inherit;font-size:11px;cursor:pointer}
+.product-screen .detail-info-tabs button.active{color:var(--ink,#252d2b);font-weight:650}
+.product-screen .detail-info-tabs button.active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:var(--accent,#77949a);content:""}
+.product-screen .detail-info-panel{min-height:116px;padding:19px 0 4px}
+.product-screen .detail-info-panel>p{max-width:54ch;margin:0;color:var(--muted-strong,#586361);font-size:13px;line-height:1.85}
+.product-screen .detail-info-panel>span{display:block;margin-top:17px;color:var(--accent,#77949a);font-size:8px;letter-spacing:1.6px}
+.product-screen .detail-record-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;align-content:start}
+.product-screen .detail-record-grid>div{display:grid;gap:6px}
+.product-screen .detail-record-grid span{color:var(--muted,#7c8581);font-size:8px;letter-spacing:1.3px}
+.product-screen .detail-record-grid strong{color:var(--ink,#252d2b);font-size:12px;font-weight:600}
+.product-screen .detail-acquisition{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line,rgba(35,43,43,.16))}
+.product-screen .detail-acquisition-copy{display:grid;gap:6px}
+.product-screen .detail-acquisition-copy .eyebrow{margin:0;color:var(--accent,#77949a);font-size:8px;letter-spacing:1.6px}
+.product-screen .detail-acquisition-copy strong{font-size:13px;font-weight:650}
+.product-screen .detail-acquisition-copy small{color:var(--muted,#7c8581);font-size:10px}
+.product-screen .detail-acquisition .quantity{flex-shrink:0}
+@media(max-width:699px){
+ .product-screen .detail-content{padding-top:27px}
+ .product-screen .detail-identity{padding-bottom:20px}
+ .product-screen .detail-type-line{margin-top:22px}
+ .product-screen .detail-title-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .product-screen .detail-title-row h1{font-size:clamp(32px,9vw,43px)}
+ .product-screen .detail-intelligence{padding:23px 0 19px}
+ .product-screen .detail-info-panel{min-height:105px}
+ .product-screen .detail-record-grid{gap:17px 14px}
+ .product-screen .detail-acquisition{padding:19px 0}
+}

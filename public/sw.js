@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(".", self.location).pathname.replace(/\/$/, "");
-const CACHE_NAME = `jam-shell-v12${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
+const CACHE_NAME = `jam-shell-v13${BASE_PATH.replace(/[^a-z0-9]/gi, "-")}`;
 const OFFLINE_URL = `${BASE_PATH}/offline.html`;
 const CORE_URLS = [
   OFFLINE_URL,
@@ -77,14 +77,20 @@ self.addEventListener("fetch", (event) => {
   const cachePromise = caches.open(CACHE_NAME);
 
   if (request.mode === "navigate") {
-    const update = cachePromise.then((cache) => refreshCachedResponse(request, cache));
-    event.waitUntil(update.then(() => undefined));
-    event.respondWith(cachePromise.then(async (cache) => {
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      const fresh = await update;
-      return fresh || (await cache.match(OFFLINE_URL)) || Response.error();
-    }));
+    // Always prefer the current deployment HTML. Cached HTML can reference
+    // hashed JS chunks from a previous deployment and cause hydration crashes.
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(request, { cache: "no-store" });
+        if (fresh && fresh.ok) {
+          const cache = await cachePromise;
+          await cache.put(request, fresh.clone());
+          return fresh;
+        }
+      } catch {}
+      const cache = await cachePromise;
+      return (await cache.match(request)) || (await cache.match(OFFLINE_URL)) || Response.error();
+    })());
     return;
   }
 

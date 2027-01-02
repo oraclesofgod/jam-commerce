@@ -309,12 +309,14 @@ export default function HomePage() {
         </div>
         <div className="editorial-product-grid">
           {featuredProducts.map((product, index) => (
-            <article className="editorial-product" key={product.slug}>
-              <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="editorial-product-visual">
-                {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 45vw, 28vw"/> : <span>JAM</span>}
-                <span className="editorial-product-number">NO. {String(index + 1).padStart(2,"0")}</span>
-              </Link>
-              <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? `Remove ${product.name} from favourites` : `Save ${product.name}`}><Heart size={17} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
+            <article className={`editorial-product editorial-product-${index + 1}`} key={product.slug}>
+              <div className="editorial-product-art">
+                <span className="editorial-product-number">JAM EDIT / {String(index + 1).padStart(2,"0")}</span>
+                <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="editorial-product-visual" aria-label={`View ${product.name}`}>
+                  {product.image ? <Image src={product.image} alt={product.name} fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width:700px) 48vw, 34vw"/> : <span>JAM</span>}
+                </Link>
+                <button type="button" className={saved.includes(product.slug) ? "editorial-save is-saved" : "editorial-save"} onClick={() => toggleFavorite(product.slug)} aria-label={saved.includes(product.slug) ? `Remove ${product.name} from favourites` : `Save ${product.name}`}><Heart size={17} strokeWidth={1.7} fill={saved.includes(product.slug) ? "currentColor" : "none"}/></button>
+              </div>
               <div className="editorial-product-details">
                 <div><Link href={`/item/?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link><span>{product.category}</span></div>
                 <strong>{money(product.price)}</strong>

@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Compass, Heart, UserRound } from "lucide-react";
+import { House, Aperture, Bookmark, CircleUserRound } from "lucide-react";
 
 const items = [
   { href: "/", label: "Home", Icon: House },
-  { href: "/catalog/", label: "Discover", Icon: Compass },
-  { href: "/favorites/", label: "Saved", Icon: Heart },
-  { href: "/profile/", label: "Account", Icon: UserRound },
+  { href: "/catalog/", label: "Discover", Icon: Aperture },
+  { href: "/favorites/", label: "Saved", Icon: Bookmark },
+  { href: "/profile/", label: "Account", Icon: CircleUserRound },
 ];
 
 export default function AppNavigation() {
@@ -31,7 +31,7 @@ export default function AppNavigation() {
             data-active={active ? "true" : "false"}
           >
             <span className="nav-icon-wrap" aria-hidden="true">
-              <Icon size={20} strokeWidth={active ? 2 : 1.65}/>
+              <Icon size={22} strokeWidth={active ? 2.1 : 1.55}/>
             </span>
             <span className="nav-label">{label}</span>
             <span className="nav-active-indicator" aria-hidden="true"/>

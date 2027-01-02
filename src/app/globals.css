@@ -3784,3 +3784,17 @@ html[data-jam-theme="blush"] .jam-bag-empty-art{background:linear-gradient(145de
 .jam-editorial-home .editorial-avatar .editorial-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;aspect-ratio:1/1!important;border:0!important;border-radius:50%!important;padding:0!important;margin:0!important;transform:none!important}
 @media(max-width:600px){.jam-editorial-home .jam-experience-launcher{padding:25px 14px 8px}.jam-editorial-home .jam-experience-heading{margin-bottom:16px}.jam-editorial-home .jam-experience-grid{gap:4px}.jam-editorial-home .jam-experience-icon{width:52px;height:52px;flex-basis:52px}.jam-editorial-home .jam-experience-link{gap:8px;padding-bottom:5px}.jam-editorial-home .jam-experience-link strong{font-size:8px;letter-spacing:-.15px}.jam-editorial-home .editorial-avatar{width:46px;height:46px;min-width:46px;min-height:46px;flex-basis:46px}}
 @media(max-width:360px){.jam-editorial-home .jam-experience-icon{width:46px;height:46px;flex-basis:46px}.jam-editorial-home .jam-experience-link strong{font-size:7px}}
+
+/* Homepage avatar parity: reuse the same crop and sizing model as ScreenHeader. */
+.jam-editorial-home .editorial-avatar{position:relative;overflow:hidden!important;isolation:isolate;border-radius:50%;aspect-ratio:1/1}
+.jam-editorial-home .editorial-avatar .editorial-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:50%!important;padding:0!important;margin:0!important;transform:none!important}
+/* Balance the hero-to-experience transition and remove the excess space below the dock. */
+.jam-editorial-home .jam-experience-launcher{padding-top:22px;padding-bottom:0;margin-bottom:0}
+.jam-editorial-home .jam-experience-heading{margin-bottom:15px}
+.jam-editorial-home .jam-experience-grid{margin-bottom:0}
+.jam-editorial-home .editorial-intro{margin-top:0;padding-top:30px}
+@media(max-width:600px){
+ .jam-editorial-home .jam-experience-launcher{padding-top:18px;padding-bottom:0}
+ .jam-editorial-home .jam-experience-heading{margin-bottom:13px}
+ .jam-editorial-home .editorial-intro{padding-top:25px}
+}

@@ -3828,3 +3828,14 @@ html[data-jam-theme="blush"] .jam-bag-empty-art{background:linear-gradient(145de
  .jam-editorial-home .jam-experience-icon{width:56px;height:56px;flex-basis:56px;border-radius:19px}
  .jam-editorial-home .jam-experience-link strong{font-size:9px}
 }
+
+
+/* Restore deliberate breathing room around the homepage experience launcher. */
+.jam-editorial-home .jam-experience-launcher{padding-top:34px;padding-bottom:14px}
+.jam-editorial-home .jam-experience-heading{margin-bottom:22px}
+.jam-editorial-home .editorial-intro{padding-top:32px}
+@media(max-width:600px){
+ .jam-editorial-home .jam-experience-launcher{padding-top:28px;padding-bottom:12px}
+ .jam-editorial-home .jam-experience-heading{margin-bottom:19px}
+ .jam-editorial-home .editorial-intro{padding-top:26px}
+}

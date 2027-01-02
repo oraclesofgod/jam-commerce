@@ -60,7 +60,7 @@ export default function ScreenHeader({title,back=false,backHref="/",showAccount=
   return()=>{alive=false;listener.subscription.unsubscribe();};
  },[]);
  return <header className="screen-header">
-  {back?<Link href={backHref} className="screen-back" aria-label="Back"><ArrowLeft size={19}/></Link>:showAccount?(signedIn?<Link href="/profile/" className="screen-account-link screen-account-avatar" aria-label="Your account">{avatar?<img src={avatar} alt="Your profile" className="screen-avatar-image" style={{objectFit:"contain",objectPosition:"center",width:"90%",height:"90%",minWidth:0,minHeight:0,maxWidth:"90%",maxHeight:"90%"}}/>:<UserRound size={20}/>}</Link>:accountReady?<Link href="/account/" className="screen-account-signin"><UserRound size={17}/><span>Sign in</span></Link>:<span className="screen-account-link screen-account-avatar" aria-hidden="true" />):null}
+  {back?<Link href={backHref} className="screen-back" aria-label="Back"><ArrowLeft size={19}/></Link>:showAccount?(signedIn?<Link href="/profile/" className="screen-account-link screen-account-avatar" aria-label="Your account">{avatar?<img src={avatar} alt="Your profile" className="screen-avatar-image" style={{objectFit:"cover",objectPosition:"center",width:"100%",height:"100%",minWidth:0,minHeight:0,maxWidth:"100%",maxHeight:"100%"}}/>:<UserRound size={20}/>}</Link>:accountReady?<Link href="/account/" className="screen-account-signin"><UserRound size={17}/><span>Sign in</span></Link>:<span className="screen-account-link screen-account-avatar" aria-hidden="true" />):null}
   <div><BrandMark className="screen-brand-logo"/><h1>{title}</h1></div>
   <Link href="/bag/" className="screen-action" aria-label="Shopping bag" title="Shopping bag"><ShoppingBag size={18}/></Link>
  </header>;

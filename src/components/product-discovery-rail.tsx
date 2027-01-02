@@ -95,8 +95,9 @@ export default function ProductDiscoveryRail({ mode, currentSlug = "" }: Props) 
       <div className="discovery-rail-track">
         {items.map(product => (
           <article className="discovery-product-card" key={product.slug}>
-            <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="discovery-product-image">
-              {product.image ? <Image src={product.image} alt={product.name} fill sizes="(max-width:600px) 42vw,190px"/> : <span><Icon size={22}/></span>}
+            <span className="discovery-product-index">{String(items.indexOf(product) + 1).padStart(2,"0")}</span>
+            <Link href={`/item/?slug=${encodeURIComponent(product.slug)}`} className="discovery-product-image" aria-label={`View ${product.name}`}>
+              {product.image ? <Image src={product.image} alt={product.name} fill sizes="(max-width:600px) 44vw,220px"/> : <span><Icon size={22}/></span>}
             </Link>
             <div className="discovery-product-meta">
               <div><Link href={`/item/?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link><small>{product.category}</small></div>

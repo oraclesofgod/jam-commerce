@@ -27,12 +27,18 @@ async function persistAvatarPreview(path:string,blob:Blob):Promise<void>{
   if(typeof createImageBitmap==="function")bitmap=await createImageBitmap(blob);
   const canvas=document.createElement("canvas");canvas.width=112;canvas.height=112;
   const context=canvas.getContext("2d");if(!context)return;
+  context.clearRect(0,0,112,112);
+  const drawContained=(source:CanvasImageSource,width:number,height:number)=>{
+   if(!width||!height)return;
+   const scale=Math.min(112/width,112/height);
+   const drawWidth=width*scale,drawHeight=height*scale;
+   context.drawImage(source,(112-drawWidth)/2,(112-drawHeight)/2,drawWidth,drawHeight);
+  };
   if(bitmap){
-   const side=Math.min(bitmap.width,bitmap.height),sx=(bitmap.width-side)/2,sy=(bitmap.height-side)/2;
-   context.drawImage(bitmap,sx,sy,side,side,0,0,112,112);bitmap.close();
+   drawContained(bitmap,bitmap.width,bitmap.height);bitmap.close();
   }else{
    const objectUrl=URL.createObjectURL(blob);
-   try{const image=new Image();await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("Avatar preview failed"));image.src=objectUrl;});const side=Math.min(image.naturalWidth,image.naturalHeight),sx=(image.naturalWidth-side)/2,sy=(image.naturalHeight-side)/2;context.drawImage(image,sx,sy,side,side,0,0,112,112);}finally{URL.revokeObjectURL(objectUrl);}
+   try{const image=new Image();await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("Avatar preview failed"));image.src=objectUrl;});drawContained(image,image.naturalWidth,image.naturalHeight);}finally{URL.revokeObjectURL(objectUrl);}
   }
   let data=canvas.toDataURL("image/webp",0.68);
   if(data.length>90000)data=canvas.toDataURL("image/jpeg",0.58);

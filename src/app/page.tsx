@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { ArrowUpRight, Heart, ShoppingBag, UserRound, Gift, Search } from "lucide-react";
+import { ArrowUpRight, Heart, ShoppingBag, UserRound, Gift, Search, Sparkles, Award, PackageCheck } from "lucide-react";
 
 import AppNavigation from "@/components/app-navigation";
 import BrandMark from "@/components/brand-mark";
@@ -261,6 +261,18 @@ export default function HomePage() {
           </div>
         </div>
         <div className="editorial-hero-index"><span>01</span><i/><span>THE ART OF EVERYDAY</span></div>
+      </section>
+      <section className="jam-experience-launcher" aria-label="JAM mini experiences">
+        <div className="jam-experience-heading">
+          <div><span>MORE THAN SHOPPING</span><h2>Your JAM <em>experiences.</em></h2></div>
+          <span className="jam-experience-count">01 — 04</span>
+        </div>
+        <div className="jam-experience-grid">
+          <Link href="/fragrance-discovery/" className="jam-experience-link jam-experience-match"><span className="jam-experience-icon"><Sparkles size={23}/></span><strong>JAM Match</strong><small>Find your fit</small></Link>
+          <Link href="/gift-concierge/" className="jam-experience-link jam-experience-gift"><span className="jam-experience-icon"><Gift size={23}/></span><strong>Gift Concierge</strong><small>Give thoughtfully</small></Link>
+          <Link href="/rewards/" className="jam-experience-link jam-experience-rewards"><span className="jam-experience-icon"><Award size={23}/></span><strong>JAM Rewards</strong><small>Enjoy the extras</small></Link>
+          <Link href="/orders/" className="jam-experience-link jam-experience-orders"><span className="jam-experience-icon"><PackageCheck size={23}/></span><strong>Order Journey</strong><small>Keep track</small></Link>
+        </div>
       </section>
       <section className="editorial-intro">
         <p>MORE THAN A STORE. <span>A FEELING.</span></p>

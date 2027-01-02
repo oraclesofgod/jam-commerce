@@ -229,7 +229,7 @@ export default function HomePage() {
         <div className="editorial-header-left">
           {signedIn ? (
             <Link href="/profile/" className="editorial-avatar" aria-label="Your account">
-              {avatar ? <img className="editorial-avatar-image" src={avatar} alt="Your profile" /> : <UserRound size={18} />}
+              {avatar ? <img className="editorial-avatar-image screen-avatar-image" src={avatar} alt="Your profile" /> : <UserRound size={18} />}
             </Link>
           ) : identityReady ? (
             <Link href="/account/" className="editorial-account-link"><UserRound size={17}/><span>Sign in</span></Link>
